@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email != null; }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function isAdmin(trip) { return signedIn() && myEmail() in trip.adminEmails; }
+    function isParticipant(trip) {
+      return signedIn() && (myEmail() in trip.participantEmails || myEmail() in trip.adminEmails);
+    }
+
+    match /trips/{tripId} {
+      // Only participants/admins of THIS trip can read it.
+      allow read: if isParticipant(resource.data);
+      // Creator must list themselves as admin (bootstrap for a new trip).
+      allow create: if signedIn() && myEmail() in request.resource.data.adminEmails;
+      // Only admins may change trip settings / participant lists.
+      allow update, delete: if isAdmin(resource.data);
+
+      match /expenses/{expenseId} {
+        allow read: if isParticipant(get(/databases/$(database)/documents/trips/$(tripId)).data);
+        allow create: if isParticipant(get(/databases/$(database)/documents/trips/$(tripId)).data)
+                      && request.resource.data.createdByEmail == myEmail();
+        allow update, delete: if isAdmin(get(/databases/$(database)/documents/trips/$(tripId)).data)
+                      || (signedIn() && resource.data.createdByEmail == myEmail());
+      }
+    }
+    // Everything else: denied by default.
+  }
+}
