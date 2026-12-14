@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旅伴記帳｜Our Travel Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body><div class="wrap">
+<nav class="topnav"><a href="../">🏠 首頁</a><a href="../japan-2027/">🇯🇵 日本行程</a></nav>
+<header class="hero"><div class="eyebrow">MEMBERS ONLY</div><h1>🔐 旅伴記帳</h1><p>登入後，只會看到你參加的旅程帳本。</p></header>
+
+<section class="card" id="loginCard"><h2>登入</h2>
+<button class="btn" id="googleBtn">使用 Google 登入</button>
+<div class="notice">如果 Google 登入出現「未授權網域」，請管理員到 Firebase Authentication 設定加入本站網域（步驟見 repo 的 SETUP.md）。</div>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="password">密碼</label><input id="password" type="password" autocomplete="current-password">
+<p><button class="btn secondary" id="emailLoginBtn">Email 登入</button><button class="btn secondary" id="emailRegisterBtn">第一次使用：註冊</button></p>
+<div id="authMsg"></div></section>
+
+<section class="card" id="appCard" hidden><h2>我的旅程</h2><p id="who" class="muted"></p>
+<button class="btn secondary" id="logoutBtn">登出</button>
+<div id="tripMsg"></div><div id="trips"></div>
+<div class="notice"><b>第一次建立日本帳本（管理員）：</b>如果清單是空的，可按下方按鈕建立「日本北陸・東京」帳本，你會成為管理員。之後請在 Firestore 的該旅程文件 <code>participantEmails</code> 加入每位旅伴登入用的 email，他們登入後才看得到。</div>
+<button class="btn" id="seedBtn">建立日本北陸・東京帳本</button></section>
+
+<section class="card" id="expenseCard" hidden><h2 id="expenseTitle">費用</h2><div id="participants" class="muted"></div>
+<h3>新增費用</h3>
+<div class="row"><div><label>日期</label><input id="expDate" type="date"></div>
+<div><label>類別</label><select id="expCategory"><option>公費</option><option>住宿</option><option>交通</option><option>餐飲</option><option>門票體驗</option><option>購物</option><option>其他</option></select></div></div>
+<label>項目</label><input id="expTitle" placeholder="例如：午餐、計程車、門票">
+<div class="row"><div><label>金額</label><input id="expAmount" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label>幣別</label><select id="expCurrency"><option>JPY</option><option>TWD</option><option>THB</option><option>CNY</option><option>USD</option></select></div></div>
+<div class="row"><div><label>付款人</label><input id="expPayer" placeholder="例如：花"></div>
+<div><label>付款方式</label><select id="expMethod"><option>現金公費</option><option>個人代墊</option><option>信用卡</option><option>轉帳</option></select></div></div>
+<label>備註（可空）</label><input id="expNote">
+<p><button class="btn" id="addExpenseBtn">＋ 新增這筆費用</button></p><div id="expMsg"></div>
+<h3>費用列表</h3><div id="expenseList"></div></section>
+</div><footer>Our Travel Book · 帳目只對該旅程參與者開放</footer>
+<script type="module" src="../assets/accounting.js"></script></body></html>
