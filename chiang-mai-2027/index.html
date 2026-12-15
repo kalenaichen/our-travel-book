@@ -251,14 +251,14 @@ footer{text-align:center;color:var(--ink2);font-size:14px;margin-top:30px}
 </nav>
 
 <script>
-const TMD = "https://www.tmd.go.th/en/";
+const TMD = {"清邁":"https://www.tmd.go.th/en/weather/province/chiang-mai","湄康蓬":"https://www.tmd.go.th/en/weather/province/chiang-mai","清萊":"https://www.tmd.go.th/en/weather/province/chiang-rai"};
 const MAP = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 const CAT = {
   food:{label:"🍜 餐廳",cls:"food"}, cafe:{label:"☕ 咖啡甜點",cls:"cafe"},
   shop:{label:"🛍️ 購物",cls:"shop"}, spot:{label:"🛕 景點",cls:"spot"},
   move:{label:"🚐 交通",cls:"move"}, stay:{label:"🏨 住宿",cls:"stay"}
 };
-const WX = (city,text)=>({city:city,temp:"清晨約 18–22°C · 白天 33–36°C",icon:"☀️",text:text,link:TMD});
+const WX = (city,text)=>({city:city,temp:"清晨約 18–22°C · 白天 33–36°C",icon:"☀️",text:text,link:TMD[city]||TMD["清邁"]});
 
 const DAYS = [
 { n:1,date:"2/27",week:"週六",icon:"🛕",title:"抵達清邁・帕拉寺・雙龍寺",route:"桃園 → 清邁 → 素帖山 → 寧曼",
