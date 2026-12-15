@@ -2,23 +2,126 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小姐姐愛旅遊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261215-title2"></head>
-<body class="home"><div class="wrap">
-<header class="hero home-hero"><div class="deco-row" aria-hidden="true"><span>✈️</span><span>☀️</span><span>🌈</span><span>🚗</span><span>🧳</span></div><h1 aria-label="小姐姐愛旅遊"><span class="title-case" aria-hidden="true">🧳</span> <span aria-hidden="true"><span class="t-char" style="--i:0">小</span><span class="t-char" style="--i:1">姐</span><span class="t-char" style="--i:2">姐</span><span class="t-char" style="--i:3">愛</span><span class="t-char" style="--i:4">旅</span><span class="t-char" style="--i:5">遊</span></span></h1><div class="deco-row small" aria-hidden="true"><span>📷</span><span>🗺️</span><span>🍦</span><span>🚂</span><span>🎈</span></div></header>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC",sans-serif;color:#3d2f26;background:linear-gradient(180deg,#f2f7f5,#fdfbf7 420px,#f7f3ea)}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1020px;margin:0 auto;padding:20px 18px 60px}
+/* E 足跡地圖頁首 */
+.maphead{position:relative;background:radial-gradient(circle at 78% 18%,#2a6f77,#14424e 72%);border-radius:26px;color:#fff;padding:30px 22px 16px;overflow:hidden;box-shadow:0 16px 36px rgba(20,66,78,.22)}
+.maphead:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 1.6px,transparent 1.6px);background-size:20px 20px;opacity:.5}
+.maphead h1{position:relative;font-size:clamp(32px,7vw,50px);font-weight:900;letter-spacing:.1em;margin:0 0 4px;white-space:nowrap}
+.t-char{display:inline-block;opacity:0;animation:tloop 5.5s cubic-bezier(.2,1.4,.4,1) infinite;animation-delay:calc(.2s + var(--i)*.22s)}
+@keyframes tloop{0%{opacity:0;transform:translateY(.35em) scale(.6)}6%{opacity:1;transform:translateY(-.06em) scale(1.08)}10%,68%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(.12em) scale(.85)}}
+.maphead p{position:relative;margin:0;color:#cfe8e2;font-size:16px}
+.pins{position:relative;height:170px;margin-top:10px}
+.pin{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pin i{display:block;font-style:normal;font-size:24px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* 篩選 */
+.filters{display:flex;flex-direction:column;gap:10px;margin:24px 0 6px}
+.filters input{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid #cfe0d8;font-size:17px;background:#fff;font-family:inherit;color:#3d2f26}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.chips.scroll .chip{flex:0 0 auto}
+.chips .lab{font-size:14px;color:#8a9a92;font-weight:700;margin-right:2px;flex:0 0 auto}
+.chip{border:1.5px solid #cfe0d8;background:#fff;border-radius:999px;padding:7px 15px;font-size:15px;font-weight:700;color:#41655a}
+.chip.on{background:#e05a86;border-color:#e05a86;color:#fff}
+.empty{text-align:center;color:#9a8570;padding:36px 0;font-size:17px}
+/* F 時間軸 */
+.tl{position:relative;margin:14px 0 0 14px;padding-left:34px;border-left:3px solid #ead9c2}
+.yr{position:relative;font-family:"Baloo 2";font-size:28px;color:#b08d63;margin:28px 0 14px}
+.yr:first-child{margin-top:10px}
+.yr:before{content:"";position:absolute;left:-45px;top:8px;width:17px;height:17px;border-radius:50%;background:#e05a86;border:3px solid #fff;box-shadow:0 0 0 2px #f2a9bf}
+.card{position:relative;background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 8px 22px rgba(120,90,50,.09)}
+.card:before{content:"";position:absolute;left:-42px;top:24px;width:11px;height:11px;border-radius:50%;background:#7fc8a9;border:3px solid #fff;box-shadow:0 0 0 2px #bfe3d2}
+.card h3{margin:2px 0 4px;font-size:21px}
+.date{color:#c2789a;font-weight:700;font-size:15px}
+.cities{color:#9a8570;font-size:15px;margin:0 0 8px}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;vertical-align:middle}
+.badge.up{background:#e7f4ec;color:#2e7d52}.badge.past{background:#f3e7d7;color:#9a6b3d}
+.go{font-family:"Baloo 2";font-weight:800;color:#e05a86;text-decoration:none;font-size:20px;display:inline-block;padding:6px 4px;vertical-align:middle;margin-left:8px}
+.go .p{display:inline-block;animation:fly 1.6s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(4px,-5px) rotate(8deg)}}
+.muted{color:#9a8570;font-size:15px;margin-left:8px}
+.login{display:block;text-align:center;margin-top:40px;color:#8a6a4f;font-size:15px;text-decoration:none}
+footer{text-align:center;color:#b3a28c;font-size:13px;padding:0 18px 34px}
+@media(max-width:560px){.pins{height:150px}.pin{font-size:12px}.pin i{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.go .p,.pin i,.t-char{animation:none}.t-char{opacity:1}}
+</style></head><body>
+<div class="wrap">
+<header class="maphead">
+<h1 aria-label="小姐姐愛旅遊"><span aria-hidden="true"><span class="t-char" style="--i:0">小</span><span class="t-char" style="--i:1">姐</span><span class="t-char" style="--i:2">姐</span><span class="t-char" style="--i:3">愛</span><span class="t-char" style="--i:4">旅</span><span class="t-char" style="--i:5">遊</span></span></h1>
+<p>足跡地圖・去過的地方都在這裡</p>
+<div class="pins" id="pins"></div>
+</header>
 
-<h2 class="section-title">🌏 即將來臨的行程</h2>
-<section class="card trip-card pink"><div class="card-icon" aria-hidden="true">✈️</div><div class="eyebrow">2027/1/31 – 2/7</div><h3>🇯🇵 日本北陸・東京春節自由行</h3>
-<a class="btn go-btn" href="japan-2027/" aria-label="看日本行程"><span class="go-plane" aria-hidden="true">✈️</span><span class="go-text">GO!</span></a></section>
+<div class="filters" id="filters"></div>
+<main class="tl" id="timeline"></main>
 
-<section class="card trip-card mint"><div class="card-icon" aria-hidden="true">🌴</div><div class="eyebrow">2027/2/27 – 3/3</div><h3>🇹🇭 泰國清邁</h3>
-<p class="muted">行程準備中</p></section>
-
-<section class="card trip-card pink"><div class="card-icon" aria-hidden="true">🚗</div><div class="eyebrow">2027/4/3 – 4/10</div><h3>🇨🇳 黃山・上海</h3>
-<p class="muted">行程準備中</p></section>
-
-<h2 class="section-title">📷 過去的行程</h2>
-<section class="card trip-card past mint"><div class="card-icon" aria-hidden="true">🦘</div><div class="eyebrow">2026/9/26 – 10/10</div><h3>🇦🇺 澳洲東岸自駕</h3>
-<a class="btn go-btn" href="australia-2026/" aria-label="看澳洲回憶"><span class="go-plane" aria-hidden="true">✈️</span><span class="go-text">GO!</span></a></section>
-
-<p class="login-entry"><a href="accounting/">🔐 旅伴登入記帳</a></p>
-</div><footer>小姐姐愛旅遊 · 行程僅供旅伴參考，交通與營業資訊請出發前再確認</footer></body></html>
+<a class="login" href="accounting/">🔐 旅伴登入記帳</a>
+</div>
+<footer>小姐姐愛旅遊 · 行程僅供旅伴參考，交通與營業資訊請出發前再確認</footer>
+<script>
+/* 行程資料：新增一趟就加一筆，國家／年份篩選與地圖圖釘會自動長出來 */
+const TRIPS=[
+ {name:"日本北陸・東京春節自由行",country:"日本",flag:"🇯🇵",year:2027,date:"2027/1/31 – 2/7",status:"up",link:"japan-2027/",cities:"長野・金澤・加賀溫泉・東京"},
+ {name:"泰國清邁",country:"泰國",flag:"🇹🇭",year:2027,date:"2027/2/27 – 3/3",status:"up",link:"",cities:"清邁"},
+ {name:"黃山・上海",country:"中國",flag:"🇨🇳",year:2027,date:"2027/4/3 – 4/10",status:"up",link:"",cities:"黃山・上海"},
+ {name:"澳洲東岸自駕",country:"澳洲",flag:"🇦🇺",year:2026,date:"2026/9/26 – 10/10",status:"past",link:"australia-2026/",cities:"布里斯本一路開到墨爾本・約 2,308 公里"}
+];
+/* 圖釘座標（地圖區百分比 x,y），常見國家先備好；沒列到的自動排在下方 */
+const PIN_POS={
+ "日本":[84,30],"中國":[76,38],"泰國":[72,52],"澳洲":[86,86],
+ "韓國":[80,34],"台灣":[78,46],"越南":[74,56],"馬來西亞":[70,64],"新加坡":[69,68],
+ "印尼":[72,76],"菲律賓":[79,58],"香港":[76,48],"澳門":[75,49],
+ "印度":[62,50],"尼泊爾":[63,42],"斯里蘭卡":[62,62],"土耳其":[52,32],"埃及":[52,44],
+ "英國":[42,22],"法國":[44,28],"德國":[47,26],"義大利":[48,32],"西班牙":[42,34],
+ "葡萄牙":[40,34],"荷蘭":[45,24],"比利時":[44,25],"瑞士":[46,29],"奧地利":[48,28],
+ "捷克":[48,26],"匈牙利":[49,28],"希臘":[50,36],"冰島":[36,14],"挪威":[46,14],
+ "瑞典":[48,16],"芬蘭":[51,14],"丹麥":[46,20],"愛爾蘭":[40,21],
+ "美國":[16,34],"加拿大":[16,20],"墨西哥":[14,48],
+ "紐西蘭":[92,92],"南非":[50,78],"摩洛哥":[42,42],"阿聯":[56,44],"卡達":[56,42]
+};
+const state={q:"",country:"全部",year:"全部",status:"全部"};
+const COUNTRIES=["全部",...new Set(TRIPS.map(t=>t.country))];
+const YEARS=["全部",...new Set(TRIPS.map(t=>String(t.year)))].sort((a,b)=>a==="全部"?-1:b==="全部"?1:b-a);
+const STATUSES=[["全部","全部"],["up","即將出發"],["past","過去回憶"]];
+function filterHTML(){
+ const chips=(lab,vals,key,scroll)=>`<div class="chips ${scroll?"scroll":""}"><span class="lab">${lab}</span>`+vals.map(v=>{
+  const val=Array.isArray(v)?v[0]:v,txt=Array.isArray(v)?v[1]:v;
+  return `<button class="chip ${state[key]==val?"on":""}" data-k="${key}" data-v="${val}">${txt}</button>`}).join("")+"</div>";
+ return `<input type="search" placeholder="🔍 搜尋地點或行程名稱…" value="${state.q.replace(/"/g,"&quot;")}" aria-label="搜尋行程">
+ ${chips("國家",COUNTRIES,"country",true)}${chips("年份",YEARS,"year",true)}${chips("狀態",STATUSES,"status",false)}`;
+}
+function filtered(){return TRIPS.filter(t=>
+ (state.country==="全部"||t.country===state.country)&&
+ (state.year==="全部"||String(t.year)===state.year)&&
+ (state.status==="全部"||t.status===state.status)&&
+ (!state.q||(t.name+t.country+t.cities).includes(state.q)));}
+const badge=t=>`<span class="badge ${t.status}">${t.status==="up"?"即將出發":"過去回憶"}</span>`;
+const go=t=>t.link?`<a class="go" href="${t.link}" aria-label="看${t.name}"><span class="p">✈️</span> GO!</a>`:`<span class="muted">行程準備中</span>`;
+function renderPins(){
+ const countries=[...new Set(TRIPS.map(t=>t.country))];
+ let fallback=0;
+ document.getElementById("pins").innerHTML=countries.map((c,i)=>{
+  const t=TRIPS.find(x=>x.country===c);
+  const pos=PIN_POS[c]||[12+(fallback++%6)*13,88];
+  return `<div class="pin" style="left:${pos[0]}%;top:${pos[1]}%"><i style="animation-delay:${(i%5)*.35}s">📍</i>${t.flag} ${c}</div>`}).join("");
+}
+function render(){
+ document.getElementById("filters").innerHTML=filterHTML();
+ const list=filtered();
+ const years=[...new Set(list.map(t=>t.year))].sort((a,b)=>b-a);
+ document.getElementById("timeline").innerHTML=list.length?years.map(y=>
+  `<h2 class="yr">${y}</h2>`+list.filter(t=>t.year===y).map(t=>
+  `<article class="card"><div class="date">${t.date}</div><h3>${t.flag} ${t.name}</h3><p class="cities">${t.cities}</p>${badge(t)}${go(t)}</article>`).join("")
+ ).join(""):`<p class="empty">找不到符合的行程，換個條件試試 🌏</p>`;
+ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{state[c.dataset.k]=c.dataset.v;render();});
+ const inp=document.querySelector(".filters input");
+ inp.oninput=e=>{state.q=e.target.value.trim();const pos=e.target.selectionStart;render();
+  const cur=document.querySelector(".filters input");cur.focus();cur.setSelectionRange(pos,pos);};
+}
+renderPins();
+render();
+</script></body></html>
