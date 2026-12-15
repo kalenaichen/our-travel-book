@@ -24,14 +24,12 @@ h2{font-size:22px;margin:18px 2px 10px}
 .swatch small{display:block;font-size:13px;font-weight:400;color:#9a7d5f;margin-top:2px}
 .swatch.active{border-color:#e56b9a;box-shadow:0 6px 18px rgba(229,107,154,.25)}
 .note{color:#9a7d5f;font-size:15px;line-height:1.7;margin:18px 2px 0}
-/* peach dogs mascot: hidden except scheme 8, walks along banner bottom */
-.dogs{position:absolute;left:0;bottom:8px;width:148px;z-index:3;opacity:0;pointer-events:none;transition:opacity .45s}
-.maphead[data-theme="peach-dogs"]{padding-bottom:128px}
-.maphead[data-theme="peach-dogs"] .dogs{opacity:1;animation:dogwalk 16s ease-in-out infinite}
-.dogs img{display:block;width:100%;height:118px;object-fit:cover;object-position:center 32%;border:5px solid #fff;border-radius:46% 54% 52% 48%/58% 60% 40% 42%;box-shadow:0 10px 24px rgba(120,55,20,.35);animation:dogbob .62s ease-in-out infinite alternate;transform-origin:50% 85%}
-@keyframes dogwalk{0%{left:-165px;transform:scaleX(1)}42%{left:calc(100% - 158px);transform:scaleX(1)}50%{left:calc(100% - 158px);transform:scaleX(-1)}92%{left:-165px;transform:scaleX(-1)}100%{left:-165px;transform:scaleX(1)}}
-@keyframes dogbob{from{transform:translateY(0) rotate(-3.5deg)}to{transform:translateY(-9px) rotate(3.5deg)}}
-@media (prefers-reduced-motion:reduce){.t-char{animation:none;opacity:1}.pin i{animation:none}.maphead[data-theme="peach-dogs"] .dogs{animation:none;transform:translateX(18px)}.dogs img{animation:none}}
+/* peach dogs mascot: hidden except scheme 8, fixed bottom-left corner (pins are on the right) */
+.dogs{position:absolute;left:16px;bottom:14px;width:132px;z-index:3;opacity:0;pointer-events:none;transition:opacity .45s}
+.maphead[data-theme="peach-dogs"] .dogs{opacity:1}
+.dogs img{display:block;width:100%;height:106px;object-fit:cover;object-position:center 32%;border:5px solid #fff;border-radius:46% 54% 52% 48%/58% 60% 40% 42%;box-shadow:0 10px 24px rgba(120,55,20,.35);animation:dogsway 2.8s ease-in-out infinite alternate;transform-origin:50% 88%}
+@keyframes dogsway{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.t-char{animation:none;opacity:1}.pin i{animation:none}.dogs img{animation:none}}
 /* schemes */
 .maphead[data-theme="teal"]{--bg:radial-gradient(circle at 78% 20%,#2a6f77,#14424e 70%);--ink:#fff;--sub:#cfe8e2;--dot:rgba(255,255,255,.28)}
 .maphead[data-theme="cream"]{--bg:radial-gradient(circle at 78% 20%,#fffaf0,#f3e5cd 75%);--ink:#4a3826;--sub:#8a6a4f;--dot:rgba(180,140,90,.45);--dotop:.55}
@@ -65,7 +63,7 @@ h2{font-size:22px;margin:18px 2px 10px}
 <button class="swatch" data-theme="night"><span class="chip" style="background:radial-gradient(circle at 35% 30%,#2b3a6b,#101736)"></span><span>5・夜空深藍<small>點點像星星</small></span></button>
 <button class="swatch" data-theme="sunset"><span class="chip" style="background:linear-gradient(135deg,#ffd9a0,#f78fb0)"></span><span>6・暖陽橘粉<small>夕陽漸層</small></span></button>
 <button class="swatch" data-theme="rainbow"><span class="chip" style="background:radial-gradient(circle at 20% 15%,#ffb7d5,transparent 60%),radial-gradient(circle at 80% 20%,#aee6c8,transparent 60%),radial-gradient(circle at 85% 85%,#a5cdff,transparent 65%),radial-gradient(circle at 25% 90%,#cdb4f5,transparent 65%),linear-gradient(120deg,#fff0f6,#fff8e2 35%,#eafaf0 60%,#e6f2ff)"></span><span>7・彩虹暈染<small>水彩夢幻漸層</small></span></button>
-<button class="swatch" data-theme="peach-dogs"><span class="chip" style="background:radial-gradient(circle at 35% 30%,#f8bd93,#e37f4e)"></span><span>8・蜜桃小狗<small>兩隻小狗在下方走動搖頭晃腦</small></span></button>
+<button class="swatch" data-theme="peach-dogs"><span class="chip" style="background:radial-gradient(circle at 35% 30%,#f8bd93,#e37f4e)"></span><span>8・蜜桃小狗<small>兩隻小狗在左下角輕輕搖頭</small></span></button>
 </div>
 <p class="note">每一種底色，標題、副標和國家標籤的字色都會一起調整，保證看得清楚。選好告訴我編號，我就把正式首頁的地圖換成那個顏色。</p>
 </div>
