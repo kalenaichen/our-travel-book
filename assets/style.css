@@ -16,7 +16,7 @@ a{color:#a6532f}.wrap{max-width:920px;margin:auto;padding:22px 16px 64px}
 footer{text-align:center;color:#8a7a68;font-size:15px;padding:10px 16px 44px}
 .section-title{margin:36px 4px 4px;font-size:26px}.trip-card h3{font-size:24px;margin:4px 0 8px}.trip-card p{margin:4px 0}.past{opacity:.92}.login-entry{text-align:center;margin-top:36px}.login-entry a{color:#8a6a4f;font-size:16px;text-decoration:none;border-bottom:1px dashed #cbb493;padding-bottom:2px}
 
-/* yaoyao joyful home */
+/* joyful home */
 body.home{background:
  linear-gradient(rgba(244,184,201,.16) 1px,transparent 1px),
  linear-gradient(90deg,rgba(168,216,190,.18) 1px,transparent 1px),
@@ -38,3 +38,10 @@ body.home .trip-card.mint:before{background:rgba(244,184,201,.65)}
 body.home .btn{background:#e77a9b;box-shadow:0 5px 0 #c95b7e}
 body.home .btn:active{transform:translateY(2px);box-shadow:0 3px 0 #c95b7e}
 body.home .trip-card h3,body.home .trip-card .eyebrow{padding-right:52px}
+
+/* GO button */
+.go-btn{font-family:'Baloo 2','Noto Sans TC',sans-serif;font-size:26px;font-weight:800;letter-spacing:.06em;padding:10px 34px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;animation:go-bounce 1.6s ease-in-out infinite}
+.go-plane{display:inline-block;animation:go-fly 1.6s ease-in-out infinite}
+@keyframes go-bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.05)}}
+@keyframes go-fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(4px,-4px) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.go-btn,.go-plane{animation:none}}
