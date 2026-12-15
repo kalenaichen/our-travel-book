@@ -45,3 +45,31 @@ body.home .trip-card h3,body.home .trip-card .eyebrow{padding-right:52px}
 @keyframes go-bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.05)}}
 @keyframes go-fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(4px,-4px) rotate(12deg)}}
 @media (prefers-reduced-motion:reduce){.go-btn,.go-plane{animation:none}}
+
+/* lively icons, lighter blocks (2026-12-15) */
+.deco-row span{display:inline-block;animation:icon-float 3s ease-in-out infinite}
+.deco-row span:nth-child(2){animation:icon-spin-slow 9s linear infinite}
+.deco-row span:nth-child(3){animation:icon-sway 3.4s ease-in-out infinite;animation-delay:.3s}
+.deco-row span:nth-child(4){animation:icon-drive 2.6s ease-in-out infinite;animation-delay:.5s}
+.deco-row span:nth-child(5){animation:icon-bob 2.8s ease-in-out infinite;animation-delay:.7s}
+.deco-row.small span{animation-delay:.2s}
+.deco-row.small span:nth-child(2){animation:icon-sway 3.2s ease-in-out infinite;animation-delay:.4s}
+.deco-row.small span:nth-child(3){animation:icon-bob 2.4s ease-in-out infinite;animation-delay:.6s}
+.deco-row.small span:nth-child(4){animation:icon-drive 3s ease-in-out infinite;animation-delay:.8s}
+.deco-row.small span:nth-child(5){animation:icon-float 3.6s ease-in-out infinite;animation-delay:1s}
+@keyframes icon-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes icon-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes icon-sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes icon-drive{0%,100%{transform:translateX(-4px)}50%{transform:translateX(5px)}}
+@keyframes icon-spin-slow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.home-hero h1{letter-spacing:.14em;animation:title-sway 4.5s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes title-sway{0%,100%{transform:rotate(-1.1deg) translateX(-3px)}50%{transform:rotate(1.1deg) translateX(3px)}}
+.card-icon{animation:icon-float 3.2s ease-in-out infinite}
+body.home .section-title{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+body.home .trip-card.pink{background:#fffafc}
+body.home .trip-card.mint{background:#fbfffc}
+body.home .go-btn,body.home .btn.go-btn{background:none;box-shadow:none;color:#d64f7e!important;font-size:24px;padding:10px 14px 10px 4px;animation:none}
+body.home .go-btn:active{transform:none;box-shadow:none}
+.go-btn .go-plane{animation:go-fly 1.8s ease-in-out infinite}
+.go-btn .go-text{display:inline-block;animation:go-bounce 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.deco-row span,.home-hero h1,.card-icon,.go-btn .go-text{animation:none}}
