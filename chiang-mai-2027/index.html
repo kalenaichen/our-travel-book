@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>泰國清邁・清萊・湄康蓬｜小姐姐愛旅遊</title>
+<meta name="description" content="2027/2/27–3/3 泰國清邁・清萊・湄康蓬 5天4夜行程">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#5b3a32; --ink2:#8a6a60; --cream:#fff8ee; --paper:#fffdf8;
+  --pink:#e9c46a; --pink-soft:#fdf3dc; --red:#0e7c6f; --red-soft:#d9f0ea;
+  --green:#7fae7a; --green-soft:#e8f3e4; --mustard:#e9b44c; --mustard-soft:#fdf3dc;
+  --blue:#7aa7c7; --blue-soft:#e7f0f7; --purple:#a58ac2; --purple-soft:#f0eaf8;
+  --border:2px solid var(--ink);
+  --shadow:4px 4px 0 rgba(91,58,50,.9);
+  --shadow-pink:5px 5px 0 var(--pink);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;line-height:1.65;
+  background-color:var(--cream);
+  background-image:
+    linear-gradient(rgba(14,124,111,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(14,124,111,.07) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 120px}
+
+/* ---------- header ---------- */
+.head{position:relative;padding:6px 2px 2px}
+.head-top{display:flex;align-items:flex-start;gap:12px}
+.dogs{width:74px;height:auto;flex:none;filter:drop-shadow(2px 3px 0 rgba(91,58,50,.18));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.dogs{animation:none}}
+.eyebrow{font-size:13px;font-weight:900;letter-spacing:.22em;color:var(--red);margin:2px 0 0}
+h1{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-weight:900;font-size:34px;line-height:1.2;margin:2px 0 4px;letter-spacing:.02em}
+.head-sub{margin:0;color:var(--ink2);font-weight:700;font-size:15.5px}
+.sync{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--pink-soft);border:var(--border);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:900;box-shadow:3px 3px 0 var(--pink)}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--green);border:1.5px solid var(--ink);display:inline-block}
+.route{margin:14px 0 0;font-weight:900;font-size:15.5px}
+.route span{background:#fff;border:var(--border);border-radius:999px;padding:2px 11px;display:inline-block;margin:0 2px 6px 0;box-shadow:2.5px 2.5px 0 var(--pink)}
+.route b{color:var(--red);margin-right:4px}
+
+/* ---------- icon nav ---------- */
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.nav button,.nav a{
+  appearance:none;text-decoration:none;text-align:center;cursor:pointer;
+  background:var(--paper);border:var(--border);border-radius:18px;
+  padding:10px 2px 8px;font:inherit;font-weight:900;font-size:15px;color:var(--ink);
+  box-shadow:3px 3px 0 rgba(91,58,50,.85);transition:transform .12s,box-shadow .12s,background .12s;
+}
+.nav .ic{display:block;font-size:25px;line-height:1.25}
+.nav button.active{background:var(--red-soft)}
+.nav button:active,.nav a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(91,58,50,.85)}
+.stripe{height:10px;border:var(--border);border-radius:99px;margin:16px 0 18px;
+  background:repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px,var(--green) 28px 42px,#fff 42px 56px)}
+
+/* ---------- date selector ---------- */
+.dates{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dates::-webkit-scrollbar{display:none}
+.date{flex:none;width:76px;text-align:center;cursor:pointer;background:var(--paper);border:var(--border);border-radius:18px;padding:9px 0 8px;font:inherit;color:var(--ink);box-shadow:3px 3px 0 rgba(91,58,50,.85);transition:transform .12s,background .12s,color .12s}
+.date .d{display:block;font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--ink2)}
+.date .n{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:23px;font-weight:900;line-height:1.25}
+.date .w{display:block;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.date .dot{display:block;font-size:15px;line-height:1.1}
+.date.active{background:var(--red);color:#fff;transform:translateY(-3px)}
+.date.active .d,.date.active .w{color:#d9f0ea}
+
+/* ---------- cards ---------- */
+.card{position:relative;background:var(--paper);border:var(--border);border-radius:20px;box-shadow:var(--shadow-pink);padding:18px;margin:0 0 18px}
+.card::before{content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg);width:104px;height:24px;border-radius:3px;
+  background:repeating-linear-gradient(45deg,rgba(233,196,106,.95) 0 10px,rgba(253,243,220,.95) 10px 20px);border:1.5px dashed rgba(91,58,50,.35)}
+.card h2{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:24px;line-height:1.35;margin:4px 0 6px}
+.card h3{font-size:18px;margin:0 0 6px}
+.small{font-size:14.5px;color:var(--ink2)}
+.weather{background:linear-gradient(180deg,#fffdf8,#fdf3ec)}
+.weather .temp{font-family:"Zen Maru Gothic",sans-serif;font-size:25px;font-weight:900}
+.weather .temp small{font-size:16px;color:var(--ink2)}
+.wx-row{display:flex;gap:12px;align-items:flex-start}
+.wx-ic{flex:none;width:56px;height:56px;border:var(--border);border-radius:16px;background:var(--mustard-soft);display:grid;place-items:center;font-size:30px;box-shadow:3px 3px 0 var(--mustard)}
+.link-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#fff;border:var(--border);border-radius:999px;padding:5px 15px;font-weight:900;font-size:15px;text-decoration:none;box-shadow:3px 3px 0 var(--pink)}
+.link-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pink)}
+.summary .stay{display:inline-block;background:var(--pink-soft);border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:900;font-size:14.5px;margin:4px 0 8px}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.counts span{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14.5px;font-weight:700}
+.hero{width:100%;height:190px;object-fit:cover;border:var(--border);border-radius:16px;display:block;margin-top:12px}
+.credit{font-size:12.5px;color:var(--ink2);margin:6px 2px 0;text-align:right}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:6px 0 4px;padding-left:86px}
+.tl::before{content:"";position:absolute;left:69px;top:14px;bottom:14px;border-left:3px dashed rgba(91,58,50,.4)}
+.stop{position:relative;margin:0 0 16px}
+.stop .time{position:absolute;left:-86px;top:14px;width:56px;text-align:right;font-weight:900;font-size:14.5px;line-height:1.35}
+.stop .pin{position:absolute;left:-24px;top:16px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--ink);z-index:1}
+.stop .pin.food{background:var(--mustard)} .stop .pin.shop{background:var(--pink)}
+.stop .pin.spot{background:var(--green)} .stop .pin.move{background:var(--blue)}
+.stop .pin.stay{background:var(--purple)} .stop .pin.cafe{background:#d9a066}
+.stop-card{background:var(--paper);border:var(--border);border-radius:18px;box-shadow:4px 4px 0 rgba(91,58,50,.85);padding:14px 16px}
+.stop-card h3{font-size:19px;line-height:1.4;margin:2px 0 4px}
+.stop-card p{margin:0 0 6px}
+.tip{background:var(--mustard-soft);border:1.5px dashed rgba(91,58,50,.55);border-radius:12px;padding:7px 11px;font-size:15px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--ink);border-radius:999px;padding:0 11px;font-size:13.5px;font-weight:900;line-height:1.9}
+.chip.food{background:var(--mustard-soft)} .chip.shop{background:var(--pink-soft)}
+.chip.spot{background:var(--green-soft)} .chip.move{background:var(--blue-soft)}
+.chip.stay{background:var(--purple-soft)} .chip.cafe{background:#f7e8d8}
+.map-link{display:inline-block;margin-top:8px;font-weight:900;font-size:15px;color:var(--red);text-decoration:none;border-bottom:2.5px solid var(--pink)}
+.day-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0 6px}
+.day-nav button{flex:1;cursor:pointer;background:var(--paper);border:var(--border);border-radius:16px;padding:11px;font:inherit;font-weight:900;font-size:16px;color:var(--ink);box-shadow:3px 3px 0 rgba(91,58,50,.85)}
+.day-nav button:disabled{opacity:.35;box-shadow:none;cursor:default}
+
+/* ---------- flights / hotels view ---------- */
+.hidden{display:none!important}
+.flight{display:flex;gap:14px;align-items:center}
+.flight .big{font-family:"Zen Maru Gothic",sans-serif;font-size:26px;font-weight:900;line-height:1.2}
+.hotel{display:flex;gap:14px}
+.hotel .date-badge{flex:none;width:64px;text-align:center;background:var(--pink-soft);border:var(--border);border-radius:14px;padding:8px 2px;font-weight:900;font-size:14px;line-height:1.4;height:fit-content}
+ul.notes{margin:6px 0;padding-left:22px}
+ul.notes li{margin:0 0 8px}
+.section-title{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:23px;margin:26px 2px 14px}
+.section-title::after{content:" ✦";color:var(--red)}
+footer{text-align:center;color:var(--ink2);font-size:14px;margin-top:30px}
+
+/* ---------- bottom nav ---------- */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;
+  display:flex;gap:4px;background:rgba(255,253,248,.96);border:var(--border);border-radius:999px;padding:6px;box-shadow:4px 4px 0 rgba(91,58,50,.85);max-width:calc(100vw - 24px)}
+.bottom-nav button,.bottom-nav a{border:0;background:transparent;cursor:pointer;text-decoration:none;color:var(--ink);font:inherit;font-weight:900;font-size:14.5px;border-radius:999px;padding:7px 15px;white-space:nowrap}
+.bottom-nav .active{background:var(--red);color:#fff}
+@media (max-width:420px){
+  h1{font-size:29px}.dogs{width:60px}.sync{font-size:13px;padding:4px 10px}
+  .tl{padding-left:74px}.tl::before{left:59px}.stop .time{left:-74px;width:46px;font-size:13px}.stop .pin{left:-22px}
+  body{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="head-top">
+      <img class="dogs" src="../assets/photos/gubao-dogs.webp" alt="咕寶小狗">
+      <div>
+        <p class="eyebrow">THAILAND TRIP · 2027</p>
+        <h1>清邁・清萊・湄康蓬</h1>
+        <p class="head-sub">2027.2.27 – 3.3 · 5天4夜 · 6 位旅伴</p>
+      </div>
+      <span class="sync">✈️ 即將出發</span>
+    </div>
+    <p class="route">
+      <span>清邁寧曼</span><b>→</b><span>清邁古城</span><b>→</b><span>清萊</span><b>→</b><span>湄康蓬</span><b>→</b><span>清邁</span>
+    </p>
+  </header>
+
+  <nav class="nav" aria-label="主要導覽">
+    <a href="../"><span class="ic">🏠</span>首頁</a>
+    <button type="button" id="nav-stay"><span class="ic">✈️</span>航班住宿</button>
+    <button type="button" id="nav-days" class="active"><span class="ic">🔔</span>每日行程</button>
+    <a href="../accounting/"><span class="ic">🎁</span>記帳</a>
+  </nav>
+
+  <div class="stripe" aria-hidden="true"></div>
+
+  <main id="view-days">
+    <div class="dates" id="dates" role="tablist" aria-label="選擇日期"></div>
+    <div id="day-content"></div>
+    <div class="day-nav">
+      <button type="button" id="prev-day">← 前一天</button>
+      <button type="button" id="next-day">下一天 →</button>
+    </div>
+  </main>
+
+  <main id="view-stay" class="hidden">
+    <h2 class="section-title">航班</h2>
+    <section class="card">
+      <div class="flight">
+        <div style="font-size:34px">🛫</div>
+        <div>
+          <div class="big">長榮 BR257</div>
+          <div>2/27（六）07:30 桃園第二航廈 → 10:35 清邁國際機場</div>
+          <div class="small">預計 12:00 前離開機場，專車接機直接上素帖山</div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="flight">
+        <div style="font-size:34px">🛬</div>
+        <div>
+          <div class="big">長榮 BR258</div>
+          <div>3/3（三）11:50 清邁 → 台北</div>
+          <div class="small">早餐後整理行李，約 09:30 抵達機場</div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">住宿總覽</h2>
+    <div id="hotels"></div>
+
+    <h2 class="section-title">出發前必看｜簽證・入境卡・現金</h2>
+    <section class="card">
+      <h3>🛂 簽證與護照</h3>
+      <p>臺灣普通護照短期觀光目前適用免簽，本團停留 5 天，通常無須事先辦觀光簽證。建議護照入境時仍有至少 6 個月效期，備妥回程機票與飯店訂房資訊。免簽條件可能變動，出發前請以泰國官方公告為準。</p>
+      <h3 style="margin-top:16px">📱 TDAC 電子入境卡</h3>
+      <p>所有旅客請在<b>抵達泰國前 3 天內</b>透過官方網站免費填寫 TDAC。本團 2/27 抵達，建議 2/25～2/26 填寫並保存確認資料。TDAC 不是簽證，申請網站須連網。</p>
+      <a class="link-btn" href="https://tdac.immigration.go.th/" target="_blank" rel="noopener">TDAC 官方申請網站 ↗</a>
+      <h3 style="margin-top:16px">💵 攜帶現金與換匯</h3>
+      <p>每人攜帶新臺幣 NT$20,000 現鈔作為入境財力證明備查（泰國規定每人至少 ฿20,000 或等值外幣現鈔，請依出發時匯率確認是否足額）；抵達泰國後再兌換泰銖供旅途使用，不必事先在臺灣換匯。</p>
+      <p class="small">官方參考：<a href="https://www.boca.gov.tw/" target="_blank" rel="noopener">外交部領事事務局</a>｜<a href="https://www.thaievisa.go.th/" target="_blank" rel="noopener">泰國電子簽證官方網站</a>｜<a href="https://tdac.immigration.go.th/" target="_blank" rel="noopener">TDAC</a>。泰國入境政策可能調整，出發前請再查核官方公告。</p>
+    </section>
+
+    <h2 class="section-title">穿衣與旅行提醒</h2>
+    <section class="card">
+      <h3>👕 穿衣建議</h3>
+      <p>2 月底～3 月初是清邁熱季開端，白天約 33–36°C、清晨涼爽。短袖＋薄外套洋蔥式穿法，防曬、帽子、墨鏡、水壺必備；進寺廟肩膀與膝蓋要遮住，帶一件薄披肩或長褲備用，好走的涼鞋或運動鞋最實在。</p>
+      <h3 style="margin-top:16px">📌 旅行小提醒</h3>
+      <ul class="notes">
+        <li>2/28 真心市集週六、日約 06:30–15:00；週日步行街約 17:00–22:00，主街從塔佩門延伸至帕辛寺，實際營業時間出發前確認。</li>
+        <li>清萊、湄康蓬兩天車程較長，暈車的團員先備暈車藥，山路慢慢開。</li>
+        <li>這段時間是泰北燒山季，空氣可能霧霧的，敏感的團員帶口罩備用。</li>
+        <li>按摩幾乎天天排，記得預留小費現金在身上。</li>
+      </ul>
+      <p class="small">美食與伴手禮為順路參考，營業時間可能變動，請以現場為準。</p>
+    </section>
+  </main>
+
+  <footer>小姐姐愛旅遊 · 泰國清邁 2027<br>行程時間僅供團員參考，交通及營業資訊請出發前再確認</footer>
+</div>
+
+<nav class="bottom-nav" aria-label="快速導覽">
+  <a href="../">🏠 首頁</a>
+  <button type="button" id="bn-days" class="active">📅 每日行程</button>
+  <button type="button" id="bn-stay">✈️ 航班住宿</button>
+  <a href="../accounting/">🎁 記帳</a>
+</nav>
+
+<script>
+const TMD = "https://www.tmd.go.th/en/";
+const MAP = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const CAT = {
+  food:{label:"🍜 餐廳",cls:"food"}, cafe:{label:"☕ 咖啡甜點",cls:"cafe"},
+  shop:{label:"🛍️ 購物",cls:"shop"}, spot:{label:"🛕 景點",cls:"spot"},
+  move:{label:"🚐 交通",cls:"move"}, stay:{label:"🏨 住宿",cls:"stay"}
+};
+const WX = (city,text)=>({city:city,temp:"清晨約 18–22°C · 白天 33–36°C",icon:"☀️",text:text,link:TMD});
+
+const DAYS = [
+{ n:1,date:"2/27",week:"週六",icon:"🛕",title:"抵達清邁・帕拉寺・雙龍寺",route:"桃園 → 清邁 → 素帖山 → 寧曼",
+  stay:"今晚住宿 · 寧曼 Moose Hotel Nimman（連住四晚）",
+  photo:"../assets/photos/cm-d1-doi-suthep.jpg",credit:"雙龍寺｜照片：KOSIN SUKHUM／Wikimedia Commons（CC BY-SA 4.0）",
+  wx:WX("清邁","熱季開端，白天熱、山上涼一點。一下飛機就上山，薄外套和防曬都放隨身包。"),
+  stops:[
+    {t:"07:30",cat:"move",name:"長榮 BR257 桃園 → 清邁",note:"07:30 桃園第二航廈出發，10:35 抵達清邁國際機場，預計 12:00 前離開機場，專車接機。",map:"Chiang Mai International Airport"},
+    {t:"12:00",cat:"move",name:"機場 → 帕拉寺",note:"12:00–12:50 專車接送上素帖山。",map:"Wat Pha Lat Chiang Mai"},
+    {t:"12:50",cat:"spot",name:"帕拉寺 Wat Pha Lat",note:"12:50–13:40 藏在林間的幽靜古寺，先在這裡慢下來。",tip:"🛕 進寺廟肩膀、膝蓋要遮住，薄披肩先準備好",map:"Wat Pha Lat Chiang Mai"},
+    {t:"14:05",cat:"spot",name:"雙龍寺 Wat Phra That Doi Suthep",note:"14:05–15:35 清邁地標金色佛塔，俯瞰整個清邁市區。",tip:"📸 觀景台看市景；伴手禮：寺廟周邊小物先看看，不急著買",map:"Wat Phra That Doi Suthep"},
+    {t:"16:30",cat:"stay",name:"入住 Moose Hotel Nimman",note:"15:35 下山，16:30–17:30 辦理入住休息。",map:"Moose Hotel Nimman Chiang Mai"},
+    {t:"17:30",cat:"food",name:"One Nimman・Ginger Farm Kitchen 晚餐",note:"寧曼商圈散步吃晚餐，第一天先用泰北菜開場。",tip:"🍛 泰北咖哩麵 Khao Soi、烤肉拼盤；One Nimman 順逛文創小店",map:"One Nimman Chiang Mai"},
+    {t:"19:30",cat:"spot",name:"按摩",note:"約 1–2 小時，飛機加爬山的第一天，用按摩收尾剛剛好。",map:"Nimman Chiang Mai massage"}
+  ]},
+{ n:2,date:"2/28",week:"週日",icon:"🧺",title:"真心市集・清邁古城・週日夜市",route:"寧曼 → 真心市集 → 古城 → 週日步行街",
+  stay:"今晚住宿 · 寧曼 Moose Hotel Nimman（連住四晚）",
+  photo:"../assets/photos/cm-d2-tha-phae.jpg",credit:"塔佩門｜照片：Jakub Hałun／Wikimedia Commons（CC BY-SA 4.0）",
+  wx:WX("清邁","白天熱、傍晚舒服。市集和古城都靠走路，水和帽子帶好，晚上逛夜市剛剛好。"),
+  stops:[
+    {t:"08:20",cat:"shop",name:"真心市集 Jing Jai Market",note:"08:00 飯店出發車程約 20 分，08:20–10:00 週末限定的文青市集，手作、農產、咖啡一次逛。",tip:"🧺 手作棉麻、陶器、咖啡豆；看到喜歡的先下手，週末才有",map:"Jing Jai Market Chiang Mai"},
+    {t:"10:10",cat:"shop",name:"瓦洛洛市場 Warorot Market",note:"10:10–11:30 在地人大市場，採買伴手禮的好地方。",tip:"🥭 芒果乾、龍眼乾、泰式香料、草藥膏；記得比價殺價",map:"Warorot Market Chiang Mai"},
+    {t:"12:00",cat:"spot",name:"古城四大寺巡禮（含午餐）",note:"11:30 步行約 1 公里前往塔佩門，12:00–15:30 塔佩門 → 清曼寺 → 契迪龍寺 → 盼道寺 → 帕辛寺，步行約 2 公里。",tip:"🛕 四間寺廟各有特色，契迪龍寺的大佛塔最震撼",map:"Tha Phae Gate Chiang Mai"},
+    {t:"15:30",cat:"spot",name:"帕辛寺附近泰式按摩",note:"15:30–17:30 走了一天古城，按摩回血。",map:"Wat Phra Singh Chiang Mai"},
+    {t:"17:30",cat:"shop",name:"週日步行街 Sunday Walking Street",note:"17:30–19:00 帕辛寺至塔佩門整條封街夜市，小吃、手作、路邊按摩都有。",tip:"🍢 泰式小吃邊走邊吃；伴手禮：手工皂、銀飾、棉麻衣",map:"Sunday Walking Street Chiang Mai"},
+    {t:"19:30",cat:"move",name:"返回寧曼飯店",note:"車程約 20 分，早點休息，明天清萊長途日。",map:"Moose Hotel Nimman Chiang Mai"}
+  ]},
+{ n:3,date:"3/1",week:"週一",icon:"🤍",title:"清萊一日遊・白廟・藍廟・紅廟",route:"清邁 → 清萊 → 清邁",
+  stay:"今晚住宿 · 寧曼 Moose Hotel Nimman（連住四晚）",
+  photo:"../assets/photos/cm-d3-white-temple.jpg",credit:"清萊白廟｜照片：Chainwit.／Wikimedia Commons（CC BY 4.0）",
+  wx:WX("清萊","白天一樣熱，寺廟多在戶外。防曬補好，白色衣服拍照最襯白廟。"),
+  stops:[
+    {t:"07:00",cat:"move",name:"飯店 → 清萊溫泉",note:"車程約 80 分，早出發避開人潮。",map:"Mae Kachan Hot Spring"},
+    {t:"08:20",cat:"spot",name:"清萊溫泉 Mae Kachan Hot Spring",note:"08:20–08:40 洗手間、泡腳、休息，長途車的中途站。",map:"Mae Kachan Hot Spring"},
+    {t:"10:40",cat:"spot",name:"白廟 Wat Rong Khun",note:"08:40 出發車程約 100 分，10:40–11:40 純白鑲鏡的夢幻寺廟，清萊必訪。",tip:"📸 奈何橋和白色主殿最好拍；進殿不能拍照",map:"Wat Rong Khun Chiang Rai"},
+    {t:"12:00",cat:"cafe",name:"ABONZO YAMA MITSU",note:"12:00–13:30 午餐、綿羊農場、拍照，山景咖啡廳放鬆一下。",map:"ABONZO YAMA MITSU Chiang Rai"},
+    {t:"13:50",cat:"spot",name:"藍廟 Wat Rong Suea Ten",note:"13:50–14:30 深藍金紋的華麗寺廟，和白廟完全不同風格。",map:"Wat Rong Suea Ten Chiang Rai"},
+    {t:"14:50",cat:"spot",name:"紅廟 Wat Chiang Yuen",note:"14:50–15:30 紅色系寺廟，白藍紅三廟一次收集。",map:"Wat Chiang Yuen Chiang Rai"},
+    {t:"15:30",cat:"move",name:"返回寧曼飯店",note:"15:30–19:00 含途中短暫休息，約 3.5 小時，車上好好睡一覺。",map:"Moose Hotel Nimman Chiang Mai"},
+    {t:"21:00",cat:"spot",name:"飯店附近按摩",note:"21:00–22:00 約 1 小時，長途日用按摩結尾。",map:"Nimman Chiang Mai massage"}
+  ]},
+{ n:4,date:"3/2",week:"週二",icon:"🌿",title:"湄康蓬瀑布・山村・巨樹咖啡",route:"清邁 → 湄康蓬 → 寧曼",
+  stay:"今晚住宿 · 寧曼 Moose Hotel Nimman（連住四晚）",
+  photo:"../assets/photos/cm-d4-mae-kampong.jpg",credit:"湄康蓬溪中廟｜照片：Iudexvivorum／Wikimedia Commons（CC0）",
+  wx:WX("湄康蓬","山村比市區涼快，溪邊更舒服。好走的鞋，瀑布步道小心濕滑。"),
+  stops:[
+    {t:"08:00",cat:"move",name:"飯店 → 湄康蓬瀑布",note:"車程約 90 分，山路慢慢開。",map:"Mae Kampong Waterfall"},
+    {t:"09:30",cat:"spot",name:"湄康蓬瀑布 Mae Kampong Waterfall",note:"09:30–10:10 停留約 40 分，林間瀑布吸芬多精。",map:"Mae Kampong Waterfall"},
+    {t:"10:20",cat:"spot",name:"湄康蓬村 Mae Kampong Village",note:"10:20–12:20 百年山村老街，含溪中廟 Wat Kanthaprueksa，約 120 分慢慢逛。",tip:"🍵 村裡咖啡和茶葉有名；伴手禮：山茶、咖啡豆、手作小物",map:"Mae Kampong Village"},
+    {t:"13:00",cat:"cafe",name:"The Giant Chiang Mai 巨樹咖啡廳",note:"12:20 出發車程約 40 分，13:00–14:30 午餐、咖啡、吊橋拍照，坐在巨樹上喝咖啡。",tip:"📸 吊橋和樹屋座位最好拍，先拍照再吃飯",map:"The Giant Chiang Mai"},
+    {t:"14:30",cat:"move",name:"返回寧曼飯店",note:"車程約 105 分，回飯店休息一下。",map:"Moose Hotel Nimman Chiang Mai"},
+    {t:"17:00",cat:"shop",name:"One Nimman／MAYA 商圈",note:"17:00–19:00 逛街、吃飯，最後一晚把想買的補齊。",tip:"🛍️ 泰國設計品牌、香氛、零食伴手禮最後採買",map:"MAYA Lifestyle Shopping Center Chiang Mai"},
+    {t:"19:30",cat:"spot",name:"飯店附近按摩",note:"19:30–21:30 約 1–2 小時，完美收尾。",map:"Nimman Chiang Mai massage"}
+  ]},
+{ n:5,date:"3/3",week:"週三",icon:"🏠",title:"清邁返程・平安回家",route:"寧曼 → 清邁機場 → 桃園",
+  stay:"今天返台 · 無住宿安排",
+  photo:"../assets/photos/cm-d5-old-city.jpg",credit:"帕辛寺｜照片：Stefan Fussan／Wikimedia Commons（CC BY-SA 3.0）",
+  wx:WX("清邁","最後一天一樣晴朗炎熱，機場冷氣強，薄外套帶在身上。"),
+  stops:[
+    {t:"早餐後",cat:"food",name:"飯店早餐・整理行李",note:"慢慢吃早餐，檢查護照、伴手禮和行李重量。",map:"Moose Hotel Nimman Chiang Mai"},
+    {t:"約 09:30",cat:"move",name:"抵達清邁國際機場",note:"預計 09:30 左右抵達機場，辦理報到出境。",map:"Chiang Mai International Airport"},
+    {t:"11:50",cat:"move",name:"長榮 BR258 清邁 → 台北",note:"11:50 起飛返台，平安回家。",map:"Chiang Mai International Airport"}
+  ]}
+];
+
+const HOTELS = [
+  {d:"2/27–3/2",name:"清邁寧曼｜Moose Hotel Nimman 寧曼慕斯飯店",note:"連住四晚，寧曼商圈生活機能方便，One Nimman、MAYA 都在附近",map:"Moose Hotel Nimman Chiang Mai"}
+];
+
+const datesEl = document.getElementById("dates");
+const contentEl = document.getElementById("day-content");
+let current = 0;
+
+DAYS.forEach((day,i)=>{
+  const b=document.createElement("button");
+  b.type="button"; b.className="date"; b.setAttribute("role","tab");
+  b.innerHTML=`<span class="dot">${day.icon}</span><span class="d">Day ${day.n}</span><span class="n">${day.date}</span><span class="w">${day.week}</span>`;
+  b.addEventListener("click",()=>showDay(i,true));
+  datesEl.appendChild(b);
+});
+
+function counts(day){
+  const c={food:0,shop:0,spot:0};
+  day.stops.forEach(s=>{ if(c[s.cat]!==undefined)c[s.cat]++; });
+  const parts=[];
+  if(c.food)parts.push(`🍜 餐廳 ${c.food}`);
+  if(c.shop)parts.push(`🛍️ 購物 ${c.shop}`);
+  if(c.spot)parts.push(`🛕 景點 ${c.spot}`);
+  return parts.map(p=>`<span>${p}</span>`).join("");
+}
+
+function showDay(i,scroll){
+  current=Math.max(0,Math.min(DAYS.length-1,i));
+  const day=DAYS[current];
+  [...datesEl.children].forEach((el,j)=>el.classList.toggle("active",j===current));
+  datesEl.children[current].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+  const stops=day.stops.map(s=>{
+    const cat=CAT[s.cat];
+    return `<div class="stop">
+      <div class="time">${s.t}</div><div class="pin ${cat.cls}"></div>
+      <div class="stop-card">
+        <span class="chip ${cat.cls}">${cat.label}</span>
+        <h3>${s.name}</h3><p>${s.note}</p>
+        ${s.tip?`<div class="tip">${s.tip}</div>`:""}
+        ${s.map?`<a class="map-link" href="${MAP(s.map)}" target="_blank" rel="noopener">📍 Google Maps ↗</a>`:""}
+      </div></div>`;
+  }).join("");
+  contentEl.innerHTML=`
+    <section class="card weather">
+      <h3>🌤️ 預估天氣</h3>
+      <div class="wx-row"><div class="wx-ic">${day.wx.icon}</div>
+        <div><div class="temp">${day.wx.city} <small>${day.wx.temp}</small></div>
+        <p style="margin:2px 0 0">${day.wx.text}</p></div></div>
+      <a class="link-btn" href="${day.wx.link}" target="_blank" rel="noopener">🌤️ 看最新預報（泰國氣象局 TMD）</a>
+      <p class="small" style="margin:8px 0 0">還沒有正式預報，這是 2 月底～3 月初熱季開端的季節參考氣溫，僅供穿衣參考；這段時間也是泰北燒山季，空氣可能有霧霾。出發前 3–5 天再查一次。</p>
+    </section>
+    <section class="card summary">
+      <div class="small" style="font-weight:900;letter-spacing:.08em">DAY ${day.n} · ${day.date}（${day.week}）· ${day.route}</div>
+      <h2>${day.icon} ${day.title}</h2>
+      <span class="stay">🏨 ${day.stay}</span>
+      <div class="counts">${counts(day)}</div>
+      <img class="hero" src="${day.photo}" alt="${day.title}" loading="lazy">
+      <p class="credit">${day.credit}</p>
+    </section>
+    <div class="tl">${stops}</div>`;
+  document.getElementById("prev-day").disabled = current===0;
+  document.getElementById("next-day").disabled = current===DAYS.length-1;
+  if(scroll) window.scrollTo({top:datesEl.offsetTop-14,behavior:"smooth"});
+}
+document.getElementById("prev-day").addEventListener("click",()=>showDay(current-1,true));
+document.getElementById("next-day").addEventListener("click",()=>showDay(current+1,true));
+
+document.getElementById("hotels").innerHTML = HOTELS.map(h=>`
+  <section class="card"><div class="hotel">
+    <div class="date-badge">${h.d}</div>
+    <div><h3>${h.name}</h3><p style="margin:0">${h.note}</p>
+    <a class="map-link" href="${MAP(h.map)}" target="_blank" rel="noopener">📍 Google Maps ↗</a></div>
+  </div></section>`).join("");
+
+function showView(stay){
+  document.getElementById("view-days").classList.toggle("hidden",stay);
+  document.getElementById("view-stay").classList.toggle("hidden",!stay);
+  document.getElementById("nav-days").classList.toggle("active",!stay);
+  document.getElementById("nav-stay").classList.toggle("active",stay);
+  document.getElementById("bn-days").classList.toggle("active",!stay);
+  document.getElementById("bn-stay").classList.toggle("active",stay);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("nav-days").addEventListener("click",()=>showView(false));
+document.getElementById("nav-stay").addEventListener("click",()=>showView(true));
+document.getElementById("bn-days").addEventListener("click",()=>showView(false));
+document.getElementById("bn-stay").addEventListener("click",()=>showView(true));
+
+showDay(0,false);
+</script>
+</body>
+</html>
