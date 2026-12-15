@@ -8,13 +8,13 @@ body{margin:0;font-family:"Noto Sans TC",sans-serif;color:#3d2f26;background:lin
 button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1020px;margin:0 auto;padding:20px 18px 60px}
 /* E 足跡地圖頁首 */
-.maphead{position:relative;background:linear-gradient(135deg,#ffd9a0 0%,#ffb38a 45%,#f78fb0 100%);border-radius:26px;color:#5c2e1e;padding:22px 20px 6px;overflow:hidden;box-shadow:0 16px 36px rgba(247,143,176,.28)}
+.maphead{position:relative;background:linear-gradient(135deg,#ffd9a0 0%,#ffb38a 45%,#f78fb0 100%);border-radius:26px;color:#5c2e1e;padding:34px 24px 14px;overflow:hidden;box-shadow:0 16px 36px rgba(247,143,176,.28)}
 .maphead:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1.6px,transparent 1.6px);background-size:20px 20px;opacity:.6}
 .maphead h1{position:relative;font-size:clamp(30px,6.5vw,44px);font-weight:900;letter-spacing:.1em;margin:0 0 4px;white-space:nowrap}
 .t-char{display:inline-block;opacity:0;animation:tloop 5.5s cubic-bezier(.2,1.4,.4,1) infinite;animation-delay:calc(.2s + var(--i)*.22s)}
 @keyframes tloop{0%{opacity:0;transform:translateY(.35em) scale(.6)}6%{opacity:1;transform:translateY(-.06em) scale(1.08)}10%,68%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(.12em) scale(.85)}}
 .maphead p{position:relative;margin:0;color:#8a4a33;font-size:15px}
-.pins{position:relative;height:118px;margin-top:2px}
+.pins{position:relative;height:152px;margin-top:6px}
 .gubao{position:absolute;left:12px;bottom:6px;width:min(36%,128px);z-index:3;pointer-events:none}
 .gubao img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(140,60,20,.3));animation:dogsway 2.8s ease-in-out infinite alternate;transform-origin:50% 88%}
 @keyframes dogsway{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-3px) rotate(2deg)}}
@@ -49,7 +49,7 @@ button{font-family:inherit;cursor:pointer}
 .muted{color:#9a8570;font-size:15px;margin-left:8px}
 .login{display:block;text-align:center;margin-top:40px;color:#8a6a4f;font-size:15px;text-decoration:none}
 footer{text-align:center;color:#b3a28c;font-size:13px;padding:0 18px 34px}
-@media(max-width:560px){.pins{height:104px}.pin{font-size:12px}.pin i{font-size:21px}}
+@media(max-width:560px){.maphead{padding:30px 20px 12px}.pins{height:140px}.pin{font-size:12px}.pin i{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.go .p,.pin i,.t-char,.gubao img{animation:none}.t-char{opacity:1}}
 </style></head><body>
 <div class="wrap">
