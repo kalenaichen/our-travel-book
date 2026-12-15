@@ -62,6 +62,17 @@ h1{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-weight:900;font-
 .stop-card p{margin:0}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--ink);border-radius:999px;padding:0 11px;font-size:13.5px;font-weight:900;line-height:1.9;background:var(--green-soft)}
 .chip.move{background:var(--blue-soft)} .chip.shop{background:var(--pink-soft)}
+.own-photos{position:relative;background:var(--paper);border:var(--border);border-radius:20px;box-shadow:5px 5px 0 var(--mustard);padding:18px;margin:20px 0 18px}
+.own-photos h2{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:23px;line-height:1.35;margin:0}
+.own-photos .hint{margin:4px 0 0;color:var(--ink2);font-size:15px;font-weight:700}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 2px}
+.photo-grid figure{margin:0}
+.photo-grid a{display:block;border-radius:16px;overflow:hidden;border:var(--border);box-shadow:3px 3px 0 rgba(91,58,50,.85)}
+.photo-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-grid figcaption{text-align:center;font-size:15px;color:var(--ink2);padding:6px 2px 0;line-height:1.5;font-weight:700}
+.photo-slot{aspect-ratio:4/3;border:2.5px dashed rgba(91,58,50,.45);border-radius:16px;background:var(--mustard-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink2);font-weight:900;font-size:15.5px;text-align:center;padding:8px}
+.photo-slot .cam{font-size:30px;line-height:1.2}
+@media (max-width:520px){.photo-grid{gap:10px}.photo-grid figcaption{font-size:14px}.photo-slot{font-size:14.5px}}
 .day-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0 6px}
 .day-nav button{flex:1;cursor:pointer;background:var(--paper);border:var(--border);border-radius:16px;padding:11px;font:inherit;font-weight:900;font-size:16px;color:var(--ink);box-shadow:3px 3px 0 rgba(91,58,50,.85)}
 .day-nav button:disabled{opacity:.35;box-shadow:none;cursor:default}
@@ -107,19 +118,19 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;margin-top:26px}
 <script>
 const DAYS=[
  {date:"8/26",week:"週三",icon:"🏯",title:"抵達松山・登松山城",
-  photo:"../assets/photos/shikoku-d1-matsuyama-castle.jpg?v=20261215-photo",credit:"松山城｜照片：Wikimedia Commons",
+  photo:"../assets/photos/shikoku-d1-matsuyama-castle.jpg?v=20261215-photo",credit:"松山城｜照片：Wikimedia Commons",ownPhotos:[],
   stops:[
    {cat:"move",label:"✈️ 交通",name:"桃園機場 → 松山空港",note:"飛抵愛媛松山，展開四國五天之旅。"},
    {cat:"spot",label:"🏯 景點",name:"松山城（搭纜車上山）",note:"日本僅存 12 天守之一、海拔最高的城堡，天守閣上 360 度看整個松山市。"},
    {cat:"spot",label:"🏛️ 景點",name:"萬翠莊",note:"1922 年法國文藝復興風格建築，愛媛最早的鋼筋混凝土建築之一，建築與藝術巡禮。"}]},
  {date:"8/27",week:"週四",icon:"🌉",title:"祖谷葛橋・大步危・栗林公園",
-  photo:"../assets/photos/shikoku-d2-ritsurin.jpg?v=20261215-photo",credit:"栗林公園｜照片：Wikimedia Commons",
+  photo:"../assets/photos/shikoku-d2-ritsurin.jpg?v=20261215-photo",credit:"栗林公園｜照片：Wikimedia Commons",ownPhotos:[],
   stops:[
    {cat:"spot",label:"🌉 景點",name:"祖谷葛橋",note:"日本三大奇橋之一，葛藤編成的吊橋，橋下溪流一覽無遺，走起來搖搖擺擺。"},
    {cat:"spot",label:"🚤 景點",name:"大步危溪谷遊船",note:"乘船穿梭吉野川切割出的峽谷，峭壁如刀砍斧削。"},
    {cat:"spot",label:"🌳 景點",name:"栗林公園",note:"四國名園，6 池 13 假山的迴遊式庭園，一步一景。"}]},
  {date:"8/28",week:"週五",icon:"🧹",title:"小豆島一日遊",
-  photo:"../assets/photos/shikoku-d3-shodoshima.jpg?v=20261215-photo",credit:"小豆島橄欖公園希臘風車｜照片：Wikimedia Commons",
+  photo:"../assets/photos/shikoku-d3-shodoshima.jpg?v=20261215-photo",credit:"小豆島橄欖公園希臘風車｜照片：Wikimedia Commons",ownPhotos:[],
   stops:[
    {cat:"move",label:"⛴️ 交通",name:"渡輪 高松 → 土庄",note:"搭渡輪登上瀨戶內海的小豆島。"},
    {cat:"spot",label:"🫒 景點",name:"小豆島橄欖公園",note:"日本橄欖發祥地，《魔女宅急便》拍攝地，白色希臘風車前騎掃把拍照最熱門。"},
@@ -127,13 +138,13 @@ const DAYS=[
    {cat:"spot",label:"🌊 景點",name:"天使之路",note:"退潮才浮現的沙洲小路，傳說與心愛的人一起走過能實現心願。"},
    {cat:"move",label:"⛴️ 交通",name:"渡輪 土庄 → 高松",note:"傍晚搭渡輪返回高松。"}]},
  {date:"8/29",week:"週六",icon:"♨️",title:"金刀比羅宮・道後溫泉",
-  photo:"../assets/photos/shikoku-d4-dogo.jpg?v=20261215-photo",credit:"道後溫泉本館｜照片：Wikimedia Commons",
+  photo:"../assets/photos/shikoku-d4-dogo.jpg?v=20261215-photo",credit:"道後溫泉本館｜照片：Wikimedia Commons",ownPhotos:[],
   stops:[
    {cat:"spot",label:"⛩️ 景點",name:"金刀比羅宮",note:"一生必訪一次，爬 785 階石階到本宮，表參道商店街一路熱鬧。"},
    {cat:"shop",label:"🛍️ 購物",name:"免稅店",note:"採買伴手禮時間。"},
    {cat:"spot",label:"♨️ 景點",name:"道後溫泉街散策",note:"三千年古湯，《神隱少女》油屋取材地，還有少爺音樂鐘。"}]},
  {date:"8/30",week:"週日",icon:"✈️",title:"松山返台",
-  photo:"../assets/photos/shikoku-d5-matsuyama-airport.jpg?v=20261215-photo",credit:"松山空港｜照片：Wikimedia Commons",
+  photo:"../assets/photos/shikoku-d5-matsuyama-airport.jpg?v=20261215-photo",credit:"松山空港｜照片：Wikimedia Commons",ownPhotos:[],
   stops:[
    {cat:"move",label:"✈️ 交通",name:"松山空港 → 桃園機場",note:"帶著四國的回憶回家，結束五天員工旅遊。"}]}
 ];
@@ -155,7 +166,15 @@ function render(){
         <div class="stop-card"><span class="chip ${s.cat}">${s.label}</span>
         <h3>${s.name}</h3><p>${s.note}</p></div>
       </div>`).join("")}
-    </div>`;
+    </div>
+    <section class="own-photos" aria-label="我們的照片">
+      <h2>📷 我們的照片</h2>
+      <p class="hint">${d.date} 這天可以放 2–4 張我們的旅遊照片</p>
+      <div class="photo-grid">${(d.ownPhotos&&d.ownPhotos.length)
+        ? d.ownPhotos.map(ph=>`<figure><a href="${ph.src}"><img src="${ph.src}" alt="${ph.caption||"我們的照片"}" loading="lazy"></a>${ph.caption?`<figcaption>${ph.caption}</figcaption>`:""}</figure>`).join("")
+        : Array.from({length:4},()=>`<div class="photo-slot"><span class="cam">📷</span><span>照片待補</span></div>`).join("")}
+      </div>
+    </section>`;
   document.getElementById("prev").disabled=cur===0;
   document.getElementById("next").disabled=cur===DAYS.length-1;
   datesEl.querySelectorAll(".date").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render();});
