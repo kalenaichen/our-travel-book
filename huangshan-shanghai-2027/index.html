@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>黃山・徽州古韻・上海漫遊｜小姐姐愛旅遊</title>
+<meta name="description" content="2027/4/3–4/10 黃山・徽州・上海 8天7夜行程">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#3a3f3a; --ink2:#6f7a6e; --cream:#fff8ee; --paper:#fffdf8;
+  --pink:#e9c46a; --pink-soft:#fdf3dc; --red:#2f5d50; --red-soft:#dcebe2;
+  --green:#7fae7a; --green-soft:#e8f3e4; --mustard:#e9b44c; --mustard-soft:#fdf3dc;
+  --blue:#7aa7c7; --blue-soft:#e7f0f7; --purple:#a58ac2; --purple-soft:#f0eaf8;
+  --border:2px solid var(--ink);
+  --shadow:4px 4px 0 rgba(58,63,58,.9);
+  --shadow-pink:5px 5px 0 var(--pink);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;line-height:1.65;
+  background-color:var(--cream);
+  background-image:
+    linear-gradient(rgba(47,93,80,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(47,93,80,.08) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 120px}
+
+/* ---------- header ---------- */
+.head{position:relative;padding:6px 2px 2px}
+.head-top{display:flex;align-items:flex-start;gap:12px}
+.dogs{width:74px;height:auto;flex:none;filter:drop-shadow(2px 3px 0 rgba(58,63,58,.18));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.dogs{animation:none}}
+.eyebrow{font-size:13px;font-weight:900;letter-spacing:.22em;color:var(--red);margin:2px 0 0}
+h1{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-weight:900;font-size:34px;line-height:1.2;margin:2px 0 4px;letter-spacing:.02em}
+.head-sub{margin:0;color:var(--ink2);font-weight:700;font-size:15.5px}
+.sync{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--pink-soft);border:var(--border);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:900;box-shadow:3px 3px 0 var(--pink)}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--green);border:1.5px solid var(--ink);display:inline-block}
+.route{margin:14px 0 0;font-weight:900;font-size:15.5px}
+.route span{background:#fff;border:var(--border);border-radius:999px;padding:2px 11px;display:inline-block;margin:0 2px 6px 0;box-shadow:2.5px 2.5px 0 var(--pink)}
+.route b{color:var(--red);margin-right:4px}
+
+/* ---------- icon nav ---------- */
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.nav button,.nav a{
+  appearance:none;text-decoration:none;text-align:center;cursor:pointer;
+  background:var(--paper);border:var(--border);border-radius:18px;
+  padding:10px 2px 8px;font:inherit;font-weight:900;font-size:15px;color:var(--ink);
+  box-shadow:3px 3px 0 rgba(58,63,58,.85);transition:transform .12s,box-shadow .12s,background .12s;
+}
+.nav .ic{display:block;font-size:25px;line-height:1.25}
+.nav button.active{background:var(--red-soft)}
+.nav button:active,.nav a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(58,63,58,.85)}
+.stripe{height:10px;border:var(--border);border-radius:99px;margin:16px 0 18px;
+  background:repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px,var(--green) 28px 42px,#fff 42px 56px)}
+
+/* ---------- date selector ---------- */
+.dates{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dates::-webkit-scrollbar{display:none}
+.date{flex:none;width:76px;text-align:center;cursor:pointer;background:var(--paper);border:var(--border);border-radius:18px;padding:9px 0 8px;font:inherit;color:var(--ink);box-shadow:3px 3px 0 rgba(58,63,58,.85);transition:transform .12s,background .12s,color .12s}
+.date .d{display:block;font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--ink2)}
+.date .n{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:23px;font-weight:900;line-height:1.25}
+.date .w{display:block;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.date .dot{display:block;font-size:15px;line-height:1.1}
+.date.active{background:var(--red);color:#fff;transform:translateY(-3px)}
+.date.active .d,.date.active .w{color:#dcebe2}
+
+/* ---------- cards ---------- */
+.card{position:relative;background:var(--paper);border:var(--border);border-radius:20px;box-shadow:var(--shadow-pink);padding:18px;margin:0 0 18px}
+.card::before{content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg);width:104px;height:24px;border-radius:3px;
+  background:repeating-linear-gradient(45deg,rgba(233,196,106,.95) 0 10px,rgba(253,243,220,.95) 10px 20px);border:1.5px dashed rgba(58,63,58,.35)}
+.card h2{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:24px;line-height:1.35;margin:4px 0 6px}
+.card h3{font-size:18px;margin:0 0 6px}
+.small{font-size:14.5px;color:var(--ink2)}
+.weather{background:linear-gradient(180deg,#fffdf8,#fdf3ec)}
+.weather .temp{font-family:"Zen Maru Gothic",sans-serif;font-size:25px;font-weight:900}
+.weather .temp small{font-size:16px;color:var(--ink2)}
+.wx-row{display:flex;gap:12px;align-items:flex-start}
+.wx-ic{flex:none;width:56px;height:56px;border:var(--border);border-radius:16px;background:var(--mustard-soft);display:grid;place-items:center;font-size:30px;box-shadow:3px 3px 0 var(--mustard)}
+.link-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#fff;border:var(--border);border-radius:999px;padding:5px 15px;font-weight:900;font-size:15px;text-decoration:none;box-shadow:3px 3px 0 var(--pink)}
+.link-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pink)}
+.summary .stay{display:inline-block;background:var(--pink-soft);border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:900;font-size:14.5px;margin:4px 0 8px}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.counts span{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14.5px;font-weight:700}
+.hero{width:100%;height:190px;object-fit:cover;border:var(--border);border-radius:16px;display:block;margin-top:12px}
+.credit{font-size:12.5px;color:var(--ink2);margin:6px 2px 0;text-align:right}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:6px 0 4px;padding-left:86px}
+.tl::before{content:"";position:absolute;left:69px;top:14px;bottom:14px;border-left:3px dashed rgba(58,63,58,.4)}
+.stop{position:relative;margin:0 0 16px}
+.stop .time{position:absolute;left:-86px;top:14px;width:56px;text-align:right;font-weight:900;font-size:14.5px;line-height:1.35}
+.stop .pin{position:absolute;left:-24px;top:16px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--ink);z-index:1}
+.stop .pin.food{background:var(--mustard)} .stop .pin.shop{background:var(--pink)}
+.stop .pin.spot{background:var(--green)} .stop .pin.move{background:var(--blue)}
+.stop .pin.stay{background:var(--purple)} .stop .pin.cafe{background:#d9a066}
+.stop-card{background:var(--paper);border:var(--border);border-radius:18px;box-shadow:4px 4px 0 rgba(58,63,58,.85);padding:14px 16px}
+.stop-card h3{font-size:19px;line-height:1.4;margin:2px 0 4px}
+.stop-card p{margin:0 0 6px}
+.tip{background:var(--mustard-soft);border:1.5px dashed rgba(58,63,58,.55);border-radius:12px;padding:7px 11px;font-size:15px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--ink);border-radius:999px;padding:0 11px;font-size:13.5px;font-weight:900;line-height:1.9}
+.chip.food{background:var(--mustard-soft)} .chip.shop{background:var(--pink-soft)}
+.chip.spot{background:var(--green-soft)} .chip.move{background:var(--blue-soft)}
+.chip.stay{background:var(--purple-soft)} .chip.cafe{background:#f7e8d8}
+.map-link{display:inline-block;margin-top:8px;font-weight:900;font-size:15px;color:var(--red);text-decoration:none;border-bottom:2.5px solid var(--pink)}
+.day-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0 6px}
+.day-nav button{flex:1;cursor:pointer;background:var(--paper);border:var(--border);border-radius:16px;padding:11px;font:inherit;font-weight:900;font-size:16px;color:var(--ink);box-shadow:3px 3px 0 rgba(58,63,58,.85)}
+.day-nav button:disabled{opacity:.35;box-shadow:none;cursor:default}
+
+/* ---------- flights / hotels view ---------- */
+.hidden{display:none!important}
+.flight{display:flex;gap:14px;align-items:center}
+.flight .big{font-family:"Zen Maru Gothic",sans-serif;font-size:26px;font-weight:900;line-height:1.2}
+.hotel{display:flex;gap:14px}
+.hotel .date-badge{flex:none;width:64px;text-align:center;background:var(--pink-soft);border:var(--border);border-radius:14px;padding:8px 2px;font-weight:900;font-size:14px;line-height:1.4;height:fit-content}
+ul.notes{margin:6px 0;padding-left:22px}
+ul.notes li{margin:0 0 8px}
+.section-title{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:23px;margin:26px 2px 14px}
+.section-title::after{content:" ✦";color:var(--red)}
+footer{text-align:center;color:var(--ink2);font-size:14px;margin-top:30px}
+
+/* ---------- bottom nav ---------- */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;
+  display:flex;gap:4px;background:rgba(255,253,248,.96);border:var(--border);border-radius:999px;padding:6px;box-shadow:4px 4px 0 rgba(58,63,58,.85);max-width:calc(100vw - 24px)}
+.bottom-nav button,.bottom-nav a{border:0;background:transparent;cursor:pointer;text-decoration:none;color:var(--ink);font:inherit;font-weight:900;font-size:14.5px;border-radius:999px;padding:7px 15px;white-space:nowrap}
+.bottom-nav .active{background:var(--red);color:#fff}
+@media (max-width:420px){
+  h1{font-size:29px}.dogs{width:60px}.sync{font-size:13px;padding:4px 10px}
+  .tl{padding-left:74px}.tl::before{left:59px}.stop .time{left:-74px;width:46px;font-size:13px}.stop .pin{left:-22px}
+  body{font-size:16.5px}
+}
+
+/* Hui accents: pine, fish lantern, rapeseed */
+.hui-deco{display:flex;justify-content:center;gap:14px;font-size:22px;margin:-6px 0 14px}
+.hui-deco span{display:inline-block;animation:sway 3.4s ease-in-out infinite}
+.hui-deco span:nth-child(2){animation-delay:.4s}.hui-deco span:nth-child(3){animation-delay:.8s}
+.hui-deco span:nth-child(4){animation-delay:1.2s}.hui-deco span:nth-child(5){animation-delay:1.6s}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.hui-deco span{animation:none}}
+.card::after{content:"🌼";position:absolute;top:-14px;right:16px;font-size:20px;transform:rotate(12deg);filter:drop-shadow(1px 2px 0 rgba(58,63,58,.25))}
+.section-title::after{content:" 🌲🏮"}
+.route .deco{border:0;background:transparent;box-shadow:none;font-size:21px;padding:0 2px;vertical-align:-3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="head-top">
+      <img class="dogs" src="../assets/photos/gubao-dogs.webp" alt="咕寶小狗">
+      <div>
+        <p class="eyebrow">HUANGSHAN · SHANGHAI · 2027</p>
+        <h1>黃山・徽州古韻・上海漫遊</h1>
+        <p class="head-sub">2027.4.3 – 4.10 · 8天7夜 · 5 人同行</p>
+      </div>
+      <span class="sync">✈️ 即將出發</span>
+    </div>
+    <p class="route">
+      <span>屯溪</span><b>→</b><span>徽州古城</span><b>→</b><span>婺源篁嶺</span><b>→</b><span>西遞・宏村</span><b>→</b><span>黃山</span><b>→</b><span>上海</span><span class="deco" aria-hidden="true">🌲</span>
+    </p>
+  </header>
+
+  <nav class="nav" aria-label="主要導覽">
+    <a href="../"><span class="ic">🏠</span>首頁</a>
+    <button type="button" id="nav-stay"><span class="ic">✈️</span>航班住宿</button>
+    <button type="button" id="nav-days" class="active"><span class="ic">🔔</span>每日行程</button>
+    <a href="../accounting/"><span class="ic">🎁</span>記帳</a>
+  </nav>
+
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="hui-deco" aria-hidden="true"><span>🌲</span><span>🏮</span><span>🌼</span><span>🐟</span><span>🌲</span></div>
+
+  <main id="view-days">
+    <div class="dates" id="dates" role="tablist" aria-label="選擇日期"></div>
+    <div id="day-content"></div>
+    <div class="day-nav">
+      <button type="button" id="prev-day">← 前一天</button>
+      <button type="button" id="next-day">下一天 →</button>
+    </div>
+  </main>
+
+  <main id="view-stay" class="hidden">
+    <h2 class="section-title">航班與高鐵</h2>
+    <section class="card">
+      <div class="flight">
+        <div style="font-size:34px">🛫</div>
+        <div>
+          <div class="big">中國國際航空 CA150</div>
+          <div>4/3（六）12:30 桃園 → 14:20 杭州蕭山機場</div>
+          <div class="small">抵達後搭地鐵 19 號線至杭州東站，轉高鐵前往黃山北站</div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="flight">
+        <div style="font-size:34px">🚄</div>
+        <div>
+          <div class="big">高鐵兩段</div>
+          <div>4/3 約 18:00 杭州東 → 黃山北（班次待定）</div>
+          <div>4/8 下午 黃山北 → 上海虹橋（班次待定）</div>
+          <div class="small">班次確定後再更新到這裡</div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="flight">
+        <div style="font-size:34px">🛬</div>
+        <div>
+          <div class="big">中國國際航空 CA197</div>
+          <div>4/10（六）12:15 上海虹橋 → 14:15 台北松山</div>
+          <div class="small">建議 09:15 前抵達虹橋機場</div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">住宿總覽</h2>
+    <div id="hotels"></div>
+
+    <h2 class="section-title">穿衣與旅行提醒</h2>
+    <section class="card">
+      <h3>🧥 穿衣建議</h3>
+      <p>4 月初徽州春意正濃，屯溪、上海白天約 18–23°C、早晚約 11–14°C，薄外套加長袖剛好；黃山山上明顯冷很多，山頂約 3–12°C 又有風，登山那天保暖外套、防風雨衣物、帽子手套都帶上。古村石板路和黃山步道都靠走，舒適防滑鞋最重要。</p>
+      <h3 style="margin-top:16px">📌 旅行小提醒</h3>
+      <ul class="notes">
+        <li>攜帶有效台胞證、護照、常用藥品。</li>
+        <li>清明期間人潮較多，行程時間依交通、排隊及天候彈性調整。</li>
+        <li>黃山分組活動（西海大峽谷自選、長輩替代步道）需由導遊確認休息地點、會合時間及替代步道，尚待確認。</li>
+        <li>油菜花況、黃山雲海、呈坎魚燈與煙花依實際情形，不保證一定看得到——看到就是賺到 🌼</li>
+      </ul>
+      <p class="small">美食與伴手禮為順路參考，營業時間可能變動，請以現場為準。</p>
+    </section>
+  </main>
+
+  <footer>🌲 🏮 🌼<br>小姐姐愛旅遊 · 黃山・徽州・上海 2027<br>行程時間僅供團員參考，交通及營業資訊請出發前再確認</footer>
+</div>
+
+<nav class="bottom-nav" aria-label="快速導覽">
+  <a href="../">🏠 首頁</a>
+  <button type="button" id="bn-days" class="active">📅 每日行程</button>
+  <button type="button" id="bn-stay">✈️ 航班住宿</button>
+  <a href="../accounting/">🎁 記帳</a>
+</nav>
+
+<script>
+const NMC = "https://www.nmc.cn/";
+const MAP = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const CAT = {
+  food:{label:"🍜 餐廳",cls:"food"}, cafe:{label:"☕ 咖啡甜點",cls:"cafe"},
+  shop:{label:"🛍️ 購物",cls:"shop"}, spot:{label:"🏯 景點",cls:"spot"},
+  move:{label:"🚄 交通",cls:"move"}, stay:{label:"🏨 住宿",cls:"stay"}
+};
+const WX = (city,temp,icon,text)=>({city:city,temp:temp,icon:icon,text:text,link:NMC});
+const WX_HS = t=>WX("黃山・屯溪","早晚約 11–14°C · 白天 18–23°C","🌤️",t);
+const WX_MT = t=>WX("黃山山上","山頂約 3–12°C · 風大偏冷","🌲",t);
+const WX_SH = t=>WX("上海","早晚約 12–15°C · 白天 19–23°C","🌤️",t);
+
+const DAYS = [
+{ n:1,date:"4/3",week:"週六",icon:"✈️",title:"啟程・初見徽州",route:"桃園 → 杭州 → 黃山北 → 屯溪",
+  stay:"今晚住宿 · 屯溪 維也納國際酒店・屯溪老街店",
+  photo:"../assets/photos/hs-d1-tunxi.jpg",credit:"屯溪老街｜照片：lienyuan lee／Wikimedia Commons（CC BY 3.0）",
+  wx:WX_HS("春天的徽州溫和舒服，傍晚轉涼。飛機加高鐵移動日，薄外套放隨身包。"),
+  stops:[
+    {t:"12:30",cat:"move",name:"CA150 桃園 → 杭州",note:"12:30 桃園出發，14:20 抵達杭州蕭山機場。",map:"Hangzhou Xiaoshan International Airport"},
+    {t:"下午",cat:"move",name:"地鐵 19 號線 → 杭州東站",note:"機場搭地鐵 19 號線至杭州東站，轉乘高鐵。",map:"Hangzhou East Railway Station"},
+    {t:"約 18:00",cat:"move",name:"高鐵 杭州東 → 黃山北",note:"約 18:00 出發（班次待定），晚間專車接站前往屯溪。",map:"Huangshan North Railway Station"},
+    {t:"晚間",cat:"stay",name:"入住維也納國際酒店・屯溪老街店",note:"抵達屯溪入住休息，明天開始徽州古韻之旅。",tip:"🏮 屯溪老街就在附近，精神還好的話可以先去夜逛一圈",map:"Vienna International Hotel Tunxi Old Street Huangshan"}
+  ]},
+{ n:2,date:"4/4",week:"週日",icon:"🏮",title:"千年徽州・夜賞魚燈",route:"徽州古城 → 棠樾牌坊群 → 呈坎",
+  stay:"今晚住宿 · 屯溪 維也納國際酒店・屯溪老街店",
+  photo:"../assets/photos/hs-d2-tangyue.jpg",credit:"棠樾牌坊群｜照片：王淞／Wikimedia Commons（CC BY-SA 4.0）",
+  wx:WX_HS("白天溫暖適合走古城，晚上看魚燈巡遊帶件外套，河邊風涼。"),
+  stops:[
+    {t:"09:00",cat:"spot",name:"徽州古城",note:"八腳牌坊、徽州府衙、斗山街、漁梁壩，還有民俗表演，千年古城慢慢逛。",tip:"🏯 馬頭牆、白牆黛瓦就是徽派建築的招牌，拍照超有味道",map:"Huizhou Ancient City Anhui"},
+    {t:"11:30",cat:"food",name:"景區附近自由午餐",note:"自己找喜歡的徽菜嚐嚐。",tip:"🍲 徽菜招牌：臭鱖魚、毛豆腐、黃山燒餅，敢吃臭鱖魚的舉手",map:"Huizhou Ancient City Anhui"},
+    {t:"12:30",cat:"spot",name:"棠樾牌坊群・鮑氏宗祠",note:"七座牌坊一字排開，忠孝節義的故事都在石頭上。",map:"Tangyue Archway Group Anhui"},
+    {t:"15:30",cat:"spot",name:"呈坎八卦古村",note:"依八卦布局的千年古村，巷子像迷宮，跟好導遊別走散。",map:"Chengkan Village Anhui"},
+    {t:"18:30",cat:"spot",name:"魚燈巡遊・煙花表演",note:"夜晚的魚燈巡遊是重頭戲（依實際舉辦情形），燈火流動像魚群游過古村。",tip:"🐟 魚燈是徽州非遺民俗，手機夜拍模式準備好",map:"Chengkan Village Anhui"}
+  ]},
+{ n:3,date:"4/5",week:"週一",icon:"🌼",title:"篁嶺・春日花海",route:"屯溪 → 婺源篁嶺 → 屯溪老街・黎陽水街",
+  stay:"今晚住宿 · 屯溪 維也納國際酒店・屯溪老街店",
+  photo:"../assets/photos/hs-d3-rapeseed.jpg",credit:"婺源油菜花｜照片：Kware Ji／Wikimedia Commons（CC BY 2.0）",
+  wx:WX_HS("油菜花季的春天，晴天時金黃一片。防曬和帽子帶好，梯田步道好走的鞋。"),
+  stops:[
+    {t:"08:00",cat:"move",name:"出發前往婺源篁嶺",note:"車程前往江西婺源，春日花海等著我們。",map:"Huangling Wuyuan"},
+    {t:"09:30",cat:"spot",name:"篁嶺古村（含索道）",note:"搭索道上山，逛山居古村、天街、花溪水街、曬秋工坊和梯田花海。",tip:"🌼 4 月初油菜花正盛，梯田金黃配白牆黛瓦，是這趟的招牌畫面",map:"Huangling Wuyuan"},
+    {t:"14:30",cat:"move",name:"返回黃山市區",note:"下午返回屯溪，稍作休息。",map:"Tunxi Huangshan"},
+    {t:"16:00",cat:"shop",name:"屯溪老街・黎陽水街",note:"老街逛街吃小吃，水街傍晚燈火最美。",tip:"🛍️ 伴手禮：徽墨、毛筆、黃山毛峰茶、燒餅、茶葉蛋大小的山核桃",map:"Tunxi Old Street Huangshan"}
+  ]},
+{ n:4,date:"4/6",week:"週二",icon:"🏯",title:"水墨徽派古村",route:"西遞 → 宏村 → 湯口",
+  stay:"今晚住宿 · 湯口 黃山藝龍萬國酒店（觀景雙床房）",
+  photo:"../assets/photos/hs-d4-hongcun.jpg",credit:"宏村南湖｜照片：EditQ／Wikimedia Commons（CC BY-SA 4.0）",
+  wx:WX_HS("古村水邊清晨微涼，白天舒服。石板路平底好走的鞋，拍照穿亮色更襯水墨背景。"),
+  stops:[
+    {t:"08:00",cat:"spot",name:"西遞古村",note:"約 2 小時，世界文化遺產古村，牌坊、祠堂、老宅保存完整。",map:"Xidi Village Anhui"},
+    {t:"13:00",cat:"spot",name:"宏村",note:"下午進宏村，牛形古村的水系設計很有巧思。",map:"Hongcun Village Anhui"},
+    {t:"14:00",cat:"spot",name:"南湖・畫橋・汪氏宗祠・月沼・承志堂",note:"南湖倒影是宏村最經典的畫面，月沼半月池也別錯過。",tip:"📸 南湖畫橋邊是明信片角度，傍晚光線最柔",map:"Hongcun Village Anhui"},
+    {t:"16:00",cat:"stay",name:"前往湯口鎮入住",note:"入住黃山藝龍萬國酒店，早點休息，明天登黃山。",tip:"🌲 明天山上冷，保暖衣物今晚先整理到隨身包",map:"Elong Wan Guo Hotel Tangkou Huangshan"}
+  ]},
+{ n:5,date:"4/7",week:"週三",icon:"🌲",title:"天下奇山・黃山",route:"雲谷索道上 → 光明頂 → 迎客松 → 玉屏索道下",
+  stay:"今晚住宿 · 屯溪 維也納國際酒店・屯溪老街店",
+  photo:"../assets/photos/hs-d5-yingke-pine.jpg",credit:"黃山迎客松｜照片：memes／Wikimedia Commons（CC BY-SA 3.0）",
+  wx:WX_MT("山上比山下冷 8–10 度，風大、雲霧多變。保暖外套、防風雨衣、帽子手套全副武裝，登山杖看個人需要。"),
+  stops:[
+    {t:"08:30",cat:"move",name:"前往黃山風景區",note:"08:40 景區接駁至雲谷寺，準備上山。",map:"Yungu Temple Huangshan"},
+    {t:"09:00",cat:"spot",name:"雲谷索道上山・始信峰",note:"搭雲谷索道上山，始信峰、夢筆生花、猴子觀海，奇松怪石一路看。",tip:"🌲 始信峰是看奇松的好地方，「不到始信峰，不見黃山松」",map:"Shixin Peak Huangshan"},
+    {t:"12:00",cat:"spot",name:"大王松・觀石亭・光明頂",note:"登上光明頂，黃山第二高峰，天氣好時雲海就在腳下。",map:"Guangming Peak Huangshan"},
+    {t:"中午",cat:"spot",name:"西海大峽谷（自選）",note:"西海大峽谷自選參加，擬搭地軌往返；長輩休息安排與會合方式待導遊確認。",map:"West Sea Grand Canyon Huangshan"},
+    {t:"13:00",cat:"spot",name:"天海・鰲魚峰・蓮花溝",note:"午後往玉屏景區方向走，鰲魚峰的台階慢慢下。",map:"Aoyu Peak Huangshan"},
+    {t:"14:00",cat:"spot",name:"百步雲梯・蓮花亭・迎客松",note:"百步雲梯、幸福大道到玉屏景區，終於見到迎客松本尊；長輩替代步道待確認。",tip:"📸 迎客松是黃山招牌，合照排隊要有耐心",map:"Welcoming Guest Pine Huangshan"},
+    {t:"15:30",cat:"move",name:"玉屏索道下山",note:"搭玉屏索道下山，17:00 返回屯溪，晚間自由活動。",map:"Yuping Cable Car Huangshan"},
+    {t:"晚間",cat:"food",name:"屯溪自由活動",note:"爬完山犒賞自己一頓好的，或回飯店泡腳休息。",tip:"🍲 徽菜再來一輪，或老街小吃邊走邊吃",map:"Tunxi Old Street Huangshan"}
+  ]},
+{ n:6,date:"4/8",week:"週四",icon:"🚄",title:"綠野仙蹤・轉往上海",route:"西溪南 → 黃山北站 → 上海虹橋",
+  stay:"今晚住宿 · 上海 雲和夜泊酒店（上海武寧路環球港店）",
+  photo:"../assets/photos/hs-d6-xixinan.jpg",credit:"西溪南楓楊林｜照片：TIY／Wikimedia Commons（CC BY-SA 4.0）",
+  wx:WX_SH("從徽州移動到上海，兩邊氣溫差不多，薄外套一件走天下。"),
+  stops:[
+    {t:"09:40",cat:"spot",name:"西溪南古村落",note:"楓楊林濕地、老屋閣、綠繞亭、雷堨水壩、網紅木橋，綠意盎然的秘境古村。",tip:"🌿 楓楊林濕地像綠野仙蹤，網紅木橋是拍照熱點",map:"Xixinan Village Huangshan"},
+    {t:"下午",cat:"move",name:"高鐵 黃山北 → 上海虹橋",note:"下午搭高鐵前往上海（班次待定）。",map:"Shanghai Hongqiao Railway Station"},
+    {t:"晚間",cat:"stay",name:"入住雲和夜泊酒店・自由活動",note:"入住上海武寧路環球港店，晚間自由活動，環球港就在附近。",map:"云和夜泊酒店 上海武宁路环球港店"}
+  ]},
+{ n:7,date:"4/9",week:"週五",icon:"🌃",title:"上海・城市漫遊",route:"外灘・豫園・新天地・自由行",
+  stay:"今晚住宿 · 上海 雲和夜泊酒店（上海武寧路環球港店）",
+  photo:"../assets/photos/hs-d7-bund.jpg",credit:"上海外灘夜景｜照片：David Zhang／Wikimedia Commons（CC BY-SA 2.0）",
+  wx:WX_SH("上海春天舒服，適合整天散步。晚上外灘江風涼，帶件外套。"),
+  stops:[
+    {t:"全日",cat:"spot",name:"上海自由行",note:"不設固定團體行程，依喜好選擇：外灘、南京東路、豫園、武康路、新天地、陸家嘴。",tip:"🌃 外灘夜景必看；豫園吃小籠包，武康路喝咖啡看老洋房",map:"The Bund Shanghai"},
+    {t:"參考",cat:"food",name:"上海美食清單",note:"小籠包、生煎、蔥油拌麵、蟹粉麵，自由行就是要吃好吃滿。",tip:"🥟 伴手禮：蝴蝶酥、雪花膏、大白兔奶糖，老字號都在南京東路",map:"Yuyuan Shanghai"},
+    {t:"晚間",cat:"stay",name:"返回雲和夜泊酒店",note:"整理行李，明天返台。",map:"云和夜泊酒店 上海武宁路环球港店"}
+  ]},
+{ n:8,date:"4/10",week:"週六",icon:"🏠",title:"滿載回憶・返回台灣",route:"上海虹橋 → 台北松山",
+  stay:"今天返台 · 無住宿安排",
+  photo:"../assets/photos/hs-d8-lujiazui.jpg",credit:"陸家嘴天際線｜照片：Daniel Lu (dllu)／Wikimedia Commons（CC BY-SA 4.0）",
+  wx:WX_SH("返台日一樣溫和，機場冷氣強，薄外套帶身上。"),
+  stops:[
+    {t:"上午",cat:"move",name:"退房前往上海虹橋機場",note:"自雲和夜泊酒店退房，建議 09:15 前抵達虹橋機場。",map:"Shanghai Hongqiao International Airport"},
+    {t:"12:15",cat:"move",name:"CA197 上海虹橋 → 台北松山",note:"12:15 起飛，14:15 抵達松山，滿載回憶平安回家。",map:"Taipei Songshan Airport"}
+  ]}
+];
+
+const HOTELS = [
+  {d:"4/3–4/5、4/7",name:"屯溪｜維也納國際酒店・屯溪老街店",note:"共 4 晚，屯溪老街附近，逛街吃小吃方便",map:"Vienna International Hotel Tunxi Old Street Huangshan"},
+  {d:"4/6",name:"湯口｜黃山藝龍萬國酒店",note:"1 晚觀景雙床房，隔天一早登黃山",map:"Elong Wan Guo Hotel Tangkou Huangshan"},
+  {d:"4/8–4/9",name:"上海｜雲和夜泊酒店（上海武寧路環球港店）",note:"共 2 晚，近環球港，自由行交通方便",map:"云和夜泊酒店 上海武宁路环球港店"}
+];
+
+const datesEl = document.getElementById("dates");
+const contentEl = document.getElementById("day-content");
+let current = 0;
+
+DAYS.forEach((day,i)=>{
+  const b=document.createElement("button");
+  b.type="button"; b.className="date"; b.setAttribute("role","tab");
+  b.innerHTML=`<span class="dot">${day.icon}</span><span class="d">Day ${day.n}</span><span class="n">${day.date}</span><span class="w">${day.week}</span>`;
+  b.addEventListener("click",()=>showDay(i,true));
+  datesEl.appendChild(b);
+});
+
+function counts(day){
+  const c={food:0,shop:0,spot:0};
+  day.stops.forEach(s=>{ if(c[s.cat]!==undefined)c[s.cat]++; });
+  const parts=[];
+  if(c.food)parts.push(`🍜 餐廳 ${c.food}`);
+  if(c.shop)parts.push(`🛍️ 購物 ${c.shop}`);
+  if(c.spot)parts.push(`🏯 景點 ${c.spot}`);
+  return parts.map(p=>`<span>${p}</span>`).join("");
+}
+
+function showDay(i,scroll){
+  current=Math.max(0,Math.min(DAYS.length-1,i));
+  const day=DAYS[current];
+  [...datesEl.children].forEach((el,j)=>el.classList.toggle("active",j===current));
+  datesEl.children[current].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+  const stops=day.stops.map(s=>{
+    const cat=CAT[s.cat];
+    return `<div class="stop">
+      <div class="time">${s.t}</div><div class="pin ${cat.cls}"></div>
+      <div class="stop-card">
+        <span class="chip ${cat.cls}">${cat.label}</span>
+        <h3>${s.name}</h3><p>${s.note}</p>
+        ${s.tip?`<div class="tip">${s.tip}</div>`:""}
+        ${s.map?`<a class="map-link" href="${MAP(s.map)}" target="_blank" rel="noopener">📍 Google Maps ↗</a>`:""}
+      </div></div>`;
+  }).join("");
+  contentEl.innerHTML=`
+    <section class="card weather">
+      <h3>🌤️ 預估天氣</h3>
+      <div class="wx-row"><div class="wx-ic">${day.wx.icon}</div>
+        <div><div class="temp">${day.wx.city} <small>${day.wx.temp}</small></div>
+        <p style="margin:2px 0 0">${day.wx.text}</p></div></div>
+      <a class="link-btn" href="${day.wx.link}" target="_blank" rel="noopener">🌤️ 看最新預報（中央氣象台）</a>
+      <p class="small" style="margin:8px 0 0">還沒有正式預報，這是 4 月初的季節參考氣溫，僅供穿衣參考；黃山山上天氣多變，出發前 3–5 天再查一次。</p>
+    </section>
+    <section class="card summary">
+      <div class="small" style="font-weight:900;letter-spacing:.08em">DAY ${day.n} · ${day.date}（${day.week}）· ${day.route}</div>
+      <h2>${day.icon} ${day.title}</h2>
+      <span class="stay">🏨 ${day.stay}</span>
+      <div class="counts">${counts(day)}</div>
+      <img class="hero" src="${day.photo}" alt="${day.title}" loading="lazy">
+      <p class="credit">${day.credit}</p>
+    </section>
+    <div class="tl">${stops}</div>`;
+  document.getElementById("prev-day").disabled = current===0;
+  document.getElementById("next-day").disabled = current===DAYS.length-1;
+  if(scroll) window.scrollTo({top:datesEl.offsetTop-14,behavior:"smooth"});
+}
+document.getElementById("prev-day").addEventListener("click",()=>showDay(current-1,true));
+document.getElementById("next-day").addEventListener("click",()=>showDay(current+1,true));
+
+document.getElementById("hotels").innerHTML = HOTELS.map(h=>`
+  <section class="card"><div class="hotel">
+    <div class="date-badge">${h.d}</div>
+    <div><h3>${h.name}</h3><p style="margin:0">${h.note}</p>
+    <a class="map-link" href="${MAP(h.map)}" target="_blank" rel="noopener">📍 Google Maps ↗</a></div>
+  </div></section>`).join("");
+
+function showView(stay){
+  document.getElementById("view-days").classList.toggle("hidden",stay);
+  document.getElementById("view-stay").classList.toggle("hidden",!stay);
+  document.getElementById("nav-days").classList.toggle("active",!stay);
+  document.getElementById("nav-stay").classList.toggle("active",stay);
+  document.getElementById("bn-days").classList.toggle("active",!stay);
+  document.getElementById("bn-stay").classList.toggle("active",stay);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("nav-days").addEventListener("click",()=>showView(false));
+document.getElementById("nav-stay").addEventListener("click",()=>showView(true));
+document.getElementById("bn-days").addEventListener("click",()=>showView(false));
+document.getElementById("bn-stay").addEventListener("click",()=>showView(true));
+
+showDay(0,false);
+</script>
+</body>
+</html>
