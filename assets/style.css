@@ -37,3 +37,4 @@ body.home .trip-card.mint:before{background:rgba(244,184,201,.65)}
 .card-icon{position:absolute;top:18px;right:22px;font-size:34px;line-height:1}
 body.home .btn{background:#e77a9b;box-shadow:0 5px 0 #c95b7e}
 body.home .btn:active{transform:translateY(2px);box-shadow:0 3px 0 #c95b7e}
+body.home .trip-card h3,body.home .trip-card .eyebrow{padding-right:52px}
