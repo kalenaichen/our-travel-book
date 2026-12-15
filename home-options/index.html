@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小姐姐愛旅遊｜首頁版型選擇</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",sans-serif;color:#3d2f26;background:#f7f1e6}
 button{font-family:inherit;cursor:pointer}
-.tabs{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;padding:12px;background:rgba(255,252,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid #ead9c2}
+.tabs{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:flex-start;overflow-x:auto;white-space:nowrap;padding:12px;background:rgba(255,252,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid #ead9c2}
 .tabs button{border:2px solid #e3c9a8;background:#fff;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:700;color:#7a5a3d}
 .tabs button.on{background:#3d2f26;color:#fff;border-color:#3d2f26}
 .design{display:none}.design.on{display:block}
@@ -18,6 +18,7 @@ button{font-family:inherit;cursor:pointer}
 .filters{display:flex;flex-direction:column;gap:10px;margin:22px 0}
 .filters input{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid #e0cdb2;font-size:17px;background:#fff;font-family:inherit}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips.scroll .chip{flex:0 0 auto}
 .chips .lab{font-size:14px;color:#9a8570;font-weight:700;margin-right:2px}
 .chip{border:1.5px solid #e0cdb2;background:#fff;border-radius:999px;padding:7px 15px;font-size:15px;font-weight:700;color:#7a5a3d}
 .chip.on{background:#e05a86;border-color:#e05a86;color:#fff}
@@ -64,12 +65,64 @@ button{font-family:inherit;cursor:pointer}
 #C .cover{height:150px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:70px;background-size:cover;background-position:center}
 #C h3{margin:14px 0 4px;font-size:22px}
 #C .date{color:#c2789a;font-weight:700}
+/* D 雜誌 */
+#D{background:#faf8f4;color:#1c1c1c}
+#D .mast{border-top:6px solid #1c1c1c;border-bottom:1px solid #1c1c1c;padding:18px 0 14px;text-align:center;margin-top:10px}
+#D .mast small{letter-spacing:.5em;font-size:12px;color:#888}
+#D h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(40px,9vw,72px);margin:6px 0;letter-spacing:.06em}
+#D .mast .rule{display:flex;justify-content:space-between;font-size:13px;color:#666;border-top:1px solid #ccc;padding-top:8px;letter-spacing:.15em}
+#D .hero{margin:22px 0 6px}
+#D .hero img{width:100%;height:min(52vw,380px);object-fit:cover;display:block}
+#D .hero figcaption{font-size:13px;color:#888;padding:8px 2px;border-bottom:1px solid #ddd}
+#D .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px;margin-top:10px}
+#D .card{border-top:3px solid #1c1c1c;padding-top:14px}
+#D .card:first-child{grid-column:1/-1}
+#D .no{font-family:"Noto Serif TC",serif;color:#c0392b;font-weight:900;letter-spacing:.2em;font-size:14px}
+#D h3{font-family:"Noto Serif TC",serif;font-size:26px;margin:6px 0}
+#D .card:first-child h3{font-size:clamp(28px,5vw,40px)}
+#D .date{letter-spacing:.18em;font-size:14px;color:#777}
+#D .index{margin-top:36px;border-top:1px solid #1c1c1c;padding-top:14px}
+#D .index h2{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 10px}
+#D .index div{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px dotted #bbb;font-size:16px}
+/* E 世界地圖 */
+#E{background:#f2f7f5}
+#E .maphead{position:relative;background:radial-gradient(circle at 78% 20%,#2a6f77,#14424e 70%);border-radius:26px;color:#fff;padding:30px 22px 22px;overflow:hidden;margin-top:8px}
+#E .maphead:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 1.6px,transparent 1.6px);background-size:20px 20px;opacity:.5}
+#E h1{position:relative;font-size:clamp(32px,7vw,50px);font-weight:900;letter-spacing:.1em;margin:0 0 4px}
+#E .maphead p{position:relative;margin:0;color:#cfe8e2}
+#E .pins{position:relative;height:150px;margin-top:14px}
+#E .pin{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:13px;font-weight:700}
+#E .pin i{display:block;font-style:normal;font-size:24px;animation:bob 2.4s ease-in-out infinite}
+#E .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 4px}
+#E .stat{background:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 8px 22px rgba(20,66,78,.10)}
+#E .stat b{font-family:"Baloo 2";font-size:34px;color:#17705f;display:block;line-height:1.1}
+#E .stat span{font-size:14px;color:#7a8a85}
+#E .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:14px}
+#E .card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(20,66,78,.10)}
+#E .cover{height:150px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:64px}
+#E .body{padding:16px 18px 18px}#E h3{margin:4px 0;font-size:21px}#E .date{color:#17705f;font-weight:700;font-size:15px}
+/* F 年表 */
+#F{background:linear-gradient(180deg,#fdfbf7,#f7f3ea)}
+#F h1{font-size:clamp(32px,7vw,48px);font-weight:900;letter-spacing:.12em;text-align:center;margin:24px 0 2px}
+#F .sub{text-align:center;color:#a08b74;margin:0}
+#F .stats{display:flex;justify-content:center;gap:26px;margin:18px 0 2px;flex-wrap:wrap}
+#F .stat{text-align:center}#F .stat b{font-family:"Baloo 2";font-size:30px;color:#e05a86;display:block;line-height:1.1}
+#F .stat span{font-size:13px;color:#9a8570}
+#F .tl{position:relative;margin:26px 0 0 14px;padding-left:34px;border-left:3px solid #ead9c2}
+#F .yr{position:relative;font-family:"Baloo 2";font-size:28px;color:#b08d63;margin:26px 0 14px}
+#F .yr:before{content:"";position:absolute;left:-45px;top:8px;width:17px;height:17px;border-radius:50%;background:#e05a86;border:3px solid #fff;box-shadow:0 0 0 2px #f2a9bf}
+#F .card{position:relative;background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 8px 22px rgba(120,90,50,.09)}
+#F .card:before{content:"";position:absolute;left:-42px;top:24px;width:11px;height:11px;border-radius:50%;background:#7fc8a9;border:3px solid #fff;box-shadow:0 0 0 2px #bfe3d2}
+#F h3{margin:2px 0 4px;font-size:21px}#F .date{color:#c2789a;font-weight:700;font-size:15px}
 @media(prefers-reduced-motion:reduce){.go .p,#C .icons span,.t-char{animation:none}.t-char{opacity:1}}
 </style></head><body>
 <nav class="tabs">
 <button data-d="A" class="on">版型 A・Space 質感</button>
 <button data-d="B">版型 B・旅行護照</button>
 <button data-d="C">版型 C・繪本活潑</button>
+<button data-d="D">版型 D・雜誌編輯</button>
+<button data-d="E">版型 E・世界地圖</button>
+<button data-d="F">版型 F・旅行年表</button>
 </nav>
 
 <section class="design on" id="A"><div class="wrap">
@@ -88,6 +141,28 @@ button{font-family:inherit;cursor:pointer}
 <div class="filters" data-f="C"></div><div class="grid" id="gridC"></div>
 <a class="login" href="../accounting/">🔐 旅伴登入記帳</a></div></section>
 
+
+<section class="design" id="D"><div class="wrap">
+<header class="mast"><small>TRAVEL ARCHIVE</small><h1>小姐姐愛旅遊</h1>
+<div class="rule"><span>旅行檔案</span><span class="js-span"></span><span>十年回憶</span></div></header>
+<figure class="hero"><img src="../assets/photos/d5-kenrokuen.jpg" alt="兼六園冬景"><figcaption>封面故事｜日本北陸・東京春節自由行，2027 年出發</figcaption></figure>
+<div class="filters" data-f="D"></div><div class="grid" id="gridD"></div>
+<div class="index"><h2>年份索引</h2><div id="indexD"></div></div>
+<a class="login" href="../accounting/">🔐 旅伴登入記帳</a></div></section>
+
+<section class="design" id="E"><div class="wrap">
+<header class="maphead"><h1>小姐姐愛旅遊</h1><p>足跡地圖・去過的地方都在這裡</p>
+<div class="pins" id="pinsE"></div></header>
+<div class="stats" id="statsE"></div>
+<div class="filters" data-f="E"></div><div class="grid" id="gridE"></div>
+<a class="login" href="../accounting/">🔐 旅伴登入記帳</a></div></section>
+
+<section class="design" id="F"><div class="wrap">
+<h1>小姐姐愛旅遊</h1><p class="sub">一年一年，慢慢旅行</p>
+<div class="stats" id="statsF"></div>
+<div class="filters" data-f="F"></div><div class="tl" id="gridF"></div>
+<a class="login" href="../accounting/">🔐 旅伴登入記帳</a></div></section>
+
 <script>
 const TRIPS=[
  {name:"日本北陸・東京春節自由行",country:"日本",flag:"🇯🇵",year:2027,date:"2027/1/31 – 2/7",status:"up",link:"../japan-2027/",img:"../assets/photos/d5-kenrokuen.jpg",icon:"❄️",grad:"linear-gradient(135deg,#cfe8f5,#fdeef4)",note:"長野・金澤・加賀溫泉・東京"},
@@ -100,7 +175,7 @@ const COUNTRIES=["全部",...new Set(TRIPS.map(t=>t.country))];
 const YEARS=["全部",...new Set(TRIPS.map(t=>String(t.year)))];
 const STATUSES=[["全部","全部"],["up","即將出發"],["past","過去回憶"]];
 function filterHTML(){
- const chips=(lab,vals,key)=>`<div class="chips"><span class="lab">${lab}</span>`+vals.map(v=>{
+ const chips=(lab,vals,key)=>`<div class="chips ${key==="year"?"scroll":""}"><span class="lab">${lab}</span>`+vals.map(v=>{
   const val=Array.isArray(v)?v[0]:v,txt=Array.isArray(v)?v[1]:v;
   return `<button class="chip ${state[key]==val?"on":""}" data-k="${key}" data-v="${val}">${txt}</button>`}).join("")+"</div>";
  return `<input type="search" placeholder="🔍 搜尋地點或行程名稱…" value="${state.q.replace(/"/g,"&quot;")}" aria-label="搜尋行程">
@@ -121,6 +196,19 @@ function render(){
  const years=[...new Set(list.map(t=>t.year))].sort((a,b)=>b-a);
  document.getElementById("gridB").innerHTML=list.length?years.map(y=>`<h2 class="year">${y}</h2>`+list.filter(t=>t.year===y).map(t=>`<article class="card"><div class="stamp">${t.flag}<br>${t.country}<small>${t.year}</small></div><div><div class="date">${t.date}</div><h3>${t.name}</h3><p class="meta muted">${t.note}</p>${badge(t)} ${go(t)}</div></article>`).join("")).join(""):empty;
  document.getElementById("gridC").innerHTML=list.length?list.map(t=>`<article class="card">${cover(t)}<h3>${t.flag} ${t.name}</h3><div class="date">${t.date}</div><p class="muted">${t.note}</p>${badge(t)}<br>${go(t)}</article>`).join(""):empty;
+ const yrsAll=TRIPS.map(t=>t.year),span=Math.min(...yrsAll)+" – "+Math.max(...yrsAll);
+ document.querySelector(".js-span").textContent=span;
+ const stats=[[new Set(TRIPS.map(t=>t.country)).size,"個國家"],[TRIPS.length,"趟旅行"],[span,"年份跨度"]];
+ document.getElementById("statsE").innerHTML=stats.map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+ document.getElementById("statsF").innerHTML=stats.map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+ const pinPos={"日本":[82,26],"泰國":[74,44],"中國":[76,34],"澳洲":[86,78]};
+ document.getElementById("pinsE").innerHTML=[...new Set(TRIPS.map(t=>t.country))].map(c=>{
+  const t=TRIPS.find(x=>x.country===c),pos=pinPos[c]||[50,50];
+  return `<div class="pin" style="left:${pos[0]}%;top:${pos[1]}%"><i>📍</i>${t.flag} ${c}</div>`}).join("");
+ document.getElementById("gridD").innerHTML=list.length?list.map((t,i)=>`<article class="card"><div class="no">No.${String(i+1).padStart(2,"0")}・${t.country}</div><h3>${t.name}</h3><div class="date">${t.date}</div><p class="muted">${t.note}</p>${badge(t)} ${go(t)}</article>`).join(""):empty;
+ document.getElementById("indexD").innerHTML=[...new Set(TRIPS.map(t=>t.year))].sort((a,b)=>b-a).map(y=>`<div><span>${y} 年</span><span>${TRIPS.filter(t=>t.year===y).length} 趟</span></div>`).join("");
+ document.getElementById("gridE").innerHTML=list.length?list.map(t=>`<article class="card">${cover(t)}<div class="body"><div class="date">${t.date}</div><h3>${t.flag} ${t.name}</h3><p class="muted">${t.note}</p>${badge(t)}<br>${go(t)}</div></article>`).join(""):empty;
+ document.getElementById("gridF").innerHTML=list.length?years.map(y=>`<h2 class="yr">${y}</h2>`+list.filter(t=>t.year===y).map(t=>`<article class="card"><div class="date">${t.date}</div><h3>${t.flag} ${t.name}</h3><p class="muted">${t.note}</p>${badge(t)} ${go(t)}</article>`).join("")).join(""):empty;
  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{state[c.dataset.k]=c.dataset.v;render();});
  document.querySelectorAll(".filters input").forEach(inp=>inp.oninput=e=>{state.q=e.target.value.trim();
    const pos=e.target.selectionStart;render();
