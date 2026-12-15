@@ -250,17 +250,19 @@ footer{text-align:center;color:var(--ink2);font-size:14px;margin-top:30px}
 </nav>
 
 <script>
-const NMC = "https://www.nmc.cn/";
+const NMC_TUNXI = "https://m.nmc.cn/publish/forecast/AAH/tunxi.html";
+const NMC_HUANGSHAN = "https://nmc.cn/publish/forecast/AAH/huangshan.html";
+const NMC_SHANGHAI = "https://www.nmc.cn/publish/forecast/ASH/shanghai.html";
 const MAP = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 const CAT = {
   food:{label:"🍜 餐廳",cls:"food"}, cafe:{label:"☕ 咖啡甜點",cls:"cafe"},
   shop:{label:"🛍️ 購物",cls:"shop"}, spot:{label:"🏯 景點",cls:"spot"},
   move:{label:"🚄 交通",cls:"move"}, stay:{label:"🏨 住宿",cls:"stay"}
 };
-const WX = (city,temp,icon,text)=>({city:city,temp:temp,icon:icon,text:text,link:NMC});
-const WX_HS = t=>WX("黃山・屯溪","早晚約 11–14°C · 白天 18–23°C","🌤️",t);
-const WX_MT = t=>WX("黃山山上","山頂約 3–12°C · 風大偏冷","🌲",t);
-const WX_SH = t=>WX("上海","早晚約 12–15°C · 白天 19–23°C","🌤️",t);
+const WX = (city,temp,icon,text,link)=>({city:city,temp:temp,icon:icon,text:text,link:link});
+const WX_HS = t=>WX("屯溪","早晚約 11–14°C · 白天 18–23°C","🌤️",t,NMC_TUNXI);
+const WX_MT = t=>WX("黃山山上","山頂約 3–12°C · 風大偏冷","🌲",t,NMC_HUANGSHAN);
+const WX_SH = t=>WX("上海","早晚約 12–15°C · 白天 19–23°C","🌤️",t,NMC_SHANGHAI);
 
 const DAYS = [
 { n:1,date:"4/3",week:"週六",icon:"✈️",title:"啟程・初見徽州",route:"桃園 → 杭州 → 黃山北 → 屯溪",
@@ -396,7 +398,7 @@ function showDay(i,scroll){
       <div class="wx-row"><div class="wx-ic">${day.wx.icon}</div>
         <div><div class="temp">${day.wx.city} <small>${day.wx.temp}</small></div>
         <p style="margin:2px 0 0">${day.wx.text}</p></div></div>
-      <a class="link-btn" href="${day.wx.link}" target="_blank" rel="noopener">🌤️ 看最新預報（中央氣象台）</a>
+      <a class="link-btn" href="${day.wx.link}" target="_blank" rel="noopener">🌤️ 看${day.wx.city}最新預報（中央氣象台）</a>
       <p class="small" style="margin:8px 0 0">還沒有正式預報，這是 4 月初的季節參考氣溫，僅供穿衣參考；黃山山上天氣多變，出發前 3–5 天再查一次。</p>
     </section>
     <section class="card summary">
