@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小姐姐愛旅遊｜地圖配色選擇</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",sans-serif;background:#fdf8f0;color:#4a3826}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+.tag{display:inline-block;background:#fff;border:1.5px dashed #e8b4c4;color:#b45f7d;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+h2{font-size:22px;margin:18px 2px 10px}
+.maphead{position:relative;border-radius:26px;padding:30px 22px 22px;overflow:hidden;margin-top:14px;transition:background .45s,color .45s;background:var(--bg);color:var(--ink);box-shadow:0 10px 30px rgba(90,60,30,.14)}
+.maphead:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1.6px,transparent 1.7px);background-size:20px 20px;opacity:var(--dotop,.5);transition:opacity .45s}
+.maphead h1{position:relative;margin:0;font-size:clamp(32px,9vw,46px);font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.maphead p{position:relative;margin:8px 0 0;color:var(--sub);font-size:17px;transition:color .45s}
+.t-char{display:inline-block;opacity:0;animation:tloop 5.5s cubic-bezier(.2,1.4,.4,1) infinite;animation-delay:calc(.2s + var(--i)*.22s)}
+@keyframes tloop{0%{opacity:0;transform:translateY(.35em) scale(.6)}6%{opacity:1;transform:translateY(-.06em) scale(1.08)}10%,68%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(.12em) scale(.85)}}
+.pins{position:relative;height:190px;margin-top:10px}
+.pin{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:14px;font-weight:700;white-space:nowrap;color:var(--ink);text-shadow:var(--labelshadow,none)}
+.pin i{display:block;font-style:normal;font-size:26px;animation:bob 2.4s ease-in-out infinite}
+.pin:nth-child(2) i{animation-delay:.4s}.pin:nth-child(3) i{animation-delay:.8s}.pin:nth-child(4) i{animation-delay:1.2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.swatch{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #ead9c2;border-radius:18px;padding:12px 14px;font-family:inherit;font-size:17px;font-weight:700;color:#4a3826;cursor:pointer;text-align:left;min-height:64px}
+.swatch .chip{flex:0 0 42px;width:42px;height:42px;border-radius:50%;border:2px solid rgba(0,0,0,.08)}
+.swatch small{display:block;font-size:13px;font-weight:400;color:#9a7d5f;margin-top:2px}
+.swatch.active{border-color:#e56b9a;box-shadow:0 6px 18px rgba(229,107,154,.25)}
+.note{color:#9a7d5f;font-size:15px;line-height:1.7;margin:18px 2px 0}
+@media (prefers-reduced-motion:reduce){.t-char{animation:none;opacity:1}.pin i{animation:none}}
+/* schemes */
+.maphead[data-theme="teal"]{--bg:radial-gradient(circle at 78% 20%,#2a6f77,#14424e 70%);--ink:#fff;--sub:#cfe8e2;--dot:rgba(255,255,255,.28)}
+.maphead[data-theme="cream"]{--bg:radial-gradient(circle at 78% 20%,#fffaf0,#f3e5cd 75%);--ink:#4a3826;--sub:#8a6a4f;--dot:rgba(180,140,90,.45);--dotop:.55}
+.maphead[data-theme="sakura"]{--bg:radial-gradient(circle at 78% 20%,#ffd9e6,#f49ac0 78%);--ink:#5c2440;--sub:#8a3d63;--dot:rgba(255,255,255,.55);--dotop:.65}
+.maphead[data-theme="mint"]{--bg:radial-gradient(circle at 78% 20%,#e2f6ec,#9fdcc0 78%);--ink:#1e4d3a;--sub:#3d7a5f;--dot:rgba(255,255,255,.6);--dotop:.65}
+.maphead[data-theme="night"]{--bg:radial-gradient(circle at 78% 15%,#2b3a6b,#101736 75%);--ink:#fff;--sub:#bcc8f5;--dot:rgba(255,255,255,.85);--dotop:.8;--labelshadow:0 1px 6px rgba(0,0,0,.5)}
+.maphead[data-theme="sunset"]{--bg:linear-gradient(135deg,#ffd9a0 0%,#ffb38a 45%,#f78fb0 100%);--ink:#5c2e1e;--sub:#8a4a33;--dot:rgba(255,255,255,.55);--dotop:.6}
+</style></head>
+<body><div class="wrap">
+<span class="tag">地圖配色預覽</span>
+<header class="maphead" id="map" data-theme="teal">
+<h1 aria-label="小姐姐愛旅遊"><span aria-hidden="true"><span class="t-char" style="--i:0">小</span><span class="t-char" style="--i:1">姐</span><span class="t-char" style="--i:2">姐</span><span class="t-char" style="--i:3">愛</span><span class="t-char" style="--i:4">旅</span><span class="t-char" style="--i:5">遊</span></span></h1>
+<p>足跡地圖・去過的地方都在這裡</p>
+<div class="pins">
+<div class="pin" style="left:82%;top:26%"><i>📍</i>🇯🇵 日本</div>
+<div class="pin" style="left:74%;top:44%"><i>📍</i>🇹🇭 泰國</div>
+<div class="pin" style="left:76%;top:34%"><i>📍</i>🇨🇳 中國</div>
+<div class="pin" style="left:86%;top:82%"><i>📍</i>🇦🇺 澳洲</div>
+</div></header>
+<h2>點一點換地圖底色</h2>
+<div class="swatches" id="swatches">
+<button class="swatch active" data-theme="teal"><span class="chip" style="background:radial-gradient(circle at 35% 30%,#2a6f77,#14424e)"></span><span>1・深海藍綠<small>現在這一版</small></span></button>
+<button class="swatch" data-theme="cream"><span class="chip" style="background:radial-gradient(circle at 35% 30%,#fffaf0,#f3e5cd)"></span><span>2・奶油米白<small>淺色、深字</small></span></button>
+<button class="swatch" data-theme="sakura"><span class="chip" style="background:radial-gradient(circle at 35% 30%,#ffd9e6,#f49ac0)"></span><span>3・櫻花粉紅<small>粉嫩日系</small></span></button>
+<button class="swatch" data-theme="mint"><span class="chip" style="background:radial-gradient(circle at 35% 30%,#e2f6ec,#9fdcc0)"></span><span>4・薄荷粉綠<small>清新粉綠</small></span></button>
+<button class="swatch" data-theme="night"><span class="chip" style="background:radial-gradient(circle at 35% 30%,#2b3a6b,#101736)"></span><span>5・夜空深藍<small>點點像星星</small></span></button>
+<button class="swatch" data-theme="sunset"><span class="chip" style="background:linear-gradient(135deg,#ffd9a0,#f78fb0)"></span><span>6・暖陽橘粉<small>夕陽漸層</small></span></button>
+</div>
+<p class="note">每一種底色，標題、副標和國家標籤的字色都會一起調整，保證看得清楚。選好告訴我編號，我就把正式首頁的地圖換成那個顏色。</p>
+</div>
+<script>
+const map=document.getElementById("map");
+document.getElementById("swatches").addEventListener("click",e=>{
+ const b=e.target.closest(".swatch");if(!b)return;
+ map.dataset.theme=b.dataset.theme;
+ document.querySelectorAll(".swatch").forEach(x=>x.classList.toggle("active",x===b));
+});
+</script></body></html>
