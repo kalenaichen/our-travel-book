@@ -107,19 +107,19 @@ footer{text-align:center;color:var(--ink2);font-size:13.5px;margin-top:26px}
 <script>
 const DAYS=[
  {date:"8/26",week:"週三",icon:"🏯",title:"抵達松山・登松山城",
-  photo:"../assets/photos/shikoku-d1-matsuyama-castle.jpg",credit:"松山城｜照片：Wikimedia Commons",
+  photo:"../assets/photos/shikoku-d1-matsuyama-castle.jpg?v=20261215-photo",credit:"松山城｜照片：Wikimedia Commons",
   stops:[
    {cat:"move",label:"✈️ 交通",name:"桃園機場 → 松山空港",note:"飛抵愛媛松山，展開四國五天之旅。"},
    {cat:"spot",label:"🏯 景點",name:"松山城（搭纜車上山）",note:"日本僅存 12 天守之一、海拔最高的城堡，天守閣上 360 度看整個松山市。"},
    {cat:"spot",label:"🏛️ 景點",name:"萬翠莊",note:"1922 年法國文藝復興風格建築，愛媛最早的鋼筋混凝土建築之一，建築與藝術巡禮。"}]},
  {date:"8/27",week:"週四",icon:"🌉",title:"祖谷葛橋・大步危・栗林公園",
-  photo:"../assets/photos/shikoku-d2-ritsurin.jpg",credit:"栗林公園｜照片：Wikimedia Commons",
+  photo:"../assets/photos/shikoku-d2-ritsurin.jpg?v=20261215-photo",credit:"栗林公園｜照片：Wikimedia Commons",
   stops:[
    {cat:"spot",label:"🌉 景點",name:"祖谷葛橋",note:"日本三大奇橋之一，葛藤編成的吊橋，橋下溪流一覽無遺，走起來搖搖擺擺。"},
    {cat:"spot",label:"🚤 景點",name:"大步危溪谷遊船",note:"乘船穿梭吉野川切割出的峽谷，峭壁如刀砍斧削。"},
    {cat:"spot",label:"🌳 景點",name:"栗林公園",note:"四國名園，6 池 13 假山的迴遊式庭園，一步一景。"}]},
  {date:"8/28",week:"週五",icon:"🧹",title:"小豆島一日遊",
-  photo:"../assets/photos/shikoku-d3-shodoshima.jpg",credit:"小豆島橄欖公園希臘風車｜照片：Wikimedia Commons",
+  photo:"../assets/photos/shikoku-d3-shodoshima.jpg?v=20261215-photo",credit:"小豆島橄欖公園希臘風車｜照片：Wikimedia Commons",
   stops:[
    {cat:"move",label:"⛴️ 交通",name:"渡輪 高松 → 土庄",note:"搭渡輪登上瀨戶內海的小豆島。"},
    {cat:"spot",label:"🫒 景點",name:"小豆島橄欖公園",note:"日本橄欖發祥地，《魔女宅急便》拍攝地，白色希臘風車前騎掃把拍照最熱門。"},
@@ -127,12 +127,13 @@ const DAYS=[
    {cat:"spot",label:"🌊 景點",name:"天使之路",note:"退潮才浮現的沙洲小路，傳說與心愛的人一起走過能實現心願。"},
    {cat:"move",label:"⛴️ 交通",name:"渡輪 土庄 → 高松",note:"傍晚搭渡輪返回高松。"}]},
  {date:"8/29",week:"週六",icon:"♨️",title:"金刀比羅宮・道後溫泉",
-  photo:"../assets/photos/shikoku-d4-dogo.jpg",credit:"道後溫泉本館｜照片：Wikimedia Commons",
+  photo:"../assets/photos/shikoku-d4-dogo.jpg?v=20261215-photo",credit:"道後溫泉本館｜照片：Wikimedia Commons",
   stops:[
    {cat:"spot",label:"⛩️ 景點",name:"金刀比羅宮",note:"一生必訪一次，爬 785 階石階到本宮，表參道商店街一路熱鬧。"},
    {cat:"shop",label:"🛍️ 購物",name:"免稅店",note:"採買伴手禮時間。"},
    {cat:"spot",label:"♨️ 景點",name:"道後溫泉街散策",note:"三千年古湯，《神隱少女》油屋取材地，還有少爺音樂鐘。"}]},
  {date:"8/30",week:"週日",icon:"✈️",title:"松山返台",
+  photo:"../assets/photos/shikoku-d5-matsuyama-airport.jpg?v=20261215-photo",credit:"松山空港｜照片：Wikimedia Commons",
   stops:[
    {cat:"move",label:"✈️ 交通",name:"松山空港 → 桃園機場",note:"帶著四國的回憶回家，結束五天員工旅遊。"}]}
 ];
@@ -147,7 +148,7 @@ function render(){
   dayEl.innerHTML=`
     <section class="card">
       <h2>Day ${cur+1} · ${d.date}（${d.week}）<br>${d.title}</h2>
-      ${d.photo?`<img class="hero" src="${d.photo}" alt="${d.title}"><p class="credit">${d.credit}</p>`:""}
+      ${d.photo?`<img class="hero" loading="eager" decoding="async" src="${d.photo}" alt="${d.title}"><p class="credit">${d.credit}</p>`:""}
     </section>
     <div class="tl">${d.stops.map(s=>`
       <div class="stop"><span class="pin ${s.cat}"></span>
