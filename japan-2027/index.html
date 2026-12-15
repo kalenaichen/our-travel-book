@@ -78,7 +78,7 @@ document.querySelectorAll('details.day-accordion').forEach(function(d){
   btn.addEventListener('click',function(){d.open=false;d.querySelector('summary').scrollIntoView({behavior:'smooth',block:'start'});});
   d.appendChild(btn);
   d.addEventListener('toggle',function(){
-    if(d.open){document.querySelectorAll('details.day-accordion').forEach(function(o){if(o!==d)o.open=false;});}
+    if(d.open){document.querySelectorAll('details.day-accordion').forEach(function(o){if(o!==d)o.open=false;});requestAnimationFrame(function(){var sm=d.querySelector('summary');var nav=document.querySelector('.topnav');var y=sm.getBoundingClientRect().top+window.scrollY-(nav?nav.offsetHeight:0)-8;if(Math.abs(window.scrollY-y)>4)window.scrollTo({top:y,behavior:'smooth'});});}
   });
 });
 document.querySelectorAll('a[href="#weather"]').forEach(function(a){a.addEventListener('click',function(){var w=document.getElementById('weather');if(w)w.open=true;});});
