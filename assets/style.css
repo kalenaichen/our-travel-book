@@ -15,3 +15,25 @@ a{color:#a6532f}.wrap{max-width:920px;margin:auto;padding:22px 16px 64px}
 .topnav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.topnav a{text-decoration:none;background:#fff;border:2px solid var(--line);color:#7a4f30;border-radius:999px;padding:10px 18px;font-weight:700}
 footer{text-align:center;color:#8a7a68;font-size:15px;padding:10px 16px 44px}
 .section-title{margin:36px 4px 4px;font-size:26px}.trip-card h3{font-size:24px;margin:4px 0 8px}.trip-card p{margin:4px 0}.past{opacity:.92}.login-entry{text-align:center;margin-top:36px}.login-entry a{color:#8a6a4f;font-size:16px;text-decoration:none;border-bottom:1px dashed #cbb493;padding-bottom:2px}
+
+/* yaoyao joyful home */
+body.home{background:
+ linear-gradient(rgba(244,184,201,.16) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(168,216,190,.18) 1px,transparent 1px),
+ radial-gradient(circle at 8% 0,#ffe3ee 0,transparent 36%),
+ radial-gradient(circle at 96% 4%,#dff3e4 0,transparent 34%),#fff8ec;
+ background-size:28px 28px,28px 28px,auto,auto,auto}
+.home-hero{position:relative;text-align:center;background:linear-gradient(135deg,#ffd9e6,#fff1cf 52%,#d8f0df);border:3px dashed #f2a9bf;padding:30px 22px 26px;overflow:hidden}
+.home-hero:before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);width:150px;height:34px;background:rgba(168,216,190,.75);border-left:2px dashed rgba(255,255,255,.8);border-right:2px dashed rgba(255,255,255,.8);border-radius:4px}
+.home-hero h1{margin:10px 0 4px}
+.deco-row{display:flex;justify-content:center;gap:18px;font-size:30px;line-height:1.3}
+.deco-row.small{font-size:24px;gap:22px;margin-top:8px}
+body.home .section-title{display:inline-block;background:#fff;border:2px dashed #f2a9bf;border-radius:999px;padding:6px 20px;box-shadow:0 4px 14px rgba(201,111,138,.12)}
+body.home .trip-card{position:relative;border-width:3px}
+body.home .trip-card.pink{background:linear-gradient(135deg,#fff5f8,#ffeef4);border-color:#f4b8c9}
+body.home .trip-card.mint{background:linear-gradient(135deg,#f4fbf5,#e6f5ea);border-color:#a8d8be}
+body.home .trip-card:before{content:"";position:absolute;top:-13px;left:34px;transform:rotate(-3deg);width:96px;height:26px;background:rgba(255,214,165,.8);border-radius:4px}
+body.home .trip-card.mint:before{background:rgba(244,184,201,.65)}
+.card-icon{position:absolute;top:18px;right:22px;font-size:34px;line-height:1}
+body.home .btn{background:#e77a9b;box-shadow:0 5px 0 #c95b7e}
+body.home .btn:active{transform:translateY(2px);box-shadow:0 3px 0 #c95b7e}
