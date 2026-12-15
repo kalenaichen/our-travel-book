@@ -137,6 +137,17 @@ footer{text-align:center;color:var(--ink2);font-size:14px;margin-top:30px}
   .tl{padding-left:74px}.tl::before{left:59px}.stop .time{left:-74px;width:46px;font-size:13px}.stop .pin{left:-22px}
   body{font-size:16.5px}
 }
+
+/* Thai accents: elephant, plumeria, temple */
+.thai-deco{display:flex;justify-content:center;gap:14px;font-size:22px;margin:-6px 0 14px}
+.thai-deco span{display:inline-block;animation:sway 3.4s ease-in-out infinite}
+.thai-deco span:nth-child(2){animation-delay:.4s}.thai-deco span:nth-child(3){animation-delay:.8s}
+.thai-deco span:nth-child(4){animation-delay:1.2s}.thai-deco span:nth-child(5){animation-delay:1.6s}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.thai-deco span{animation:none}}
+.card::after{content:"🌸";position:absolute;top:-14px;right:16px;font-size:20px;transform:rotate(12deg);filter:drop-shadow(1px 2px 0 rgba(91,58,50,.25))}
+.section-title::after{content:" 🌸🛕"}
+.route .ele{border:0;background:transparent;box-shadow:none;font-size:21px;padding:0 2px;vertical-align:-3px}
 </style>
 </head>
 <body>
@@ -153,7 +164,7 @@ footer{text-align:center;color:var(--ink2);font-size:14px;margin-top:30px}
       <span class="sync">✈️ 即將出發</span>
     </div>
     <p class="route">
-      <span>清邁寧曼</span><b>→</b><span>清邁古城</span><b>→</b><span>清萊</span><b>→</b><span>湄康蓬</span><b>→</b><span>清邁</span>
+      <span>清邁寧曼</span><b>→</b><span>清邁古城</span><b>→</b><span>清萊</span><b>→</b><span>湄康蓬</span><b>→</b><span>清邁</span><span class="ele" aria-hidden="true">🐘</span>
     </p>
   </header>
 
@@ -165,6 +176,7 @@ footer{text-align:center;color:var(--ink2);font-size:14px;margin-top:30px}
   </nav>
 
   <div class="stripe" aria-hidden="true"></div>
+  <div class="thai-deco" aria-hidden="true"><span>🐘</span><span>🌸</span><span>🛕</span><span>🌼</span><span>🐘</span></div>
 
   <main id="view-days">
     <div class="dates" id="dates" role="tablist" aria-label="選擇日期"></div>
@@ -228,7 +240,7 @@ footer{text-align:center;color:var(--ink2);font-size:14px;margin-top:30px}
     </section>
   </main>
 
-  <footer>小姐姐愛旅遊 · 泰國清邁 2027<br>行程時間僅供團員參考，交通及營業資訊請出發前再確認</footer>
+  <footer>🐘 🌸 🛕<br>小姐姐愛旅遊 · 泰國清邁 2027<br>行程時間僅供團員參考，交通及營業資訊請出發前再確認</footer>
 </div>
 
 <nav class="bottom-nav" aria-label="快速導覽">
@@ -262,7 +274,7 @@ const DAYS = [
     {t:"17:30",cat:"food",name:"One Nimman・Ginger Farm Kitchen 晚餐",note:"寧曼商圈散步吃晚餐，第一天先用泰北菜開場。",tip:"🍛 泰北咖哩麵 Khao Soi、烤肉拼盤；One Nimman 順逛文創小店",map:"One Nimman Chiang Mai"},
     {t:"19:30",cat:"spot",name:"按摩",note:"約 1–2 小時，飛機加爬山的第一天，用按摩收尾剛剛好。",map:"Nimman Chiang Mai massage"}
   ]},
-{ n:2,date:"2/28",week:"週日",icon:"🧺",title:"真心市集・清邁古城・週日夜市",route:"寧曼 → 真心市集 → 古城 → 週日步行街",
+{ n:2,date:"2/28",week:"週日",icon:"🌸",title:"真心市集・清邁古城・週日夜市",route:"寧曼 → 真心市集 → 古城 → 週日步行街",
   stay:"今晚住宿 · 寧曼 Moose Hotel Nimman（連住四晚）",
   photo:"../assets/photos/cm-d2-tha-phae.jpg",credit:"塔佩門｜照片：Jakub Hałun／Wikimedia Commons（CC BY-SA 4.0）",
   wx:WX("清邁","白天熱、傍晚舒服。市集和古城都靠走路，水和帽子帶好，晚上逛夜市剛剛好。"),
@@ -288,7 +300,7 @@ const DAYS = [
     {t:"15:30",cat:"move",name:"返回寧曼飯店",note:"15:30–19:00 含途中短暫休息，約 3.5 小時，車上好好睡一覺。",map:"Moose Hotel Nimman Chiang Mai"},
     {t:"21:00",cat:"spot",name:"飯店附近按摩",note:"21:00–22:00 約 1 小時，長途日用按摩結尾。",map:"Nimman Chiang Mai massage"}
   ]},
-{ n:4,date:"3/2",week:"週二",icon:"🌿",title:"湄康蓬瀑布・山村・巨樹咖啡",route:"清邁 → 湄康蓬 → 寧曼",
+{ n:4,date:"3/2",week:"週二",icon:"🐘",title:"湄康蓬瀑布・山村・巨樹咖啡",route:"清邁 → 湄康蓬 → 寧曼",
   stay:"今晚住宿 · 寧曼 Moose Hotel Nimman（連住四晚）",
   photo:"../assets/photos/cm-d4-mae-kampong.jpg",credit:"湄康蓬溪中廟｜照片：Iudexvivorum／Wikimedia Commons（CC0）",
   wx:WX("湄康蓬","山村比市區涼快，溪邊更舒服。好走的鞋，瀑布步道小心濕滑。"),
