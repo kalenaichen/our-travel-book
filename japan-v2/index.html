@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日本北陸・東京｜小姐姐愛旅遊</title>
+<meta name="description" content="2027/1/31–2/7 日本北陸・東京 8天7夜行程">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#5b3a32; --ink2:#8a6a60; --cream:#fff8ee; --paper:#fffdf8;
+  --pink:#f6c3cd; --pink-soft:#fdeef0; --red:#b23a48; --red-soft:#f9d7dc;
+  --green:#7fae7a; --green-soft:#e8f3e4; --mustard:#e9b44c; --mustard-soft:#fdf3dc;
+  --blue:#7aa7c7; --blue-soft:#e7f0f7; --purple:#a58ac2; --purple-soft:#f0eaf8;
+  --border:2px solid var(--ink);
+  --shadow:4px 4px 0 rgba(91,58,50,.9);
+  --shadow-pink:5px 5px 0 var(--pink);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;line-height:1.65;
+  background-color:var(--cream);
+  background-image:
+    linear-gradient(rgba(178,58,72,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(178,58,72,.055) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 120px}
+
+/* ---------- header ---------- */
+.head{position:relative;padding:6px 2px 2px}
+.head-top{display:flex;align-items:flex-start;gap:12px}
+.dogs{width:74px;height:auto;flex:none;filter:drop-shadow(2px 3px 0 rgba(91,58,50,.18));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.dogs{animation:none}}
+.eyebrow{font-size:13px;font-weight:900;letter-spacing:.22em;color:var(--red);margin:2px 0 0}
+h1{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-weight:900;font-size:34px;line-height:1.2;margin:2px 0 4px;letter-spacing:.02em}
+.head-sub{margin:0;color:var(--ink2);font-weight:700;font-size:15.5px}
+.sync{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--pink-soft);border:var(--border);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:900;box-shadow:3px 3px 0 var(--pink)}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--green);border:1.5px solid var(--ink);display:inline-block}
+.route{margin:14px 0 0;font-weight:900;font-size:15.5px}
+.route span{background:#fff;border:var(--border);border-radius:999px;padding:2px 11px;display:inline-block;margin:0 2px 6px 0;box-shadow:2.5px 2.5px 0 var(--pink)}
+.route b{color:var(--red);margin-right:4px}
+
+/* ---------- icon nav ---------- */
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.nav button,.nav a{
+  appearance:none;text-decoration:none;text-align:center;cursor:pointer;
+  background:var(--paper);border:var(--border);border-radius:18px;
+  padding:10px 2px 8px;font:inherit;font-weight:900;font-size:15px;color:var(--ink);
+  box-shadow:3px 3px 0 rgba(91,58,50,.85);transition:transform .12s,box-shadow .12s,background .12s;
+}
+.nav .ic{display:block;font-size:25px;line-height:1.25}
+.nav button.active{background:var(--red-soft)}
+.nav button:active,.nav a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(91,58,50,.85)}
+.stripe{height:10px;border:var(--border);border-radius:99px;margin:16px 0 18px;
+  background:repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px,var(--green) 28px 42px,#fff 42px 56px)}
+
+/* ---------- date selector ---------- */
+.dates{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dates::-webkit-scrollbar{display:none}
+.date{flex:none;width:76px;text-align:center;cursor:pointer;background:var(--paper);border:var(--border);border-radius:18px;padding:9px 0 8px;font:inherit;color:var(--ink);box-shadow:3px 3px 0 rgba(91,58,50,.85);transition:transform .12s,background .12s,color .12s}
+.date .d{display:block;font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--ink2)}
+.date .n{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:23px;font-weight:900;line-height:1.25}
+.date .w{display:block;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.date .dot{display:block;font-size:15px;line-height:1.1}
+.date.active{background:var(--red);color:#fff;transform:translateY(-3px)}
+.date.active .d,.date.active .w{color:#ffdfe3}
+
+/* ---------- cards ---------- */
+.card{position:relative;background:var(--paper);border:var(--border);border-radius:20px;box-shadow:var(--shadow-pink);padding:18px;margin:0 0 18px}
+.card::before{content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg);width:104px;height:24px;border-radius:3px;
+  background:repeating-linear-gradient(45deg,rgba(246,195,205,.95) 0 10px,rgba(253,238,240,.95) 10px 20px);border:1.5px dashed rgba(91,58,50,.35)}
+.card h2{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:24px;line-height:1.35;margin:4px 0 6px}
+.card h3{font-size:18px;margin:0 0 6px}
+.small{font-size:14.5px;color:var(--ink2)}
+.weather{background:linear-gradient(180deg,#fffdf8,#fdf3ec)}
+.weather .temp{font-family:"Zen Maru Gothic",sans-serif;font-size:25px;font-weight:900}
+.weather .temp small{font-size:16px;color:var(--ink2)}
+.wx-row{display:flex;gap:12px;align-items:flex-start}
+.wx-ic{flex:none;width:56px;height:56px;border:var(--border);border-radius:16px;background:var(--mustard-soft);display:grid;place-items:center;font-size:30px;box-shadow:3px 3px 0 var(--mustard)}
+.link-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#fff;border:var(--border);border-radius:999px;padding:5px 15px;font-weight:900;font-size:15px;text-decoration:none;box-shadow:3px 3px 0 var(--pink)}
+.link-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pink)}
+.summary .stay{display:inline-block;background:var(--pink-soft);border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:900;font-size:14.5px;margin:4px 0 8px}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.counts span{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14.5px;font-weight:700}
+.hero{width:100%;height:190px;object-fit:cover;border:var(--border);border-radius:16px;display:block;margin-top:12px}
+.credit{font-size:12.5px;color:var(--ink2);margin:6px 2px 0;text-align:right}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:6px 0 4px;padding-left:86px}
+.tl::before{content:"";position:absolute;left:69px;top:14px;bottom:14px;border-left:3px dashed rgba(91,58,50,.4)}
+.stop{position:relative;margin:0 0 16px}
+.stop .time{position:absolute;left:-86px;top:14px;width:56px;text-align:right;font-weight:900;font-size:14.5px;line-height:1.35}
+.stop .pin{position:absolute;left:-24px;top:16px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--ink);z-index:1}
+.stop .pin.food{background:var(--mustard)} .stop .pin.shop{background:var(--pink)}
+.stop .pin.spot{background:var(--green)} .stop .pin.move{background:var(--blue)}
+.stop .pin.stay{background:var(--purple)} .stop .pin.cafe{background:#d9a066}
+.stop-card{background:var(--paper);border:var(--border);border-radius:18px;box-shadow:4px 4px 0 rgba(91,58,50,.85);padding:14px 16px}
+.stop-card h3{font-size:19px;line-height:1.4;margin:2px 0 4px}
+.stop-card p{margin:0 0 6px}
+.tip{background:var(--mustard-soft);border:1.5px dashed rgba(91,58,50,.55);border-radius:12px;padding:7px 11px;font-size:15px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--ink);border-radius:999px;padding:0 11px;font-size:13.5px;font-weight:900;line-height:1.9}
+.chip.food{background:var(--mustard-soft)} .chip.shop{background:var(--pink-soft)}
+.chip.spot{background:var(--green-soft)} .chip.move{background:var(--blue-soft)}
+.chip.stay{background:var(--purple-soft)} .chip.cafe{background:#f7e8d8}
+.map-link{display:inline-block;margin-top:8px;font-weight:900;font-size:15px;color:var(--red);text-decoration:none;border-bottom:2.5px solid var(--pink)}
+.day-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 0 6px}
+.day-nav button{flex:1;cursor:pointer;background:var(--paper);border:var(--border);border-radius:16px;padding:11px;font:inherit;font-weight:900;font-size:16px;color:var(--ink);box-shadow:3px 3px 0 rgba(91,58,50,.85)}
+.day-nav button:disabled{opacity:.35;box-shadow:none;cursor:default}
+
+/* ---------- flights / hotels view ---------- */
+.hidden{display:none!important}
+.flight{display:flex;gap:14px;align-items:center}
+.flight .big{font-family:"Zen Maru Gothic",sans-serif;font-size:26px;font-weight:900;line-height:1.2}
+.hotel{display:flex;gap:14px}
+.hotel .date-badge{flex:none;width:64px;text-align:center;background:var(--pink-soft);border:var(--border);border-radius:14px;padding:8px 2px;font-weight:900;font-size:14px;line-height:1.4;height:fit-content}
+ul.notes{margin:6px 0;padding-left:22px}
+ul.notes li{margin:0 0 8px}
+.section-title{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-size:23px;margin:26px 2px 14px}
+.section-title::after{content:" ✦";color:var(--red)}
+footer{text-align:center;color:var(--ink2);font-size:14px;margin-top:30px}
+
+/* ---------- bottom nav ---------- */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;
+  display:flex;gap:4px;background:rgba(255,253,248,.96);border:var(--border);border-radius:999px;padding:6px;box-shadow:4px 4px 0 rgba(91,58,50,.85);max-width:calc(100vw - 24px)}
+.bottom-nav button,.bottom-nav a{border:0;background:transparent;cursor:pointer;text-decoration:none;color:var(--ink);font:inherit;font-weight:900;font-size:14.5px;border-radius:999px;padding:7px 15px;white-space:nowrap}
+.bottom-nav .active{background:var(--red);color:#fff}
+@media (max-width:420px){
+  h1{font-size:29px}.dogs{width:60px}.sync{font-size:13px;padding:4px 10px}
+  .tl{padding-left:74px}.tl::before{left:59px}.stop .time{left:-74px;width:46px;font-size:13px}.stop .pin{left:-22px}
+  body{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="head-top">
+      <img class="dogs" src="../assets/photos/gubao-dogs.webp" alt="咕寶小狗">
+      <div>
+        <p class="eyebrow">JAPAN TRIP · 2027</p>
+        <h1>日本北陸・東京</h1>
+        <p class="head-sub">2027.1.31 – 2.7 · 8天7夜 · 8大1小</p>
+      </div>
+      <span class="sync"><i></i>已同步</span>
+    </div>
+    <p class="route">
+      <span>長野</span><b>→</b><span>界 ALPS</span><b>→</b><span>金澤</span><b>→</b><span>加賀溫泉</span><b>→</b><span>東京</span>
+    </p>
+  </header>
+
+  <nav class="nav" aria-label="主要導覽">
+    <a href="../"><span class="ic">🏠</span>首頁</a>
+    <button type="button" id="nav-stay"><span class="ic">✈️</span>航班住宿</button>
+    <button type="button" id="nav-days" class="active"><span class="ic">🔔</span>每日行程</button>
+    <a href="../accounting/"><span class="ic">🎁</span>記帳</a>
+  </nav>
+
+  <div class="stripe" aria-hidden="true"></div>
+
+  <!-- ===== 每日行程 ===== -->
+  <main id="view-days">
+    <div class="dates" id="dates" role="tablist" aria-label="選擇日期"></div>
+    <div id="day-content"></div>
+    <div class="day-nav">
+      <button type="button" id="prev-day">← 前一天</button>
+      <button type="button" id="next-day">下一天 →</button>
+    </div>
+  </main>
+
+  <!-- ===== 航班住宿 ===== -->
+  <main id="view-stay" class="hidden">
+    <h2 class="section-title">航班</h2>
+    <section class="card">
+      <div class="flight">
+        <div style="font-size:34px">🛫</div>
+        <div>
+          <div class="big">獅航 SL394</div>
+          <div>1/31（日）12:10 台北 → 16:20 成田</div>
+          <div class="small">抵達後搭 JR 前往長野，18:45–21:19</div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="flight">
+        <div style="font-size:34px">🛬</div>
+        <div>
+          <div class="big">獅航 SL395</div>
+          <div>2/7（日）17:20 成田 → 20:25 台北</div>
+          <div class="small">13:00 上野飯店集合，10 人座包車送機</div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">住宿總覽</h2>
+    <div id="hotels"></div>
+
+    <h2 class="section-title">JR 北陸拱型鐵路周遊券</h2>
+    <section class="card">
+      <h3>🚄 Hokuriku Arch Pass · 7 日連續使用</h3>
+      <p>使用日期：2027/1/31（日）～2/6（六）· ¥35,000／每位（依提供價格）</p>
+      <ul class="notes">
+        <li><b>1/31</b> 成田機場 → 東京站轉車 → 長野</li>
+        <li><b>2/2</b> 長野 → 金澤（はくたか563號 13:55–15:17）</li>
+        <li><b>2/4</b> 金澤 → 加賀溫泉（つるぎ19號 11:05–11:23 或 かがやき507號 11:54–12:08，車次待確認）</li>
+        <li><b>2/5</b> 加賀溫泉 → 上野（はくたか562號 11:37–14:46）</li>
+      </ul>
+      <p class="small">部分列車可能需要劃位或轉乘，實際班次與劃位方式請以 JR 公告與已訂車票為準。2/7 包車送機不使用 JR PASS。</p>
+    </section>
+
+    <h2 class="section-title">穿衣與出發前提醒</h2>
+    <section class="card">
+      <h3>🧥 穿衣建議</h3>
+      <p>發熱衣＋毛衣＋防風防水外套，洋蔥式穿法。圍巾、手套、毛帽帶著；鞋子選防滑、防水、好走的，兼六園、東茶屋街、加賀溫泉街地面可能濕滑。折疊傘、備用襪子也帶著，手機與相機注意保暖。</p>
+      <h3 style="margin-top:16px">📌 出發前核對</h3>
+      <ul class="notes">
+        <li>界 ALPS 接駁與餐食已預約：2/1 長野站 13:15 上車、17:30 懷石晚餐；2/2 早餐 08:15／08:30、11:15 返程接駁。請確認長野站集合點。</li>
+        <li>2/3 和服體驗：兩個預約時段的團員名單、兒童預約及集合時間。</li>
+        <li>2/4 金澤 → 加賀溫泉兩個候選新幹線班次，應擇一確認。</li>
+        <li>2/4 河鹿荘接駁分流：接駁車組＋巴士組（¥470、現金或感應信用卡），計程車備案；2/5 回程接駁入住後櫃檯登記。</li>
+        <li>2/5 除夕餐廳「銀座四海」訂位時間及地址。</li>
+        <li>2/7 13:00 上野飯店包車送機，請提前集合、確認行李容量與航廈。</li>
+      </ul>
+      <p class="small">美食與伴手禮為順路參考，商品、季節食材及營業時間可能變動，請以現場為準。</p>
+    </section>
+  </main>
+
+  <footer>小姐姐愛旅遊 · 日本北陸・東京 2027<br>行程時間僅供團員參考，交通及營業資訊請出發前再確認</footer>
+</div>
+
+<nav class="bottom-nav" aria-label="快速導覽">
+  <a href="../">🏠 首頁</a>
+  <button type="button" id="bn-days" class="active">📅 每日行程</button>
+  <button type="button" id="bn-stay">✈️ 航班住宿</button>
+  <a href="../accounting/">🎁 記帳</a>
+</nav>
+
+<script>
+const JMA = code => "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=" + code;
+const MAP = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const CAT = {
+  food:{label:"🍜 餐廳",cls:"food"}, cafe:{label:"☕ 咖啡甜點",cls:"cafe"},
+  shop:{label:"🛍️ 購物",cls:"shop"}, spot:{label:"⛩️ 景點",cls:"spot"},
+  move:{label:"🚄 交通",cls:"move"}, stay:{label:"🏨 住宿",cls:"stay"}
+};
+
+const DAYS = [
+{ n:1,date:"1/31",week:"週日",icon:"✈️",title:"抵達日本・前往長野",route:"台北 → 成田 → 長野",
+  stay:"今晚住宿 · 長野 HOTEL NEW NAGANO NEXT",
+  photo:"../assets/photos/d1-nagano-station.jpg",credit:"長野站｜照片：TTTNIS／Wikimedia Commons（CC0）",
+  wx:{city:"長野",temp:"-3～5°C",icon:"❄️",text:"乾冷、可能下雪，夜晚明顯更冷。抵達長野已是晚上，圍巾手套先放在隨身行李裡。",link:JMA(200000)},
+  stops:[
+    {t:"12:10",cat:"move",name:"獅航 SL394 台北 → 成田",note:"12:10 起飛，16:20 抵達東京成田機場。",map:"成田国際空港"},
+    {t:"18:45",cat:"move",name:"JR 成田 → 東京轉乘 → 長野",note:"使用 JR 北陸拱型 7 日券，18:45–21:19 抵達長野；車次請依訂票資料確認。",map:"長野駅"},
+    {t:"晚上",cat:"stay",name:"入住 HOTEL NEW NAGANO NEXT",note:"長野車站附近，抵達後休息。早餐未含，可另購 ¥1,300／人。",map:"HOTEL NEW NAGANO NEXT 長野"}
+  ]},
+{ n:2,date:"2/1",week:"週一",icon:"⛩️",title:"善光寺・入住界 ALPS",route:"長野 → 大町溫泉",
+  stay:"今晚住宿 · 大町溫泉 界 ALPS（含早晚餐）",
+  photo:"../assets/photos/d2-zenkoji.jpg",credit:"善光寺｜照片：663highland／Wikimedia Commons（CC BY 2.5）",
+  wx:{city:"長野・大町溫泉",temp:"-5～5°C",icon:"♨️",text:"山區更冷、積雪機會高。善光寺參道好走但風冷，進溫泉旅館後就暖了。",link:JMA(200000)},
+  stops:[
+    {t:"09:00",cat:"spot",name:"善光寺與參道",note:"09:00–13:00 參拜、散步及午餐。千年信州古剎，漫步熱鬧參道。",tip:"🍡 信州蕎麥麵、現烤御燒；伴手禮：八幡屋礒五郎七味粉、蕎麥點心",map:"善光寺"},
+    {t:"13:15",cat:"move",name:"接駁前往界 ALPS（已預約）",note:"13:15 長野站搭乘已預約接駁車，預計 14:45 抵達。",map:"星野リゾート 界 アルプス"},
+    {t:"15:00",cat:"stay",name:"入住・享受館內設施",note:"15:00–17:30 溫泉及館內活動，北阿爾卑斯山麓的山居暖湯。",tip:"🍎 信州蘋果汁、蕎麥製品；以館內活動為主，不必特地外出採買",map:"星野リゾート 界 アルプス"},
+    {t:"17:30",cat:"food",name:"界 ALPS 懷石料理晚餐（已預約）",note:"以信州山野旬味入饌，慢慢品味日本季節料理；菜色依當日供應。",map:"星野リゾート 界 アルプス"}
+  ]},
+{ n:3,date:"2/2",week:"週二",icon:"🚄",title:"前往金澤・車站商圈",route:"大町溫泉 → 長野 → 金澤",
+  stay:"今晚住宿 · 金澤 HOTEL VISTA KANAZAWA（連住兩晚）",
+  photo:"../assets/photos/d3-kanazawa-station.jpg",credit:"金澤站鼓門｜照片：MaedaAkihiko／Wikimedia Commons（CC BY-SA 4.0）",
+  wx:{city:"金澤",temp:"0～7°C",icon:"🌨️",text:"北陸冬天多雲雨雪、濕冷，風也較大。防水外套和折疊傘帶著。",link:JMA(170000)},
+  stops:[
+    {t:"08:15",cat:"food",name:"飯店早餐（已預約）",note:"分 08:15 與 08:30 兩個時段，請依各自分配時段前往。",map:"星野リゾート 界 アルプス"},
+    {t:"09:30",cat:"spot",name:"飯店周邊散步",note:"09:30–11:00 自由活動，欣賞北阿爾卑斯山間冬日景致。",tip:"🍎 信州蘋果製品、蕎麥茶",map:"星野リゾート 界 アルプス"},
+    {t:"11:15",cat:"move",name:"接駁返回長野站（已預約）",note:"11:15 飯店出發，預計 13:00 抵達長野站。",map:"長野駅"},
+    {t:"13:55",cat:"move",name:"北陸新幹線 はくたか563號",note:"13:55 長野 → 15:17 金澤，使用 JR 北陸拱型 7 日券。",map:"金沢駅"},
+    {t:"15:30",cat:"stay",name:"金澤飯店入住",note:"辦理入住或寄放行李。",map:"ホテルビスタ金沢"},
+    {t:"16:00",cat:"shop",name:"金澤車站・金澤百番街",note:"拍照、購物、晚餐自理。欣賞地標鼓門，順道探索北陸伴手禮。",tip:"🍢 金澤關東煮、金澤咖哩、金箔霜淇淋；伴手禮：金箔點心、加賀棒茶、柴舟薑餅",map:"金沢百番街"}
+  ]},
+{ n:4,date:"2/3",week:"週三",icon:"👘",title:"金澤和服・兼六園・東茶屋街",route:"金澤市區",
+  stay:"今晚住宿 · 金澤 HOTEL VISTA KANAZAWA（連住兩晚）",
+  photo:"../assets/photos/d4-higashi-chaya.jpg",credit:"金澤東茶屋街｜照片：Andrea Schaffer／Wikimedia Commons（CC BY 2.0）",
+  wx:{city:"金澤",temp:"0～7°C",icon:"🌨️",text:"濕冷可能雨雪。穿和服散步注意保暖，地面濕滑慢慢走。",link:JMA(170000)},
+  stops:[
+    {t:"08:20",cat:"move",name:"出門前往和服體驗店",note:"08:20 出發，預留移動時間。",map:"金沢きもの花恋"},
+    {t:"09:00",cat:"spot",name:"和服體驗 · 金澤きもの花恋",note:"09:00–09:30 預約時段。換上和服漫遊古都，留下日式風情照片。",tip:"🍡 和菓子、抹茶甜點；著和服選不易沾染衣物的點心",map:"金沢きもの花恋"},
+    {t:"10:30",cat:"spot",name:"金澤城 → 石浦神社 → 兼六園",note:"周邊午餐，冬季庭園散策。日本三名園之一，冬日雪吊格外動人。",tip:"🍲 治部煮、加賀棒茶配和菓子；伴手禮：金箔工藝小物",map:"兼六園"},
+    {t:"下午",cat:"shop",name:"東茶屋街",note:"自由軒、箔一東山店。木格子茶屋街道，感受江戶風情與金箔文化。",tip:"🍦 金箔霜淇淋、抹茶甜點；伴手禮：金箔化妝紙、加賀棒茶",map:"ひがし茶屋街"},
+    {t:"下午",cat:"spot",name:"宇多須神社・節分祭",note:"依當年活動公告為準，之後還和服。感受日本節分迎春傳統。",tip:"🫘 節分撒豆與季節活動，依現場供應",map:"宇多須神社"}
+  ]},
+{ n:5,date:"2/4",week:"週四",icon:"♨️",title:"近江町市場・加賀溫泉",route:"金澤 → 加賀溫泉",
+  stay:"今晚住宿 · 加賀溫泉 河鹿荘（含早晚餐）",
+  photo:"../assets/photos/d5-kenrokuen.jpg",credit:"兼六園冬景｜照片：tab2_dawa／Wikimedia Commons（CC BY 2.0）",
+  wx:{city:"加賀溫泉",temp:"0～7°C",icon:"♨️",text:"濕冷可能雨雪，溫泉街晚上更冷。市場和溫泉街都好走，防滑鞋最重要。",link:JMA(170000)},
+  stops:[
+    {t:"08:30",cat:"food",name:"近江町市場",note:"「金澤廚房」海鮮雲集：蟹麵、能登牛壽司、甜蝦、喉黑魚、可樂餅、金澤關東煮。",tip:"🦀 香箱蟹依季節供應；伴手禮選海苔、昆布、海鮮乾貨，生鮮不適合久放",map:"近江町市場"},
+    {t:"上午",cat:"shop",name:"金澤百番街／前往加賀",note:"原行程兩種安排，依現場時間彈性決定。",tip:"🍱 車站金澤咖哩或便當；伴手禮：加賀棒茶、金箔點心、柴舟薑餅",map:"金沢百番街"},
+    {t:"11:05",cat:"move",name:"JR 金澤 → 加賀溫泉",note:"原行程列つるぎ19號 11:05–11:23 或かがやき507號 11:54–12:08，車次時間待確認。使用 JR 北陸拱型 7 日券。",map:"加賀温泉駅"},
+    {t:"12:00",cat:"shop",name:"ABIO CITY 午餐與採買",note:"12:00–14:00 加賀溫泉站旁購物據點，輕鬆吃午餐、挑伴手禮。",tip:"🍞 加賀便當、當地麵包甜點；伴手禮：加賀棒茶、米菓",map:"アビオシティ加賀"},
+    {t:"14:00",cat:"move",name:"河鹿荘接駁＋分流前往飯店",note:"接駁車 14:00 自加賀溫泉站南口（溫泉中央口）ABIO CITY 前出發，約 9 人座、先到先得，無法一次載完 8 大 1 小＋8 件大行李，採分流：①坐得下的人搭接駁車，行李盡量跟車走；②其餘輕裝搭北鐵加賀巴士「溫泉山中線」（路線正式名稱）¥470、約 32 分鐘，現金或感應信用卡（不支援 Suica），在「山中溫泉巴士總站・菊之湯前」（站名正式名稱）下車步行至飯店；③計程車備案約 ¥3,000–4,200／趟，行李不另加價。當天看現場彈性處理。",map:"山中温泉 河鹿荘"},
+    {t:"14:30",cat:"spot",name:"加賀溫泉街散策",note:"14:30–15:30 南町ゆげ街道等，與入住時間可能重疊，依體力調整。",tip:"🍡 溫泉街甜點小吃；伴手禮：山中漆器、九谷燒小物、加賀棒茶",map:"山中温泉 ゆげ街道"},
+    {t:"15:00",cat:"stay",name:"入住河鹿荘・享受溫泉",note:"15:00 後入住，含早晚餐。",map:"山中温泉 河鹿荘"}
+  ]},
+{ n:6,date:"2/5",week:"週五・除夕",icon:"🧧",title:"加賀溫泉・返回東京",route:"加賀溫泉 → 上野",
+  stay:"今晚住宿 · 東京 hotel MONday Premium 上野御徒町（連住兩晚）",
+  photo:"../assets/photos/d6-kakusenkei.jpg",credit:"加賀溫泉・鶴仙溪｜照片：663highland／Wikimedia Commons（CC BY-SA 4.0）",
+  wx:{city:"東京",temp:"2～11°C",icon:"☀️",text:"相對溫和乾燥，早晚仍冷。除夕晚餐在銀座，穿暖一點再出門。",link:JMA(130000)},
+  stops:[
+    {t:"08:00",cat:"food",name:"飯店早餐",note:"08:00–09:00 享用早餐。",map:"山中温泉 河鹿荘"},
+    {t:"09:00",cat:"spot",name:"溫泉街散步或泡湯",note:"09:00–10:20 鶴仙溪、蟋蟀橋、綾取橋擇一，享受悠閒溪谷時光。",tip:"🏺 山中漆器、九谷燒小物；早上商店未必全開，優先泡湯散步",map:"鶴仙渓"},
+    {t:"09:40",cat:"move",name:"接駁回加賀溫泉站（分流）",note:"回程接駁 9:40、10:40 兩班，入住後櫃檯登記。照去程分流：坐得下的搭接駁（行李優先），其餘輕裝搭巴士「溫泉山中線」約 10:35 出發、11:06 抵達車站，銜接 11:37 新幹線；計程車備案。",map:"加賀温泉駅"},
+    {t:"11:37",cat:"move",name:"北陸新幹線 はくたか562號",note:"11:37 加賀溫泉 → 14:46 上野，使用 JR 北陸拱型 7 日券。",map:"上野駅"},
+    {t:"15:30",cat:"shop",name:"阿美橫町購物",note:"15:30–17:30 熱鬧的東京庶民商店街，零食與藥妝一次逛。",tip:"🍢 炸物、鯛魚燒、海鮮丼；伴手禮：零食、乾貨、茶包，先比價",map:"アメヤ横丁"},
+    {t:"18:00",cat:"food",name:"銀座四海除夕聚餐",note:"18:00 除夕團圓聚餐，菜色依訂位內容為準。",map:"銀座四海"}
+  ]},
+{ n:7,date:"2/6",week:"週六・初一",icon:"🛍️",title:"東京自由購物",route:"上野・錦糸町／銀座",
+  stay:"今晚住宿 · 東京 hotel MONday Premium 上野御徒町（連住兩晚）",
+  photo:"../assets/photos/d7-ameyoko.jpg",credit:"上野阿美橫町｜照片：Syced／Wikimedia Commons（CC0）",
+  wx:{city:"東京",temp:"2～11°C",icon:"☀️",text:"乾燥溫和，購物日走很多路，好走的鞋加輕便外套就夠。",link:JMA(130000)},
+  stops:[
+    {t:"上午",cat:"shop",name:"多慶屋藥妝",note:"御徒町人氣購物據點，採買藥妝及生活用品。",tip:"🍬 日本零食、茶飲、調味料、日用品；可順逛食品超市集中採買",map:"多慶屋"},
+    {t:"下午",cat:"shop",name:"錦糸町 ARCAKIT",note:"購物，或改銀座 WORKMAN GIRL。集結多元生活品牌，輕鬆逛。",tip:"👕 服飾、機能用品；改去銀座可順逛精品與 WORKMAN",map:"アルカキット錦糸町"},
+    {t:"晚上",cat:"spot",name:"自由活動",note:"依團員需求安排，早點休息整理行李。",map:"上野御徒町"}
+  ]},
+{ n:8,date:"2/7",week:"週日・初二",icon:"🏮",title:"淺草寺・返回台灣",route:"東京 → 成田 → 台北",
+  stay:"今天返台 · 無住宿安排",
+  photo:"../assets/photos/d8-kaminarimon.jpg",credit:"淺草寺雷門｜照片：Zairon／Wikimedia Commons（CC BY-SA 4.0）",
+  wx:{city:"東京",temp:"2～11°C",icon:"☀️",text:"早晚冷、白天溫和。淺草參拜後回飯店集合搭包車，時間抓寬裕一點。",link:JMA(130000)},
+  stops:[
+    {t:"09:00",cat:"spot",name:"淺草寺參拜",note:"09:00–11:00 穿過雷門與仲見世，於東京經典古寺迎春祈福。",tip:"🍡 人形燒、雷米果、炸饅頭；返台日選輕便好攜帶的伴手禮",map:"浅草寺"},
+    {t:"13:00",cat:"move",name:"10 人座包車送機（已確認）",note:"13:00 於上野 hotel MONday Premium 上野御徒町集合上車，包車直達成田機場（全團 8 大 1 小）。",map:"hotel MONday Premium 上野御徒町 東京都台東区台東3-41-7"},
+    {t:"17:20",cat:"move",name:"獅航 SL395 成田 → 台北",note:"17:20 起飛，20:25 抵達台北。請預留國際線報到及出境時間。",map:"成田国際空港"}
+  ]}
+];
+
+const HOTELS = [
+  {d:"1/31",name:"長野｜HOTEL NEW NAGANO NEXT",note:"雙床房 ×4 · 早餐未含，可另購 ¥1,300／人",map:"HOTEL NEW NAGANO NEXT 長野",site:"https://www.newnagano.com/"},
+  {d:"2/1",name:"大町溫泉｜界 ALPS",note:"三人房 ×3 · 含早晚餐；接駁 13:15 長野站出發、17:30 懷石晚餐",map:"星野リゾート 界 アルプス",site:"https://hoshinoresorts.com/en/hotels/kaialps/"},
+  {d:"2/2–2/3",name:"金澤｜HOTEL VISTA KANAZAWA",note:"雙床房 ×3、大床房 ×1 · 連住兩晚",map:"ホテルビスタ金沢",site:"https://kanazawa.hotel-vista.jp/zh-TW/"},
+  {d:"2/4",name:"加賀溫泉｜河鹿荘",note:"雙床房 ×3、和式房 ×1 · 含早晚餐；接駁採分流方式，詳見 Day 5",map:"山中温泉 河鹿荘",site:"https://www.yamanaka-kajikaso.com/"},
+  {d:"2/5–2/6",name:"東京｜hotel MONday Premium 上野御徒町",note:"雙床房 ×4 · 連住兩晚；請留意勿走到 MONday Apart Premium",map:"hotel MONday Premium 上野御徒町 東京都台東区台東3-41-7",site:"https://hotel-monday.com/okachimachi/"}
+];
+
+const datesEl = document.getElementById("dates");
+const contentEl = document.getElementById("day-content");
+let current = 0;
+
+DAYS.forEach((day,i)=>{
+  const b=document.createElement("button");
+  b.type="button"; b.className="date"; b.setAttribute("role","tab");
+  b.innerHTML=`<span class="dot">${day.icon}</span><span class="d">Day ${day.n}</span><span class="n">${day.date}</span><span class="w">${day.week}</span>`;
+  b.addEventListener("click",()=>showDay(i,true));
+  datesEl.appendChild(b);
+});
+
+function counts(day){
+  const c={food:0,shop:0,spot:0};
+  day.stops.forEach(s=>{ if(c[s.cat]!==undefined)c[s.cat]++; });
+  const parts=[];
+  if(c.food)parts.push(`🍜 餐廳 ${c.food}`);
+  if(c.shop)parts.push(`🛍️ 購物 ${c.shop}`);
+  if(c.spot)parts.push(`⛩️ 景點 ${c.spot}`);
+  return parts.map(p=>`<span>${p}</span>`).join("");
+}
+
+function showDay(i,scroll){
+  current=Math.max(0,Math.min(DAYS.length-1,i));
+  const day=DAYS[current];
+  [...datesEl.children].forEach((el,j)=>el.classList.toggle("active",j===current));
+  datesEl.children[current].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+  const stops=day.stops.map(s=>{
+    const cat=CAT[s.cat];
+    return `<div class="stop">
+      <div class="time">${s.t}</div><div class="pin ${cat.cls}"></div>
+      <div class="stop-card">
+        <span class="chip ${cat.cls}">${cat.label}</span>
+        <h3>${s.name}</h3><p>${s.note}</p>
+        ${s.tip?`<div class="tip">${s.tip}</div>`:""}
+        ${s.map?`<a class="map-link" href="${MAP(s.map)}" target="_blank" rel="noopener">📍 Google Maps ↗</a>`:""}
+      </div></div>`;
+  }).join("");
+  contentEl.innerHTML=`
+    <section class="card weather">
+      <h3>🌤️ 預估天氣</h3>
+      <div class="wx-row"><div class="wx-ic">${day.wx.icon}</div>
+        <div><div class="temp">${day.wx.city} <small>${day.wx.temp}</small></div>
+        <p style="margin:2px 0 0">${day.wx.text}</p></div></div>
+      <a class="link-btn" href="${day.wx.link}" target="_blank" rel="noopener">🌤️ 看最新預報（日本氣象廳）</a>
+      <p class="small" style="margin:8px 0 0">還沒有正式預報，這是 1 月底～2 月初的季節參考氣溫，僅供穿衣參考；出發前 3–5 天再查一次。</p>
+    </section>
+    <section class="card summary">
+      <div class="small" style="font-weight:900;letter-spacing:.08em">DAY ${day.n} · ${day.date}（${day.week}）· ${day.route}</div>
+      <h2>${day.icon} ${day.title}</h2>
+      <span class="stay">🏨 ${day.stay}</span>
+      <div class="counts">${counts(day)}</div>
+      <img class="hero" src="${day.photo}" alt="${day.title}" loading="lazy">
+      <p class="credit">${day.credit}</p>
+    </section>
+    <div class="tl">${stops}</div>`;
+  document.getElementById("prev-day").disabled = current===0;
+  document.getElementById("next-day").disabled = current===DAYS.length-1;
+  if(scroll) window.scrollTo({top:datesEl.offsetTop-14,behavior:"smooth"});
+}
+document.getElementById("prev-day").addEventListener("click",()=>showDay(current-1,true));
+document.getElementById("next-day").addEventListener("click",()=>showDay(current+1,true));
+
+document.getElementById("hotels").innerHTML = HOTELS.map(h=>`
+  <section class="card"><div class="hotel">
+    <div class="date-badge">${h.d}</div>
+    <div><h3>${h.name}</h3><p style="margin:0">${h.note}</p>
+    <a class="map-link" href="${MAP(h.map)}" target="_blank" rel="noopener">📍 Google Maps ↗</a>
+    &nbsp;<a class="map-link" href="${h.site}" target="_blank" rel="noopener">🏨 飯店官網 ↗</a></div>
+  </div></section>`).join("");
+
+function showView(stay){
+  document.getElementById("view-days").classList.toggle("hidden",stay);
+  document.getElementById("view-stay").classList.toggle("hidden",!stay);
+  document.getElementById("nav-days").classList.toggle("active",!stay);
+  document.getElementById("nav-stay").classList.toggle("active",stay);
+  document.getElementById("bn-days").classList.toggle("active",!stay);
+  document.getElementById("bn-stay").classList.toggle("active",stay);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("nav-days").addEventListener("click",()=>showView(false));
+document.getElementById("nav-stay").addEventListener("click",()=>showView(true));
+document.getElementById("bn-days").addEventListener("click",()=>showView(false));
+document.getElementById("bn-stay").addEventListener("click",()=>showView(true));
+
+showDay(0,false);
+</script>
+</body>
+</html>
