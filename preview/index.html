@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>設計預覽｜小姐姐愛旅遊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ee;color:#3d3428;font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.7;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 70px}
+.tag{display:inline-block;background:#f7d9e3;color:#a14a68;border-radius:999px;padding:4px 16px;font-size:14px;font-weight:700;letter-spacing:.08em}
+.hero{margin-top:16px;background:linear-gradient(150deg,#fffdf8,#fdf3e3 55%,#eef7ef);border:1px solid #f0e2cc;border-radius:32px;padding:44px 30px 38px;text-align:center;box-shadow:0 18px 44px rgba(150,110,60,.13);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-2deg);width:170px;height:36px;background:rgba(168,216,190,.7);border-radius:4px}
+.deco{font-size:30px;letter-spacing:14px}
+.hero h1{font-size:clamp(34px,8vw,48px);margin:14px 0 6px;font-weight:900;letter-spacing:.02em}
+.hero p{margin:0;color:#8a7a63}
+h2.sec{margin:42px 6px 16px;font-size:24px}
+.card{background:#fffdf9;border:1px solid #f0e2cc;border-radius:26px;padding:24px 26px;margin-bottom:18px;box-shadow:0 10px 28px rgba(150,110,60,.09);position:relative}
+.card.pink{background:linear-gradient(140deg,#fffafc,#fdeef3);border-color:#f4ccd9}
+.card.mint{background:linear-gradient(140deg,#fbfffc,#eaf6ee);border-color:#c4e3cf}
+.card .icon{position:absolute;top:20px;right:24px;font-size:34px}
+.eyebrow{color:#b07a4a;font-weight:700;letter-spacing:.06em;font-size:15px}
+.card h3{margin:6px 0 14px;font-size:25px;padding-right:52px}
+.muted{color:#9a8a72;margin:0}
+.go{font-family:'Baloo 2',"Noto Sans TC",sans-serif;display:inline-flex;align-items:center;gap:8px;background:#e77a9b;color:#fff;text-decoration:none;font-size:26px;font-weight:800;letter-spacing:.06em;padding:9px 34px;border-radius:999px;box-shadow:0 5px 0 #c95b7e;animation:bounce 1.6s ease-in-out infinite}
+.go span{display:inline-block;animation:fly 1.6s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.05)}}
+@keyframes fly{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-4px) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.go,.go span{animation:none}}
+.trip-hero{margin-top:20px;border-radius:32px;overflow:hidden;box-shadow:0 18px 44px rgba(90,70,40,.18);background:#fff}
+.trip-hero img{width:100%;height:300px;object-fit:cover;display:block}
+.trip-hero .body{padding:28px 30px 32px;background:linear-gradient(150deg,#fffdf8,#fdf0e8)}
+.trip-hero .eyebrow{color:#c96f8a}
+.trip-hero h3{font-size:32px;margin:8px 0 6px;line-height:1.35}
+.trip-hero p{margin:4px 0;color:#7d6c55}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pills a{text-decoration:none;background:#fff;border:1.5px solid #ecd9bd;color:#7a5a36;border-radius:999px;padding:9px 20px;font-weight:700}
+.pills a.primary{background:#e77a9b;border-color:#e77a9b;color:#fff}
+footer{text-align:center;color:#a4937a;font-size:15px;margin-top:48px}
+</style></head>
+<body><div class="wrap">
+<span class="tag">設計預覽</span>
+
+<header class="hero">
+<div class="deco" aria-hidden="true">✈️ ☀️ 🌈 🚗 🧳</div>
+<h1>🧳 小姐姐愛旅遊</h1>
+<div class="deco" style="font-size:24px" aria-hidden="true">📷 🗺️ 🍦 🚂 🎈</div>
+</header>
+
+<h2 class="sec">🌏 即將來臨的行程</h2>
+<section class="card pink"><div class="icon" aria-hidden="true">✈️</div>
+<div class="eyebrow">2027/1/31 – 2/7</div><h3>🇯🇵 日本北陸・東京春節自由行</h3>
+<a class="go" href="../japan-2027/" aria-label="看日本行程"><span aria-hidden="true">✈️</span>GO!</a></section>
+
+<section class="card mint"><div class="icon" aria-hidden="true">🌴</div>
+<div class="eyebrow">2027/2/27 – 3/3</div><h3>🇹🇭 泰國清邁</h3>
+<p class="muted">行程準備中</p></section>
+
+<section class="card pink"><div class="icon" aria-hidden="true">🚗</div>
+<div class="eyebrow">2027/4/3 – 4/10</div><h3>🇨🇳 黃山・上海</h3>
+<p class="muted">行程準備中</p></section>
+
+<h2 class="sec">📷 過去的行程</h2>
+<section class="card mint"><div class="icon" aria-hidden="true">📷</div>
+<div class="eyebrow">2026/9/26 – 10/10</div><h3>🇦🇺 澳洲</h3>
+<p class="muted">回憶整理中</p></section>
+
+<h2 class="sec">🇯🇵 行程頁開頭示意</h2>
+<section class="trip-hero">
+<img src="hero.jpg" alt="冬季雪景示意圖">
+<div class="body">
+<div class="eyebrow">2027.01.31 — 02.07｜8天7夜</div>
+<h3>北陸・東京春節自由行</h3>
+<p>長野 → 界 ALPS → 金澤 → 加賀溫泉 → 東京</p>
+<div class="pills"><a href="../">🏠 小姐姐愛旅遊</a><a href="../japan-2027/">每日行程</a><a href="../japan-2027/#weather">🌤️ 當地天氣</a><a class="primary" href="../accounting/">🔐 旅伴記帳</a></div>
+</div></section>
+
+<footer>小姐姐愛旅遊 · 行程僅供旅伴參考，交通與營業資訊請出發前再確認</footer>
+</div></body></html>
