@@ -62,12 +62,11 @@ body.home .trip-card h3,body.home .trip-card .eyebrow{padding-right:52px}
 @keyframes icon-sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @keyframes icon-drive{0%,100%{transform:translateX(-4px)}50%{transform:translateX(5px)}}
 @keyframes icon-spin-slow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.home-hero h1{letter-spacing:.14em}
+.home-hero{padding:22px 16px 18px}
+.home-hero h1{letter-spacing:.08em;line-height:1.15;margin:6px 0 2px;white-space:nowrap;font-size:clamp(30px,9vw,54px)}
 .title-case{display:inline-block}
-.t-char{display:inline-block;opacity:0;animation:t-char-in .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.25s + var(--i)*.22s)}
+.t-char{display:inline-block;opacity:0;animation:t-char-in .45s cubic-bezier(.2,1.4,.4,1) 1 forwards;animation-delay:calc(.25s + var(--i)*.22s)}
 @keyframes t-char-in{0%{opacity:0;transform:translateY(.35em) scale(.6)}60%{opacity:1;transform:translateY(-.06em) scale(1.08)}100%{opacity:1;transform:none}}
-.t-caret{display:inline-block;width:.09em;height:.95em;margin-left:.08em;background:#e77a9b;border-radius:2px;vertical-align:-.12em;opacity:0;animation:t-caret 1s steps(1) 1.85s 4}
-@keyframes t-caret{0%,55%{opacity:1}56%,100%{opacity:0}}
 .card-icon{animation:icon-float 3.2s ease-in-out infinite}
 body.home .section-title{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
 body.home .trip-card.pink{background:#fffafc}
@@ -76,4 +75,4 @@ body.home .go-btn,body.home .btn.go-btn{background:none;box-shadow:none;color:#d
 body.home .go-btn:active{transform:none;box-shadow:none}
 .go-btn .go-plane{animation:go-fly 1.8s ease-in-out infinite}
 .go-btn .go-text{display:inline-block;animation:go-bounce 1.8s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.deco-row span,.card-icon,.go-btn .go-text{animation:none}.t-char{animation:none;opacity:1}.t-caret{display:none}}
+@media (prefers-reduced-motion:reduce){.deco-row span,.card-icon,.go-btn .go-text{animation:none}.t-char{animation:none;opacity:1}}
