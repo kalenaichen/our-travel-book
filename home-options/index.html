@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小姐姐愛旅遊｜首頁版型選擇</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",sans-serif;color:#3d2f26;background:#f7f1e6}
+button{font-family:inherit;cursor:pointer}
+.tabs{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;padding:12px;background:rgba(255,252,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid #ead9c2}
+.tabs button{border:2px solid #e3c9a8;background:#fff;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:700;color:#7a5a3d}
+.tabs button.on{background:#3d2f26;color:#fff;border-color:#3d2f26}
+.design{display:none}.design.on{display:block}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 18px 60px}
+.login{display:block;text-align:center;margin-top:40px;color:#8a6a4f;font-size:15px;text-decoration:none}
+.go{font-family:"Baloo 2";font-weight:800;color:#e05a86;text-decoration:none;font-size:20px;display:inline-block;padding:6px 4px}
+.go .p{display:inline-block;animation:fly 1.6s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(4px,-5px) rotate(8deg)}}
+.muted{color:#9a8570;font-size:15px}
+.filters{display:flex;flex-direction:column;gap:10px;margin:22px 0}
+.filters input{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid #e0cdb2;font-size:17px;background:#fff;font-family:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips .lab{font-size:14px;color:#9a8570;font-weight:700;margin-right:2px}
+.chip{border:1.5px solid #e0cdb2;background:#fff;border-radius:999px;padding:7px 15px;font-size:15px;font-weight:700;color:#7a5a3d}
+.chip.on{background:#e05a86;border-color:#e05a86;color:#fff}
+.empty{text-align:center;color:#9a8570;padding:36px 0;font-size:17px}
+/* A Space 質感 */
+#A{background:linear-gradient(180deg,#fbf6ec,#f5ecdc)}
+#A h1{font-size:clamp(34px,6vw,52px);font-weight:900;letter-spacing:.14em;margin:26px 0 4px;text-align:center}
+#A .sub{text-align:center;color:#a08b74;letter-spacing:.3em;font-size:14px;margin:0}
+#A .filters{position:sticky;top:61px;z-index:40;background:rgba(251,246,236,.95);padding:14px 4px;border-radius:0 0 18px 18px}
+#A .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+#A .card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(120,90,50,.13)}
+#A .cover{height:180px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:76px}
+#A .body{padding:18px 20px 20px}
+#A .date{color:#b08d63;font-size:14px;letter-spacing:.12em;font-weight:700}
+#A h3{margin:6px 0 4px;font-size:22px}
+#A .meta{color:#9a8570;font-size:15px;margin:0 0 8px}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px}
+.badge.up{background:#e7f4ec;color:#2e7d52}.badge.past{background:#f3e7d7;color:#9a6b3d}
+/* B 地圖護照 */
+#B{background:#fdf3e3;background-image:radial-gradient(#ecd9b8 1.6px,transparent 1.6px);background-size:26px 26px}
+#B h1{font-size:clamp(32px,6vw,48px);font-weight:900;text-align:center;margin:26px 0 2px;letter-spacing:.08em}
+#B .sub{text-align:center;color:#a08b74;margin:0}
+#B .route{text-align:center;font-size:26px;letter-spacing:14px;margin:14px 0 0}
+#B .year{font-family:"Baloo 2";font-size:30px;color:#c98a4b;margin:30px 0 12px;display:flex;align-items:center;gap:14px}
+#B .year:after{content:"";flex:1;border-top:3px dashed #e5c493}
+#B .card{position:relative;background:#fffdf7;border:2px dashed #e5c493;border-radius:18px;padding:18px 20px;margin-bottom:16px;display:flex;gap:18px;align-items:center;box-shadow:0 8px 20px rgba(120,90,50,.10)}
+#B .stamp{flex:0 0 86px;height:86px;border:3px double #e05a86;color:#e05a86;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);font-weight:900;font-size:15px;text-align:center;line-height:1.25}
+#B .stamp small{font-size:11px;letter-spacing:.15em}
+#B h3{margin:2px 0 4px;font-size:21px}
+#B .date{color:#b08d63;font-weight:700;font-size:15px}
+@media(max-width:560px){#B .stamp{flex-basis:70px;height:70px;font-size:13px}}
+/* C 繪本 */
+#C{background:linear-gradient(160deg,#fff0f3,#fffbe9 55%,#eafaf0)}
+#C h1{font-size:clamp(34px,7vw,54px);font-weight:900;text-align:center;letter-spacing:.12em;margin:20px 0 6px}
+#C .icons{text-align:center;font-size:30px;letter-spacing:16px}
+#C .icons span{display:inline-block;animation:bob 2.2s ease-in-out infinite}
+#C .icons span:nth-child(2){animation-delay:.3s}#C .icons span:nth-child(3){animation-delay:.6s}#C .icons span:nth-child(4){animation-delay:.9s}#C .icons span:nth-child(5){animation-delay:1.2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.t-char{display:inline-block;opacity:0;animation:tloop 5.5s cubic-bezier(.2,1.4,.4,1) infinite;animation-delay:calc(.2s + var(--i)*.22s)}
+@keyframes tloop{0%{opacity:0;transform:translateY(.35em) scale(.6)}6%{opacity:1;transform:translateY(-.06em) scale(1.08)}10%,68%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(.12em) scale(.85)}}
+#C .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px;margin-top:8px}
+#C .card{position:relative;background:#fff;border-radius:22px;padding:20px;box-shadow:0 12px 28px rgba(190,110,140,.16)}
+#C .card:before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:110px;height:26px;background:rgba(255,205,220,.75);border-radius:3px}
+#C .cover{height:150px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:70px;background-size:cover;background-position:center}
+#C h3{margin:14px 0 4px;font-size:22px}
+#C .date{color:#c2789a;font-weight:700}
+@media(prefers-reduced-motion:reduce){.go .p,#C .icons span,.t-char{animation:none}.t-char{opacity:1}}
+</style></head><body>
+<nav class="tabs">
+<button data-d="A" class="on">版型 A・Space 質感</button>
+<button data-d="B">版型 B・旅行護照</button>
+<button data-d="C">版型 C・繪本活潑</button>
+</nav>
+
+<section class="design on" id="A"><div class="wrap">
+<h1>小姐姐愛旅遊</h1><p class="sub">MY TRAVEL BOOK</p>
+<div class="filters" data-f="A"></div><div class="grid" id="gridA"></div>
+<a class="login" href="../accounting/">🔐 旅伴登入記帳</a></div></section>
+
+<section class="design" id="B"><div class="wrap">
+<div class="route">✈️ 🌈 🚗 🧳</div><h1>小姐姐愛旅遊</h1><p class="sub">每一趟旅行，都蓋一個章</p>
+<div class="filters" data-f="B"></div><div id="gridB"></div>
+<a class="login" href="../accounting/">🔐 旅伴登入記帳</a></div></section>
+
+<section class="design" id="C"><div class="wrap">
+<div class="icons"><span>✈️</span><span>☀️</span><span>🌈</span><span>🚗</span><span>🧳</span></div>
+<h1 aria-label="小姐姐愛旅遊"><span class="t-char" style="--i:0">小</span><span class="t-char" style="--i:1">姐</span><span class="t-char" style="--i:2">姐</span><span class="t-char" style="--i:3">愛</span><span class="t-char" style="--i:4">旅</span><span class="t-char" style="--i:5">遊</span></h1>
+<div class="filters" data-f="C"></div><div class="grid" id="gridC"></div>
+<a class="login" href="../accounting/">🔐 旅伴登入記帳</a></div></section>
+
+<script>
+const TRIPS=[
+ {name:"日本北陸・東京春節自由行",country:"日本",flag:"🇯🇵",year:2027,date:"2027/1/31 – 2/7",status:"up",link:"../japan-2027/",img:"../assets/photos/d5-kenrokuen.jpg",icon:"❄️",grad:"linear-gradient(135deg,#cfe8f5,#fdeef4)",note:"長野・金澤・加賀溫泉・東京"},
+ {name:"泰國清邁",country:"泰國",flag:"🇹🇭",year:2027,date:"2027/2/27 – 3/3",status:"up",link:"",icon:"🛕",grad:"linear-gradient(135deg,#ffe3b3,#ffd6e0)",note:"行程準備中"},
+ {name:"黃山・上海",country:"中國",flag:"🇨🇳",year:2027,date:"2027/4/3 – 4/10",status:"up",link:"",icon:"⛰️",grad:"linear-gradient(135deg,#d6f0dd,#e3ecff)",note:"行程準備中"},
+ {name:"澳洲東岸自駕",country:"澳洲",flag:"🇦🇺",year:2026,date:"2026/9/26 – 10/10",status:"past",link:"../australia-2026/",icon:"🦘",grad:"linear-gradient(135deg,#ffe8c9,#ffd9d9)",note:"布里斯本一路開到墨爾本・約 2,308 公里"}
+];
+const state={q:"",country:"全部",year:"全部",status:"全部"};
+const COUNTRIES=["全部",...new Set(TRIPS.map(t=>t.country))];
+const YEARS=["全部",...new Set(TRIPS.map(t=>String(t.year)))];
+const STATUSES=[["全部","全部"],["up","即將出發"],["past","過去回憶"]];
+function filterHTML(){
+ const chips=(lab,vals,key)=>`<div class="chips"><span class="lab">${lab}</span>`+vals.map(v=>{
+  const val=Array.isArray(v)?v[0]:v,txt=Array.isArray(v)?v[1]:v;
+  return `<button class="chip ${state[key]==val?"on":""}" data-k="${key}" data-v="${val}">${txt}</button>`}).join("")+"</div>";
+ return `<input type="search" placeholder="🔍 搜尋地點或行程名稱…" value="${state.q.replace(/"/g,"&quot;")}" aria-label="搜尋行程">
+ ${chips("國家",COUNTRIES,"country")}${chips("年份",YEARS,"year")}${chips("狀態",STATUSES,"status")}`;
+}
+function filtered(){return TRIPS.filter(t=>
+ (state.country==="全部"||t.country===state.country)&&
+ (state.year==="全部"||String(t.year)===state.year)&&
+ (state.status==="全部"||t.status===state.status)&&
+ (!state.q||(t.name+t.country+t.note).includes(state.q)));}
+const badge=t=>`<span class="badge ${t.status}">${t.status==="up"?"即將出發":"過去回憶"}</span>`;
+const go=t=>t.link?`<a class="go" href="${t.link}"><span class="p">✈️</span> GO!</a>`:`<span class="muted">行程準備中</span>`;
+const cover=t=>t.img?`<div class="cover" style="background-image:url(${t.img})"></div>`:`<div class="cover" style="background:${t.grad}">${t.icon}</div>`;
+function render(){
+ document.querySelectorAll(".filters").forEach(f=>f.innerHTML=filterHTML());
+ const list=filtered(),empty=`<p class="empty">找不到符合的行程，換個條件試試 🌏</p>`;
+ document.getElementById("gridA").innerHTML=list.length?list.map(t=>`<article class="card">${cover(t)}<div class="body"><div class="date">${t.date}</div><h3>${t.flag} ${t.name}</h3><p class="meta">${t.note}</p>${badge(t)}<br>${go(t)}</div></article>`).join(""):empty;
+ const years=[...new Set(list.map(t=>t.year))].sort((a,b)=>b-a);
+ document.getElementById("gridB").innerHTML=list.length?years.map(y=>`<h2 class="year">${y}</h2>`+list.filter(t=>t.year===y).map(t=>`<article class="card"><div class="stamp">${t.flag}<br>${t.country}<small>${t.year}</small></div><div><div class="date">${t.date}</div><h3>${t.name}</h3><p class="meta muted">${t.note}</p>${badge(t)} ${go(t)}</div></article>`).join("")).join(""):empty;
+ document.getElementById("gridC").innerHTML=list.length?list.map(t=>`<article class="card">${cover(t)}<h3>${t.flag} ${t.name}</h3><div class="date">${t.date}</div><p class="muted">${t.note}</p>${badge(t)}<br>${go(t)}</article>`).join(""):empty;
+ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{state[c.dataset.k]=c.dataset.v;render();});
+ document.querySelectorAll(".filters input").forEach(inp=>inp.oninput=e=>{state.q=e.target.value.trim();
+   const pos=e.target.selectionStart;render();
+   const cur=document.querySelector(".design.on .filters input");cur.focus();cur.setSelectionRange(pos,pos);});
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll(".design").forEach(d=>d.classList.toggle("on",d.id===b.dataset.d));
+ window.scrollTo({top:0});});
+render();
+</script></body></html>
