@@ -36,6 +36,8 @@ a{color:inherit}
 /* ---------- header ---------- */
 .head{position:relative;padding:6px 2px 2px}
 .head-top{display:flex;align-items:flex-start;gap:12px}
+.head-top>div{flex:1;min-width:0}
+@media (max-width:520px){.head-top{gap:8px}.dogs{width:60px}.pill{padding:4px 10px;font-size:13px}.eyebrow{letter-spacing:.12em;white-space:nowrap}}
 .dogs{width:74px;height:auto;flex:none;filter:drop-shadow(2px 3px 0 rgba(74,58,50,.18));animation:bob 3.2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.dogs{animation:none}}
