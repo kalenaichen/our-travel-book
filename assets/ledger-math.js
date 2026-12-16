@@ -92,6 +92,29 @@ export function effectiveAmount(e) {
   return { currency: e.currency, amount: e.amount };
 }
 
+// Who bears an expense (Space semantics): checked splitters use the weight
+// snapshot saved on the expense (falling back to current member weight; a
+// manually checked weight-0 member counts as 1). No-split cash-fund expenses
+// are borne by all weighted members; no-split personal/card expenses are
+// borne by the payer themselves.
+export function splittersFor(e, participants) {
+  if (e.split) {
+    return (e.splitParticipants || []).map(name => {
+      const snap = e.splitWeights && e.splitWeights[name];
+      const cur = participants.find(pp => pp.name === name);
+      const w = Number(snap !== undefined ? snap : cur?.weight) || 0;
+      return { name, weight: w > 0 ? w : 1 };
+    });
+  }
+  if (e.source === "fund") {
+    const weighted = participants.filter(pp => (Number(pp.weight) || 0) > 0)
+      .map(pp => ({ name: pp.name, weight: Number(pp.weight) }));
+    return weighted.length ? weighted : participants.map(pp => ({ name: pp.name, weight: 1 }));
+  }
+  const payer = e.method === "信用卡" ? (e.cardholder || e.payer) : e.payer;
+  return payer ? [{ name: payer, weight: 1 }] : [];
+}
+
 function blankPerson() {
   return { contributed: 0, advancePaid: 0, reimbursed: 0, cardPaid: 0,
            owedFundCash: 0, owedAdvance: 0, owedCard: 0, owedByCategory: {}, net: 0 };
@@ -121,7 +144,7 @@ export function computeCurrencyPool(currency, participants, contributions, expen
     const isFundCash = e.source === "fund" && !isCard;
     const isAdvance = e.source === "personal" && e.fundEligible;   // incl. card fund
     if (!isFundCash && !isAdvance) continue;                       // non-fund handled separately
-    const splitters = e.split ? participants.filter(p => e.splitParticipants.includes(p.name)) : [];
+    const splitters = splittersFor(e, participants);
     const shares = splitShares(eff.amount, splitters, currency);
     byCategory[e.category || "其他"] = r2((byCategory[e.category || "其他"] || 0) + eff.amount);
     if (isFundCash) fundCashSpend = r2(fundCashSpend + eff.amount);
@@ -181,7 +204,7 @@ export function computeNonFund(currency, participants, expenses) {
     const payer = e.method === "信用卡" ? (e.cardholder || e.payer) : e.payer;
     ensure(payer); net[payer] = r2(net[payer] + eff.amount);
     detail[payer].paid = r2(detail[payer].paid + eff.amount);
-    const splitters = e.split ? participants.filter(p => e.splitParticipants.includes(p.name)) : [];
+    const splitters = splittersFor(e, participants);
     for (const [name, share] of Object.entries(splitShares(eff.amount, splitters, currency))) {
       ensure(name); net[name] = r2(net[name] - share);
       detail[name].owed = r2(detail[name].owed + share);
@@ -251,7 +274,8 @@ export function ledgerFingerprint(contributions, expenses, participants, reimbur
   for (const raw of sorted(expenses)) {
     const e = normaliseExpense(raw, participants);
     parts.push(["e", e.date, e.category, e.title, e.amount, e.currency, e.payer, e.source, e.fundEligible, e.method,
-                e.cardholder || "", e.twdAmount ?? "", !!e.reimbursed, e.split, (e.splitParticipants || []).join(",")].join("|"));
+                e.cardholder || "", e.twdAmount ?? "", !!e.reimbursed, e.split, (e.splitParticipants || []).join(","),
+                e.splitWeights ? Object.keys(e.splitWeights).sort().map(k => k + ":" + e.splitWeights[k]).join(",") : ""].join("|"));
   }
   for (const r of sorted(reimbursements || [])) parts.push(["r", r.expenseId, r.amount, r.currency, r.date].join("|"));
   let h = 5381; const s = parts.join("\n");
