@@ -112,7 +112,7 @@ function renderAll() {
   msg($("lockMsg"), locked ? "🔒 已正式結算，帳本鎖定中。要修改帳目，請管理員先在結算中心作廢這次結算。" : "", "ok");
   if (rulesOutdated) msg($("walletMsg"), "公費錢包／結算目前讀不到：Firestore 安全規則需要更新一次。請管理員把 repo 最新的 firestore.rules 整段貼到 Firebase 主控台 → Firestore Database → 規則 → 發布，之後重新整理本頁即可。費用帳本不受影響。", "error");
   else msg($("walletMsg"), "");
-  for (const id of ["addContribBtn", "addExpenseBtn"]) $(id).disabled = locked;
+  for (const id of ["addContribBtn", "addExpenseBtn", "openContribBtn"]) $(id).disabled = locked;
   const pend = pendingCardExpenses(expenses, participants()).length;
   const badge = $("pendingBadge"); badge.hidden = !pend; badge.textContent = pend;
   renderOverview(); renderMembers();
@@ -133,7 +133,7 @@ function advanceTotals() {
 }
 function renderOverview() {
   if (!currentTrip) return;
-  const curs = walletCurrencies();
+  const curs = cashCurrencies();
   const balances = curs.map(cur => {
     const w = fundWallet(cur, participants(), contributions, expenses, Number((currentTrip.fundSafety || {})[cur]) || 0);
     return { cur, balance: w.balance };
@@ -164,16 +164,22 @@ function renderOverview() {
     <div class="panecard"><h3>✈️ 旅程資訊</h3>
       <p><b>${esc(currentTrip.name)}</b></p>
       <p class="muted">日期：${esc(currentTrip.startDate || "")} – ${esc(currentTrip.endDate || "")}<br>
-      公費保管人：${esc(currentTrip.custodian || "")}<br>參與者：${esc(names)}</p>
+      公費保管人：${esc(currentTrip.custodian || "")}<br>公費幣別：${primaryCurrency()}<br>參與者：${esc(names)}</p>
+      ${isAdmin() ? `<label>公費幣別（管理員）</label><select id="fundCurSel">${["JPY","TWD","THB","CNY","USD"].map(c=>`<option ${c===primaryCurrency()?"selected":""}>${c}</option>`).join("")}</select>` : ""}
       <p><a class="btn secondary" href="../japan-2027/">🇯🇵 看公開行程</a></p>
     </div>`;
   document.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => showTab(b.dataset.jump));
+  const fcs = $("fundCurSel");
+  if (fcs) fcs.onchange = async () => {
+    try { await updateDoc(doc(db, "trips", currentTrip.id), { fundCurrency: fcs.value });
+      currentTrip.fundCurrency = fcs.value; renderAll(); }
+    catch (e) { msg($("walletMsg"), friendly(e), "error"); }
+  };
 }
 let editingMemberIdx=null, confirmRemoveIdx=null;
 function renderMembers() {
   if (!currentTrip) return;
-  const curs = walletCurrencies();
-  const mainCur = curs.includes("JPY") ? "JPY" : curs[0];
+  const mainCur = primaryCurrency();
   const pool = computeCurrencyPool(mainCur, participants(), contributions, expenses);
   const admin = isAdmin(), locked = isLocked();
   const cards = participants().map((p,i) => {
@@ -327,13 +333,42 @@ $("addEmailBtn").onclick = async () => {
 };
 
 /* ---------- public-fund wallet ---------- */
-function walletCurrencies() {
-  const cs = currenciesInPlay(contributions, expenses, participants());
-  return cs.length ? cs : ["JPY"];
+const CUR_ORDER = ["JPY", "TWD", "THB", "CNY", "USD", "EUR", "KRW"];
+const sortCurs = cs => [...cs].sort((a, b) => {
+  const ia = CUR_ORDER.indexOf(a), ib = CUR_ORDER.indexOf(b);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
+// Primary cash-fund currency for this trip (Japan = JPY). Stored on the trip
+// doc as fundCurrency; older trips without it default to JPY.
+function primaryCurrency() { return currentTrip?.fundCurrency || "JPY"; }
+// Currencies that actually have cash-fund activity: contributions, cash /
+// transfer fund spending, or reimbursed advances. A pending / back-entered
+// credit-card charge settles in TWD but is NOT cash fund, so it must never
+// create a 現金公費 (TWD) card.
+function cashCurrencies() {
+  const set = new Set([primaryCurrency()]);
+  for (const c of contributions) if (Number(c.amount) > 0) set.add(c.currency);
+  for (const raw of expenses) {
+    const e = normaliseExpense(raw, participants());
+    if (e.source === "fund" && e.method !== "信用卡" && e.amount > 0) set.add(e.currency);
+    if (e.reimbursed && e.method !== "信用卡" && e.amount > 0) set.add(e.currency);
+  }
+  const rest = sortCurs([...set].filter(c => c !== primaryCurrency()));
+  return [primaryCurrency(), ...rest];
 }
+// Settlement tabs: primary + any currency with real activity (incl. card
+// charges that land in TWD once back-entered / pending).
+function settlementCurrencies() {
+  const set = new Set([primaryCurrency(), ...cashCurrencies()]);
+  for (const cur of currenciesInPlay(contributions, expenses, participants())) set.add(cur);
+  const rest = sortCurs([...set].filter(c => c !== primaryCurrency()));
+  return [primaryCurrency(), ...rest];
+}
+// Back-compat alias: settlement / CSV / formal settle use settlement list.
+function walletCurrencies() { return settlementCurrencies(); }
 function renderWallet() {
   const safety = currentTrip.fundSafety || {};
-  $("wallet").innerHTML = walletCurrencies().map(cur => {
+  $("wallet").innerHTML = cashCurrencies().map(cur => {
     const w = fundWallet(cur, participants(), contributions, expenses, Number(safety[cur]) || 0);
     const paidRows = participants().filter(p => p.weight > 0).map(p => {
       const amt = w.people[p.name]?.contributed || 0;
@@ -374,12 +409,21 @@ function renderWallet() {
         ${isAdmin() ? `<button class="textbtn" data-safety-edit="${cur}">✎ 修改</button>
         <div class="topup-row" data-safety-row="${cur}" hidden><input type="number" min="0" step="any" value="${safetyVal}" data-safety="${cur}"><button class="btn secondary small" data-safety-save="${cur}">儲存</button></div>` : ""}
       </div>
-      <h4 style="margin-top:20px">每人繳款情形（現金公費）</h4>${paidRows}${cashRows}${cardRows}</div>`;
-  }).join("");
+      <h4 style="margin-top:20px">每人繳款情形（現金公費）</h4>${paidRows}${cashRows}</div>`;
+  }).join("") + (() => {
+    const cards = expenses.map(x => normaliseExpense(x, participants())).filter(e => e.method === "信用卡");
+    if (!cards.length) return "";
+    const rows = cards.map(e => {
+      const eff = effectiveAmount(e);
+      return `<div class="expense"><b>${esc(e.title)}</b>　${fmtS(e.currency, e.amount)}｜刷卡人 ${esc(e.cardholder || e.payer)}｜${eff ? "實際 " + fmtS(eff.currency, eff.amount) : '<span class="tag warn">待補登台幣金額</span>'}${e.reimbursed ? ' <span class="tag">已償還</span>' : ""}</div>`;
+    }).join("");
+    return `<div class="fundcard"><div class="lb">💳 信用卡公費（刷卡人代墊）</div>
+      <div class="intro" style="margin:6px 0 0">信用卡刷的公費不扣現金公費，補登實際台幣後以台幣結算，不會出現台幣現金公費。</div>
+      <h4>信用卡公費明細</h4>${rows}</div>`;
+  })();
   document.querySelectorAll("[data-prefill-con]").forEach(b => b.onclick = () => {
     const [name, cur, amt] = b.dataset.prefillCon.split("|");
-    $("conPayer").value = name; $("conCurrency").value = cur; if (amt) $("conAmount").value = amt;
-    $("contribFormTitle").scrollIntoView({ behavior: "smooth" });
+    openContribSheet({ mode: "single", payer: name, currency: cur, amount: amt || "" });
   });
   document.querySelectorAll("[data-topup-all]").forEach(b => b.onclick = () => registerTopups(b.dataset.topupAll));
   document.querySelectorAll("[data-safety-edit]").forEach(b => b.onclick = () => { document.querySelector(`[data-safety-row="${b.dataset.safetyEdit}"]`).hidden = false; });
@@ -415,11 +459,8 @@ function renderContributions() {
     : "<p class='muted'>尚無繳款紀錄。收了公費就從上面登記。</p>";
   document.querySelectorAll("[data-edit-con]").forEach(b => b.onclick = () => {
     const c = contributions.find(x => x.id === b.dataset.editCon); if (!c) return;
-    editingContribId = c.id; $("contribFormTitle").textContent = "編輯繳款";
-    $("conPayer").value = c.payer; $("conDate").value = c.date; $("conAmount").value = c.amount;
-    $("conCurrency").value = c.currency; $("conMethod").value = c.method; $("conNote").value = c.note || "";
-    $("addContribBtn").textContent = "儲存修改"; $("cancelContribEditBtn").hidden = false;
-    $("contribFormTitle").scrollIntoView({ behavior: "smooth" });
+    openContribSheet({ mode: "single", editId: c.id, payer: c.payer, date: c.date, amount: c.amount,
+      currency: c.currency, method: c.method, note: c.note || "" });
   });
   document.querySelectorAll("[data-del-con]").forEach(b => b.onclick = async () => {
     if (!confirm("確定刪除這筆繳款紀錄？")) return;
@@ -427,24 +468,91 @@ function renderContributions() {
     catch (e) { msg($("conMsg"), friendly(e), "error"); }
   });
 }
-function resetContribForm() {
-  editingContribId = null; $("contribFormTitle").textContent = "登記公費繳款";
-  $("addContribBtn").textContent = "＋ 登記這筆繳款"; $("cancelContribEditBtn").hidden = true;
-  $("conAmount").value = ""; $("conNote").value = "";
+/* ----- contribution sheet: 一次收齊 / 單筆登記 (Space style) ----- */
+let conMode = "all", conMethod = "現金";
+const conPicked = new Set();
+function renderConPicks() {
+  $("conPickGrid").innerHTML = participants().map((pp, i) => `
+    <button type="button" class="pick ${conPicked.has(pp.name) ? "on" : ""}" data-con-pick="${esc(pp.name)}" aria-pressed="${conPicked.has(pp.name)}">
+      <span class="box">${conPicked.has(pp.name) ? "✓" : ""}</span>
+      <span class="avatar av${i % 5}">${esc([...pp.name][0] || "?")}</span>
+      <span class="pn">${esc(pp.name)}</span>
+    </button>`).join("");
+  document.querySelectorAll("[data-con-pick]").forEach(b => b.onclick = () => {
+    const n = b.dataset.conPick;
+    conPicked.has(n) ? conPicked.delete(n) : conPicked.add(n);
+    renderConPicks(); syncConSheet();
+  });
 }
-$("cancelContribEditBtn").onclick = resetContribForm;
+function syncConSheet() {
+  document.querySelectorAll("[data-con-mode]").forEach(b => b.classList.toggle("on", b.dataset.conMode === conMode));
+  document.querySelectorAll("[data-con-method]").forEach(b => b.classList.toggle("on", b.dataset.conMethod === conMethod));
+  $("conAllWrap").hidden = conMode !== "all";
+  $("conSingleWrap").hidden = conMode !== "single";
+  $("conAmountLabel").textContent = conMode === "all" ? "每人金額 *" : "金額 *";
+  const amt = Number($("conAmount").value) || 0;
+  $("conPickHint").textContent = conMode === "all"
+    ? `已勾 ${conPicked.size} 人${amt > 0 ? `，每人 ${fmtS($("conCurrency").value, amt)}，共 ${fmtS($("conCurrency").value, amt * conPicked.size)}` : ""}。每人會各建一筆紀錄，之後可個別編輯／刪除。`
+    : "";
+  $("addContribBtn").textContent = editingContribId ? "儲存修改"
+    : conMode === "all" ? `登記繳款（${conPicked.size} 人）` : "登記繳款";
+}
+function openContribSheet(opts = {}) {
+  if (isLocked()) return;
+  editingContribId = opts.editId || null;
+  conMode = opts.mode || "all";
+  conMethod = opts.method || "現金";
+  conPicked.clear();
+  participants().filter(pp => (Number(pp.weight) || 0) > 0).forEach(pp => conPicked.add(pp.name));
+  $("contribFormTitle").textContent = editingContribId ? "編輯繳款" : "登記公費繳款";
+  $("conModeTabs").hidden = !!editingContribId;
+  if (opts.payer) $("conPayer").value = opts.payer;
+  $("conDate").value = opts.date || today();
+  $("conAmount").value = opts.amount ?? "";
+  $("conCurrency").value = opts.currency || primaryCurrency();
+  $("conNote").value = opts.note || "";
+  msg($("conSheetMsg"), "");
+  renderConPicks(); syncConSheet();
+  $("contribSheet").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeContribSheet() {
+  $("contribSheet").hidden = true;
+  document.body.style.overflow = "";
+  editingContribId = null;
+}
+document.querySelectorAll("[data-con-mode]").forEach(b => b.onclick = () => { conMode = b.dataset.conMode; syncConSheet(); });
+document.querySelectorAll("[data-con-method]").forEach(b => b.onclick = () => { conMethod = b.dataset.conMethod; syncConSheet(); });
+$("conAmount").addEventListener("input", syncConSheet);
+$("conCurrency").addEventListener("change", syncConSheet);
+$("closeContribBtn").onclick = closeContribSheet;
+$("contribSheet").addEventListener("click", e => { if (e.target === $("contribSheet")) closeContribSheet(); });
+$("openContribBtn").onclick = () => openContribSheet({ mode: "all" });
 $("addContribBtn").onclick = async () => {
   if (!currentTrip || isLocked()) return;
   const amount = Number($("conAmount").value);
-  if (!(amount > 0)) { msg($("conMsg"), "請填正確金額。", "error"); return; }
-  const data = { payer: $("conPayer").value, date: $("conDate").value || today(), amount,
-    currency: $("conCurrency").value, method: $("conMethod").value, note: $("conNote").value.trim() };
+  if (!(amount > 0)) { msg($("conSheetMsg"), "請填正確金額。", "error"); return; }
+  const base = { date: $("conDate").value || today(), amount,
+    currency: $("conCurrency").value, method: conMethod, note: $("conNote").value.trim() };
   try {
-    if (editingContribId) await updateDoc(subDoc("contributions", editingContribId), data);
-    else await addDoc(sub("contributions"), { ...data, createdByEmail: myEmail(), createdAt: serverTimestamp() });
-    msg($("conMsg"), editingContribId ? "已儲存修改，餘額已重算。" : "已登記。", "ok");
-    resetContribForm(); await reloadLedger();
-  } catch (e) { msg($("conMsg"), friendly(e), "error"); }
+    $("addContribBtn").disabled = true;
+    if (editingContribId) {
+      await updateDoc(subDoc("contributions", editingContribId), { ...base, payer: $("conPayer").value });
+      msg($("conMsg"), "已儲存修改，餘額已重算。", "ok");
+    } else if (conMode === "all") {
+      const names = participants().map(pp => pp.name).filter(n => conPicked.has(n));
+      if (!names.length) { msg($("conSheetMsg"), "請至少勾一位繳款的人。", "error"); return; }
+      for (const name of names) await addDoc(sub("contributions"),
+        { ...base, payer: name, createdByEmail: myEmail(), createdAt: serverTimestamp() });
+      msg($("conMsg"), `已登記 ${names.length} 人繳款，每人 ${fmtS(base.currency, amount)}。`, "ok");
+    } else {
+      await addDoc(sub("contributions"),
+        { ...base, payer: $("conPayer").value, createdByEmail: myEmail(), createdAt: serverTimestamp() });
+      msg($("conMsg"), "已登記。", "ok");
+    }
+    closeContribSheet(); await reloadLedger();
+  } catch (e) { msg($("conSheetMsg"), friendly(e), "error"); }
+  finally { $("addContribBtn").disabled = isLocked(); }
 };
 
 /* ---------- expenses ---------- */
@@ -689,7 +797,7 @@ $("seedBtn").onclick = async () => {
   const email = (user.email || "").toLowerCase();
   try {
     await setDoc(doc(db, "trips", "japan-2027"), {
-      name: "日本北陸・東京", startDate: "2027-01-31", endDate: "2027-02-07", custodian: "花",
+      name: "日本北陸・東京", startDate: "2027-01-31", endDate: "2027-02-07", custodian: "花", fundCurrency: "JPY",
       adminEmails: [email], participantEmails: [email],
       participants: [{name:"瑤",weight:1},{name:"花",weight:1},{name:"Patten",weight:1},{name:"大姨",weight:1},{name:"小姨",weight:1},{name:"媽",weight:1},{name:"翰",weight:1},{name:"Maggie",weight:1},{name:"肉",weight:0}],
       createdAt: serverTimestamp()
