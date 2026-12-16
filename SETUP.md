@@ -1,40 +1,47 @@
-# Our Travel Book 正式版 v1 設定說明
+# Our Travel Book 正式版設定說明
 
 公開行程頁不用登入；記帳頁使用 Firebase Authentication + Firestore，
 每趟旅程只開放給該趟 `participantEmails` / `adminEmails` 內的登入 email。
 
-## 還需要在 Firebase 主控台完成的設定（一次性）
+## Firebase 主控台設定（一次性）
 
-專案：`our-travel-book1`
+專案：`our-travel-book1`（2026-12-16 已完成：規則發布、Google + Email/密碼啟用、
+授權網域 `kalenaichen.github.io`、日本帳本建立）。
 
-1. **貼上 Firestore 安全規則（最重要）**
-   Firebase 主控台 → Firestore Database → 「規則」分頁 →
-   把本 repo 的 `firestore.rules` 內容整段貼上取代 → 發布。
-   在貼上之前，正式模式預設拒絕所有讀寫，記帳頁會顯示沒有權限。
+⚠️ **2026-12-16 公費錢包／結算上線後，規則需要再發布一次**：
+`firestore.rules` 已改為通用子集合規則（涵蓋 expenses / contributions /
+settlements / clearings）。請到 Firebase 主控台 → Firestore Database →「規則」→
+把 repo 最新 `firestore.rules` 整段貼上取代 → 發布。在重新發布前，費用帳本可正常
+使用，但公費錢包與結算會顯示讀不到（頁面上有提示）。
 
-2. **確認登入方式**
-   Authentication → 登入方式：確認 **Google 已啟用**；
-   建議同時啟用 **電子郵件/密碼**，沒有 Google 帳號的旅伴也能註冊登入。
+## 帳本功能
 
-3. **加入授權網域（Google 登入必要）**
-   Authentication → 設定 → 授權網域 → 新增網域：`kalenaichen.github.io`
-   （若之後換自訂網域，再把新網域也加進來。）
-
-## 第一次建立帳本
-
-1. 管理員（小姐姐）打開網站的「旅伴記帳」，用 Google 或 Email 登入。
-2. 按「建立日本北陸・東京帳本」，系統建立 `trips/japan-2027`，
-   參與者為瑤、花、Patten、大姨、小姨、媽、翰、Maggie（分攤權重 1）與肉（權重 0），
-   公費保管人為花。
-3. 到 Firestore → `trips` → `japan-2027`，把每位旅伴**登入用的 email（小寫）**
-   加入 `participantEmails` 陣列。加入後，該旅伴登入只會看到這趟旅程；
-   沒參加的旅程不會出現，也讀不到資料（安全規則在伺服器端把關）。
+- **公費錢包**：登記／編輯／刪除公費繳款（繳款人、金額、幣別、日期、現金/轉帳、備註）；
+  現金公費餘額 = 已收 − 現金公費支出 − 已償還代墊，公式直接顯示；透支或低於
+  安全水位（管理員可設定）時給補繳建議（JPY 進位 ¥1,000、TWD 進位 NT$100），
+  可一鍵登記勾選的補收（金額可改、可取消勾選），也可逐人登記。
+- **信用卡公費**：刷卡不扣現金公費；記錄刷卡人，外幣刷卡等帳單出來補登實際
+  台幣金額後以 TWD 結算，未補登標「待補登」且不進正式結算，不會重複計算。
+- **費用帳本**：類別（住宿/交通/公費/其他）、來源（公費支出／個人代墊（公費負擔）／
+  個人支出分攤）、付款方式（現金/信用卡/轉帳）、付款人/刷卡人、是否分攤與分攤名單
+  （權重，肉為 0 不分攤）；可依方式/類別/來源/搜尋篩選；建立者或管理員可編輯刪除。
+  舊版費用（現金公費/個人代墊等舊欄位）自動相容。
+- **結算中心**：各幣別分頁（JPY/TWD…獨立結算）；每人卡片顯示應收/應付與簡短公式，
+  「看計算明細」摺疊顯示來源與類別小計；結算順序為公費先償還個人代墊、再退還
+  剩餘公費，公費不足時應付者先補繳；非公費個人分攤另外人對人結清。
+  管理員按「正式結算」後帳本鎖定並產生清除紀錄（每筆有「這筆怎麼來的？」），
+  可登記已付款、確認收到；管理員可作廢結算解鎖，作廢或資料變更後舊清單失效、
+  移入歷史、不能再登記付款。
 
 ## 資料模型
 
-- `trips/{tripId}`：`name, startDate, endDate, custodian, adminEmails[], participantEmails[], participants[{name, weight}]`
-- `trips/{tripId}/expenses/{expenseId}`：`date, category, title, amount, currency, payer, method, note, createdByEmail, createdAt`
-- 權限：參與者可讀帳本、新增費用、改/刪自己建立的費用；管理員可改旅程設定與所有費用。
+- `trips/{tripId}`：`name, startDate, endDate, custodian, adminEmails[], participantEmails[], participants[{name, weight}], fundSafety{currency: amount}`
+- `trips/{tripId}/expenses/{id}`：`date, category, title, amount, currency, source(fund/personal), fundBorne, method（現金/信用卡/轉帳）, payer, cardholder, twdAmount, reimbursed, split, splitParticipants[], note, createdByEmail, createdAt`
+- `trips/{tripId}/contributions/{id}`：`payer, amount, currency, date, method（現金/轉帳）, note, createdByEmail, createdAt`
+- `trips/{tripId}/settlements/{id}`：`status(valid/invalid), fingerprint, snapshot, createdByEmail, createdAt`
+- `trips/{tripId}/clearings/{id}`：`settlementId, from, to, amount, currency, kind(reimburse/refund/topup/personal), sourceText, paidAt, confirmedAt, createdByEmail, createdAt`
+- 權限：該旅程參與者可讀與新增（以自己身分）；建立者或管理員可改/刪紀錄；
+  清除紀錄任何參與者可登記付款/確認收款；只有管理員能改旅程設定與參與者名單。
 
 ## 安全提醒
 
