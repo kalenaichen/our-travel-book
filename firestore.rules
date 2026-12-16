@@ -7,6 +7,9 @@ service cloud.firestore {
     function isParticipant(trip) {
       return signedIn() && (myEmail() in trip.participantEmails || myEmail() in trip.adminEmails);
     }
+    function tripData(tripId) {
+      return get(/databases/$(database)/documents/trips/$(tripId)).data;
+    }
 
     match /trips/{tripId} {
       // Only participants/admins of THIS trip can read it.
@@ -16,11 +19,25 @@ service cloud.firestore {
       // Only admins may change trip settings / participant lists.
       allow update, delete: if isAdmin(resource.data);
 
-      match /expenses/{expenseId} {
-        allow read: if isParticipant(get(/databases/$(database)/documents/trips/$(tripId)).data);
-        allow create: if isParticipant(get(/databases/$(database)/documents/trips/$(tripId)).data)
+      // All ledger subcollections (expenses, contributions, settlements):
+      // participants of this trip can read and add (as themselves);
+      // only the creator or an admin can edit/delete a record.
+      match /{sub}/{docId} {
+        allow read: if isParticipant(tripData(tripId));
+        allow create: if isParticipant(tripData(tripId))
                       && request.resource.data.createdByEmail == myEmail();
-        allow update, delete: if isAdmin(get(/databases/$(database)/documents/trips/$(tripId)).data)
+        allow update, delete: if isAdmin(tripData(tripId))
+                      || (signedIn() && resource.data.createdByEmail == myEmail());
+      }
+
+      // Clearing records: any participant of the trip may register a payment
+      // or confirm receipt on a clearing record.
+      match /clearings/{docId} {
+        allow read: if isParticipant(tripData(tripId));
+        allow create: if isParticipant(tripData(tripId))
+                      && request.resource.data.createdByEmail == myEmail();
+        allow update: if isParticipant(tripData(tripId));
+        allow delete: if isAdmin(tripData(tripId))
                       || (signedIn() && resource.data.createdByEmail == myEmail());
       }
     }
