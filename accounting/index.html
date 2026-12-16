@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>旅伴記帳｜小姐姐愛旅遊</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261216h"><style>
+<link rel="stylesheet" href="../assets/style.css?v=20261216i"><style>
 :root{--bg:#fdf8ee;--surface:#fffdf7;--alt:#f7ecd9;--text:#4a3f35;--dim:#8a7a68;--border:#eadfc8;--accent:#5b8c5a;--wood:#c8a87e;--woodsoft:#f0e2cb;--sakura:#e8a2b4;--sakurasoft:#fbe9ee;--sky:#7fb3c8;--skysoft:#e3f0f5;--sun:#e9b44c;--sunsoft:#fdf0d3;--mint:#8fc1a9;--mintsoft:#e6f3ec;--danger:#c96f5a;--dangersoft:#fbeae4;--muted:#8a7a68;--line:#eadfc8;--paper:#fffdf7;--ink:#4a3f35}
 *{box-sizing:border-box}html{font-size:16px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:24px}
 a{color:#7d5f38}.wrap{max-width:1024px;margin:auto;padding:16px 16px 112px}
@@ -81,7 +81,7 @@ form,.sheet form{display:grid;gap:16px}
 .alertpink{background:var(--dangersoft);border-radius:16px;padding:14px 16px;margin:16px 0;color:#a34a36;font-size:14px;line-height:24px}
 .alertpink .hd{font-size:16px;line-height:24px;font-weight:600}
 .settlecard{padding:20px;margin-top:16px}.settlecard h4{margin:0 0 12px}
-.wrow{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-size:15px;line-height:24px}
+.wrow{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-size:15px;line-height:24px}.wrow>span:first-child{min-width:0}.wrow>span:last-child{white-space:nowrap}
 .wrow.total{border-top:1px dashed var(--border);font-weight:600;margin-top:6px;padding-top:10px}
 .grouptitle{margin:20px 0 8px}
 .email-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px dashed var(--border);background:var(--surface)}
@@ -147,6 +147,36 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:500;color:var(--dim);f
 .creditbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .creditbig .note{color:var(--dim);font-size:14px;line-height:20px}
 .infobox{background:var(--skysoft);border-radius:16px;padding:12px 16px;margin-top:16px;font-size:14px;line-height:24px;color:#3d6e84}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--border);background:#fff;color:var(--dim);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(91,140,90,.25)}
+.modehint{font-size:12px;line-height:20px;color:var(--dim);margin-top:6px}
+.mintcheck{display:flex;gap:12px;align-items:flex-start;background:var(--mintsoft);border-radius:16px;padding:12px 16px;cursor:pointer}
+.mintcheck input{width:20px;height:20px;min-height:20px;flex:0 0 20px;margin-top:2px;accent-color:var(--accent)}
+.mintcheck .t{font-weight:500;color:var(--text);font-size:16px;line-height:24px}
+.mintcheck .d{display:block;font-size:14px;line-height:20px;color:var(--dim);font-weight:400}
+.splitgrid{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}
+.splitpick{display:flex;align-items:center;gap:12px;border:1px solid var(--border);background:#fff;border-radius:16px;padding:10px 14px;cursor:pointer;min-width:0}
+.splitpick.on{background:var(--mintsoft);border-color:var(--accent)}
+.splitpick input{width:20px;height:20px;min-height:20px;flex:0 0 20px;accent-color:var(--accent)}
+.splitpick .pn{flex:1;min-width:0;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.splitpick .pv{font-size:14px;line-height:20px;color:var(--dim);white-space:nowrap}
+.quickrow{display:flex;gap:4px;flex-wrap:wrap}
+.greenline{color:#3d7a5c;font-size:14px;line-height:20px;margin-top:4px;font-weight:500}
+.pillrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pillrow .srcpill{margin-top:0}
+.personcard{background:var(--alt);border-radius:16px;padding:12px 16px;margin-top:10px}
+.personcard .hd{display:flex;align-items:center;gap:12px}
+.personcard .nm{flex:1;min-width:0;font-weight:500;white-space:nowrap}
+.personcard .formula{margin-top:8px}
+.detailbox{background:var(--surface);border-radius:16px;padding:14px 16px;margin-top:6px;font-size:14px;line-height:24px;color:var(--dim)}
+.sugrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px dashed var(--wood);border-radius:16px;padding:10px 16px;margin-top:6px;background:var(--surface)}
+.sugrow .amt{margin-left:auto;font-weight:600;white-space:nowrap}
+.sugrow .lab{width:100%;font-size:12px;line-height:16px;color:var(--dim)}
+.curtabs{position:sticky;top:64px;z-index:15;background:rgba(253,248,238,.95);backdrop-filter:blur(8px);margin:0 -16px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.curtabs::-webkit-scrollbar{display:none}
+.currow{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}.currow>div{min-width:0}
 footer{text-align:center;color:var(--dim);font-size:12px;line-height:16px;padding:10px 16px 44px}
 #expenseTitle{font-size:24px;line-height:32px}#participants{font-size:14px;line-height:20px;color:var(--dim)}
 </style></head>
@@ -204,31 +234,10 @@ footer{text-align:center;color:var(--dim);font-size:12px;line-height:16px;paddin
 <div id="expAlerts"></div>
 <input class="searchbox" id="fltSearch2" placeholder="🔍 搜尋費用名稱…">
 <div class="chiprow" id="fltCatChips"></div><div class="chiprow" id="fltSrcChips"></div><div class="chiprow" id="fltMethodChips"></div>
-<div id="expenseFormWrap" hidden><h3 id="expenseFormTitle">新增費用</h3>
-<div class="row"><div><label>日期</label><input id="expDate" type="date"></div>
-<div><label>類別</label><select id="expCategory"><option>公費</option><option>住宿</option><option>交通</option><option>其他</option></select></div></div>
-<label>項目</label><input id="expTitle" placeholder="例如：午餐、計程車、門票">
-<div class="row"><div><label>金額</label><input id="expAmount" type="number" min="0" step="any" inputmode="decimal"></div>
-<div><label>幣別</label><select id="expCurrency"><option>JPY</option><option>TWD</option><option>THB</option><option>CNY</option><option>USD</option></select></div></div>
-<div class="row"><div><label>來源</label><select id="expSource">
-<option value="fund">公費支出</option>
-<option value="advance">個人代墊（公費負擔）</option>
-<option value="personal">個人支出分攤（非公費）</option></select></div>
-<div><label>付款方式</label><select id="expMethod"><option>現金</option><option>信用卡</option><option>轉帳</option></select></div></div>
-<div class="row"><div><label>付款人</label><select id="expPayer"></select></div>
-<div id="cardholderWrap" hidden><label>刷卡人（信用卡）</label><select id="expCardholder"></select></div></div>
-<div id="twdWrap" hidden><label>信用卡實際台幣金額（帳單出來再補登，可先空著）</label>
-<input id="expTwd" type="number" min="0" step="any" inputmode="decimal" placeholder="未補登會標「待補登」，不進正式結算"></div>
-<label class="checks"><label><input type="checkbox" id="expSplit" checked> 要分攤</label>
-<label id="reimbursedWrap" hidden><input type="checkbox" id="expReimbursed"> 已從公費償還這筆代墊</label></label>
-<div id="splitWrap"><label>分攤的人</label><div class="checks" id="splitChecks"></div></div>
-<label>備註（可空）</label><input id="expNote">
-<p><button class="btn" id="addExpenseBtn">＋ 新增這筆費用</button><button class="btn secondary" id="cancelExpenseEditBtn" hidden>取消編輯</button></p>
-<div id="expMsg"></div>
-</div><div id="fltCount" class="muted" style="margin-top:12px"></div>
+<div id="fltCount" class="muted" style="margin-top:12px"></div>
 <div hidden><select id="fltMethod"><option value="">全部方式</option><option>現金</option><option>信用卡</option><option>轉帳</option></select>
 <select id="fltCategory"><option value="">全部類別</option><option>公費</option><option>住宿</option><option>交通</option><option>其他</option></select>
-<select id="fltSource"><option value="">全部來源</option><option value="fund">公費支出</option><option value="advance">個人代墊（公費負擔）</option><option value="personal">個人支出分攤</option></select>
+<select id="fltSource"><option value="">全部來源</option><option value="fund">公費支出</option><option value="card">信用卡公費</option><option value="advance">個人代墊</option></select>
 <input id="fltSearch"><button id="fltClear"></button></div>
 <div id="expenseList"></div></div>
 
@@ -239,9 +248,41 @@ footer{text-align:center;color:var(--dim);font-size:12px;line-height:16px;paddin
 <div class="csvrow"><button class="csvpill" id="csvExpensesBtn">⬇ 費用 CSV</button><button class="csvpill" id="csvContribBtn">⬇ 公費 CSV</button><button class="csvpill" id="csvSettleBtn">⬇ 結算 CSV</button></div>
 </div></div>
 
-<div class="tabpane" id="pane-clearings"><div class="panecard"><h3>🧾 清帳紀錄</h3><div id="clearingMsg"></div><div id="clearingList"></div></div></div>
+<div class="tabpane" id="pane-clearings"><div class="panecard"><div class="panehead"><h3>🧾 清帳紀錄</h3><button class="softbtn" id="manualClearBtn">＋ 手動新增</button></div><div id="clearingMsg"></div><div id="clearingList"></div></div></div>
 </section>
 </div>
+<div class="sheetmask" id="expenseSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="費用">
+<div class="hd"><h3 id="expenseFormTitle">記一筆費用</h3><button class="sheetx" id="closeExpenseBtn" aria-label="關閉">✕</button></div>
+<div><label>支付來源</label><div class="seg" id="expModeSeg">
+<button type="button" data-exp-mode="cash">現金公費</button>
+<button type="button" data-exp-mode="card">信用卡公費</button>
+<button type="button" data-exp-mode="personal">個人代墊</button></div>
+<div class="modehint" id="expModeHint"></div></div>
+<div class="row"><div><label>日期</label><input id="expDate" type="date"></div>
+<div><label>分類</label><select id="expCategory"><option>公費</option><option>住宿</option><option>交通</option><option>其他</option></select></div></div>
+<div><label>名稱 *</label><input id="expTitle" placeholder="例如：午餐、計程車、門票"></div>
+<div id="expPayerWrap"><label id="expPayerLabel">付款人（代墊的人）</label><select id="expPayer"></select></div>
+<div class="currow"><div><label>幣別</label><select id="expCurrency"><option value="JPY">日圓 JPY</option><option value="TWD">台幣 TWD</option><option value="THB">泰銖 THB</option><option value="CNY">人民幣 CNY</option><option value="USD">美金 USD</option></select></div>
+<div><label>金額 *</label><input id="expAmount" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<div id="expMethodWrap"><label>付款方式</label><div class="seg" id="expMethodSeg"></div>
+<div class="modehint" id="expMethodHint"></div></div>
+<div class="infobox" id="expCardBox" hidden style="margin-top:0">信用卡公費是刷卡人先代墊，不扣現金公費餘額；結算時由分攤的人補付，或用現金公費償還刷卡人。</div>
+<div id="twdWrap" hidden><label>台幣扣款（帳單實際金額）</label>
+<input id="expTwd" type="number" min="0" step="any" inputmode="decimal" placeholder="帳單出來再補登">
+<div class="modehint" id="expTwdHint"></div></div>
+<label class="mintcheck" id="fundEligibleWrap"><input type="checkbox" id="expFundEligible">
+<span><span class="t">由公費負擔</span><span class="d">結算時優先用現金公費償還這筆代墊，剩下的再退還；不勾就是個人之間分攤結清。</span></span></label>
+<div><label class="checks" style="margin:0"><label><input type="checkbox" id="expSplit" checked> 需要分攤</label></label>
+<div id="splitWrap"><div class="quickrow">
+<button type="button" class="textbtn" data-split-quick="weighted">全體（比例&gt;0）</button>
+<button type="button" class="textbtn" data-split-quick="all">全部勾選</button>
+<button type="button" class="textbtn" data-split-quick="none">清除</button></div>
+<div class="splitgrid" id="splitChecks"></div></div></div>
+<div><label>備註（可空）</label><input id="expNote"></div>
+<div id="expMsg"></div>
+<button class="greenpill sheetsave" id="addExpenseBtn">記下來</button>
+</div></div>
+
 <div class="sheetmask" id="contribSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="登記公費繳款">
 <div class="hd"><h3 id="contribFormTitle">登記公費繳款</h3><button class="sheetx" id="closeContribBtn" aria-label="關閉">✕</button></div>
 <div class="modetabs" id="conModeTabs">
@@ -267,15 +308,32 @@ footer{text-align:center;color:var(--dim);font-size:12px;line-height:16px;paddin
 <div class="sheetmask" id="reimburseSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="償還代墊">
 <div class="hd"><h3>償還代墊</h3><button class="sheetx" id="closeReimburseBtn" aria-label="關閉">✕</button></div>
 <p class="intro" style="margin:0">用現金公費還給先代墊的人。按「償還」後，這筆會從現金公費餘額扣除。</p>
-<div id="reimburseList"></div><div id="reimburseMsg"></div>
+<div id="reimburseList"></div>
+<div id="reimburseForm" hidden>
+<div class="row"><div><label>償還金額</label><input id="reimburseAmount" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label>日期</label><input id="reimburseDate" type="date"></div></div>
+<label>備註（可空）</label><input id="reimburseNote">
+<button class="greenpill sheetsave" id="saveReimburseBtn">登記償還</button></div>
+<div id="reimburseMsg"></div>
 </div></div>
 <div class="sheetmask" id="cashCheckSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="核對實際現金">
 <div class="hd"><h3>核對實際現金</h3><button class="sheetx" id="closeCashCheckBtn" aria-label="關閉">✕</button></div>
+<div><label>幣別</label><select id="cashCheckCurrency"><option value="JPY">日圓 JPY</option><option value="TWD">台幣 TWD</option><option value="THB">泰銖 THB</option><option value="CNY">人民幣 CNY</option><option value="USD">美金 USD</option></select></div>
 <p class="intro" id="cashCheckBook" style="margin:0"></p>
 <label>實際數到的現金</label><input id="cashCheckActual" type="number" min="0" step="any" inputmode="decimal">
 <label>備註（可空）</label><input id="cashCheckNote">
 <div id="cashCheckMsg"></div>
 <button class="greenpill sheetsave" id="saveCashCheckBtn">登記核對</button>
 </div></div>
+<div class="sheetmask" id="manualClearSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="手動新增清帳">
+<div class="hd"><h3>手動新增清帳</h3><button class="sheetx" id="closeManualClearBtn" aria-label="關閉">✕</button></div>
+<div class="row"><div><label>付款人</label><select id="mcFrom"></select></div>
+<div><label>收款人</label><select id="mcTo"></select></div></div>
+<div class="currow"><div><label>幣別</label><select id="mcCurrency"><option value="JPY">日圓 JPY</option><option value="TWD">台幣 TWD</option><option value="THB">泰銖 THB</option><option value="CNY">人民幣 CNY</option><option value="USD">美金 USD</option></select></div>
+<div><label>金額 *</label><input id="mcAmount" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<div><label>說明（可空）</label><input id="mcNote"></div>
+<div id="mcMsg"></div>
+<button class="greenpill sheetsave" id="saveManualClearBtn">新增</button>
+</div></div>
 <footer>Our Travel Book · 帳目只對該旅程參與者開放</footer>
-<script type="module" src="../assets/accounting.js?v=20261216h"></script></body></html>
+<script type="module" src="../assets/accounting.js?v=20261216i"></script></body></html>
