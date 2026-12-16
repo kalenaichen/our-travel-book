@@ -10,6 +10,8 @@ const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = (cur, n) => `${cur} ${Number(n || 0).toLocaleString(undefined, {maximumFractionDigits: 2})}`;
+const SYM={JPY:"¥",TWD:"NT$",CNY:"¥",THB:"฿",USD:"US$"};
+const fmtS=(cur,n)=>(SYM[cur]||cur+" ")+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2});
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
 let currentTrip = null, expenses = [], contributions = [], settlements = [], clearings = [];
 let editingExpenseId = null, editingContribId = null, settleCurrency = null, rulesOutdated = false, activeTab = "overview";
@@ -42,6 +44,7 @@ function showTab(name) {
   if (btn) btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 }
 document.querySelectorAll(".tabbtn").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+{ const csv=document.querySelector(".csvrow"); if(csv) $("settlement").before(csv); }
 
 async function loadTrips(user) {
   const email = (user.email || "").toLowerCase();
@@ -73,7 +76,7 @@ async function openTrip(trip) {
   syncExpenseForm();
   renderAdminEmails(); showTab("overview");
   await reloadLedger();
-  $("expenseCard").scrollIntoView({ behavior: "smooth" });
+  document.querySelector(".hero").hidden=true; $("appCard").hidden=true; window.scrollTo({top:0});
 }
 function renderSplitChecks(selected) {
   $("splitChecks").innerHTML = participants().filter(p => p.weight > 0).map(p =>
@@ -166,26 +169,84 @@ function renderOverview() {
     </div>`;
   document.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => showTab(b.dataset.jump));
 }
+let editingMemberIdx=null, confirmRemoveIdx=null;
 function renderMembers() {
   if (!currentTrip) return;
   const curs = walletCurrencies();
-  const pools = curs.map(cur => ({ cur, pool: computeCurrencyPool(cur, participants(), contributions, expenses) }));
-  const adminNames = isAdmin() ? participants().filter(p => p.name === "瑤").map(p => p.name) : [];
-  $("members").innerHTML = `<div class="membergrid">` + participants().map(p => {
+  const mainCur = curs.includes("JPY") ? "JPY" : curs[0];
+  const pool = computeCurrencyPool(mainCur, participants(), contributions, expenses);
+  const admin = isAdmin(), locked = isLocked();
+  const cards = participants().map((p,i) => {
+    const pp = pool.people[p.name] || {contributed:0,owed:0};
     const pills = [];
-    if (adminNames.includes(p.name)) pills.push('<span class="pill g">管理員</span>');
+    if (admin && p.name === "瑤") pills.push('<span class="pill p">管理員</span>');
     if (currentTrip.custodian === p.name) pills.push('<span class="pill y">公費保管人</span>');
-    if (!(p.weight > 0)) pills.push('<span class="pill p">兒童・不分攤</span>');
-    const sums = pools.map(({ cur, pool }) => {
-      const pp = pool.people[p.name]; if (!pp) return "";
-      if (!pp.contributed && !pp.owed && !pp.net) return "";
-      return `<div class="formula">${cur}：已繳公費 ${fmt(cur, pp.contributed)}｜應分攤 ${fmt(cur, pp.owed)}｜${pp.net > 0 ? "應收 " + fmt(cur, pp.net) : pp.net < 0 ? "應付 " + fmt(cur, -pp.net) : "剛好結清"}</div>`;
-    }).join("");
-    return `<div class="member"><div class="avatar">${esc([...p.name][0] || "?")}</div>
-      <div class="nm">${esc(p.name)}</div><div>${pills.join("")}</div>
-      <div class="formula">分攤權重：${p.weight}</div>${sums}</div>`;
-  }).join("") + `</div>`;
+    if (!(p.weight > 0)) pills.push('<span class="pill b">兒童</span>');
+    const btns = admin && !locked ? `<div class="dashdiv"></div><div class="textbtns">
+      <button class="textbtn" data-mem-edit="${i}">✎ 編輯</button>
+      ${currentTrip.custodian === p.name
+        ? `<button class="textbtn" data-mem-custodian="">▣ 取消保管人</button>`
+        : `<button class="textbtn" data-mem-custodian="${esc(p.name)}">▣ 設為保管人</button>`}
+      ${confirmRemoveIdx === i
+        ? `<button class="textbtn danger" data-mem-remove-yes="${i}">確定移除？</button><button class="textbtn" data-mem-remove-no="1">取消</button>`
+        : `<button class="textbtn" data-mem-remove="${i}">🗑 移除</button>`}
+      </div>` : "";
+    return `<div class="member"><div class="top"><div class="avatar av${i%5}">${esc([...p.name][0] || "?")}</div>
+      <div><span class="nm">${esc(p.name)}</span>${pills.join("")}
+      <div class="sub">分攤比例 ${p.weight}・已繳現金公費 ${fmtS(mainCur, pp.contributed)}・應負擔 ${fmtS(mainCur, pp.owed)}${p.note ? "・" + esc(p.note) : ""}</div>
+      </div></div>${btns}</div>`;
+  }).join("");
+  $("members").innerHTML = `
+    <div class="panehead"><h3>參加人員（${participants().length} 人）</h3>
+    ${admin && !locked ? '<button class="greenpill" id="addMemberBtn">＋ 新增人員</button>' : ""}</div>
+    <p class="intro">預設名稱可以直接改成真名。分攤比例：成人 1、兒童可設 0 或 0.5，記帳時自動帶入。</p>
+    <div class="membergrid">${cards}</div><div id="memMsg2"></div>`;
+  const ab=$("addMemberBtn"); if(ab) ab.onclick=()=>{editingMemberIdx=null;$("memberFormTitle").textContent="新增人員";$("memName").value="";$("memWeight").value="1";$("memNote").value="";$("memberForm").hidden=false;$("memberForm").scrollIntoView({behavior:"smooth"});};
+  document.querySelectorAll("[data-mem-edit]").forEach(b=>b.onclick=()=>{const i=+b.dataset.memEdit,p=participants()[i];editingMemberIdx=i;$("memberFormTitle").textContent="編輯人員";$("memName").value=p.name;$("memWeight").value=String(p.weight);$("memNote").value=p.note||"";$("memberForm").hidden=false;$("memberForm").scrollIntoView({behavior:"smooth"});});
+  document.querySelectorAll("[data-mem-custodian]").forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,"trips",currentTrip.id),{custodian:b.dataset.memCustodian||null});currentTrip.custodian=b.dataset.memCustodian||null;renderAll();}catch(e){msg($("memMsg2"),friendly(e),"error");}});
+  document.querySelectorAll("[data-mem-remove]").forEach(b=>b.onclick=()=>{confirmRemoveIdx=+b.dataset.memRemove;renderMembers();});
+  document.querySelectorAll("[data-mem-remove-no]").forEach(b=>b.onclick=()=>{confirmRemoveIdx=null;renderMembers();});
+  document.querySelectorAll("[data-mem-remove-yes]").forEach(b=>b.onclick=async()=>{
+    const i=+b.dataset.memRemoveYes, gone=participants()[i];
+    const next=participants().filter((_,j)=>j!==i);
+    const upd={participants:next}; if(currentTrip.custodian===gone.name) upd.custodian=null;
+    try{await updateDoc(doc(db,"trips",currentTrip.id),upd);currentTrip.participants=next;if(upd.custodian===null)currentTrip.custodian=null;confirmRemoveIdx=null;refreshParticipantInputs();renderAll();}
+    catch(e){msg($("memMsg2"),friendly(e),"error");}
+  });
 }
+function refreshParticipantInputs(){
+  const opts=participants().map(p=>`<option>${esc(p.name)}</option>`).join("");
+  $("conPayer").innerHTML=opts;$("expPayer").innerHTML=opts;$("expCardholder").innerHTML=opts;
+  renderSplitChecks(participants().filter(p=>p.weight>0).map(p=>p.name));
+  const names=participants().map(p=>`${p.name}${p.weight===0?"（不分攤）":""}`).join("、");
+  $("participants").textContent="參與者："+names+"｜公費保管人："+(currentTrip.custodian||"尚未設定");
+}
+$("cancelMemberBtn").onclick=()=>{$("memberForm").hidden=true;editingMemberIdx=null;};
+$("saveMemberBtn").onclick=async()=>{
+  if(!isAdmin()||isLocked())return;
+  const name=$("memName").value.trim(), weight=Number($("memWeight").value), note=$("memNote").value.trim();
+  if(!name){msg($("memMsg"),"請填姓名。","error");return;}
+  const list=participants().map(p=>({...p}));
+  if(list.some((p,i)=>p.name===name&&i!==editingMemberIdx)){msg($("memMsg"),"已經有同名的人了。","error");return;}
+  const oldName=editingMemberIdx!==null?list[editingMemberIdx].name:null;
+  const rec={name,weight}; if(note)rec.note=note;
+  if(editingMemberIdx!==null)list[editingMemberIdx]=rec;else list.push(rec);
+  try{
+    const upd={participants:list};
+    if(oldName&&oldName!==name&&currentTrip.custodian===oldName)upd.custodian=name;
+    await updateDoc(doc(db,"trips",currentTrip.id),upd);
+    currentTrip.participants=list; if(upd.custodian)currentTrip.custodian=upd.custodian;
+    if(oldName&&oldName!==name){ // rename in records so history follows
+      for(const c of contributions)if(c.payer===oldName)await updateDoc(subDoc("contributions",c.id),{payer:name});
+      for(const raw of expenses){const e=normaliseExpense(raw,participants());const u={};
+        if(e.payer===oldName)u.payer=name; if(e.cardholder===oldName)u.cardholder=name;
+        if((e.splitParticipants||[]).includes(oldName))u.splitParticipants=e.splitParticipants.map(n=>n===oldName?name:n);
+        if(Object.keys(u).length)await updateDoc(subDoc("expenses",raw.id),u);}
+      await reloadLedger();
+    }
+    $("memberForm").hidden=true;editingMemberIdx=null;refreshParticipantInputs();renderAll();
+  }catch(e){msg($("memMsg"),friendly(e),"error");}
+};
 function renderClearings() {
   const valid = validSettlement();
   const list = valid ? clearings.filter(c => c.settlementId === valid.id) : [];
@@ -276,31 +337,44 @@ function renderWallet() {
     const w = fundWallet(cur, participants(), contributions, expenses, Number(safety[cur]) || 0);
     const paidRows = participants().filter(p => p.weight > 0).map(p => {
       const amt = w.people[p.name]?.contributed || 0;
-      return `<div class="email-row"><span class="em">${esc(p.name)}</span><span>${amt > 0 ? "已繳 " + fmt(cur, amt) : '<span class="tag warn">尚未繳</span>'}</span>
+      return `<div class="email-row"><span class="em">${esc(p.name)}${currentTrip.custodian===p.name?' <span class="pill y">保管人</span>':""}</span><span>${amt > 0 ? '<span class="pill g">已繳款</span> ' + fmtS(cur, amt) : '<span class="pill p">尚未繳款</span>'}</span>
         ${!isLocked() ? `<button class="btn secondary small" data-prefill-con="${esc(p.name)}|${cur}|${w.suggestions.find(s => s.name === p.name)?.amount || ""}">登記繳款</button>` : ""}</div>`;
     }).join("");
-    const cardRows = w.cardList.length ? `<h4>💳 信用卡公費（刷卡人代墊，以台幣結算）</h4>` + w.cardList.map(e => {
+    const cardRows = w.cardList.length ? `<h4>💳 信用卡公費明細（刷卡人代墊，以台幣結算）</h4>` + w.cardList.map(e => {
       const eff = effectiveAmount(e);
-      return `<div class="expense"><b>${esc(e.title)}</b>　${esc(e.currency)} ${Number(e.amount).toLocaleString()}｜刷卡人 ${esc(e.cardholder || e.payer)}｜${eff ? "實際 " + fmt("TWD", eff.amount) : '<span class="tag warn">待補登台幣金額</span>'}${e.reimbursed ? ' <span class="tag">已償還</span>' : ""}</div>`;
+      return `<div class="expense"><b>${esc(e.title)}</b>　${fmtS(e.currency,e.amount)}｜刷卡人 ${esc(e.cardholder || e.payer)}｜${eff ? "實際 " + fmtS("TWD", eff.amount) : '<span class="tag warn">待補登台幣金額</span>'}${e.reimbursed ? ' <span class="tag">已償還</span>' : ""}</div>`;
     }).join("") : "";
     const cashRows = (() => {
       const rows = expenses.map(x => normaliseExpense(x, participants()))
         .filter(e => e.source === "fund" && e.method !== "信用卡" && e.currency === cur);
       return rows.length ? `<h4>🧾 現金公費支出明細</h4>` + rows.map(e =>
-        `<div class="expense"><span class="amount">${fmt(e.currency, e.amount)}</span>　<b>${esc(e.title)}</b>
+        `<div class="expense"><span class="amount">−${fmtS(e.currency, e.amount)}</span>　<b>${esc(e.title)}</b>
          <span class="muted">${esc(e.date)}｜${esc(e.category)}｜${esc(e.method)}｜付款人 ${esc(e.payer)}</span></div>`).join("") : "";
     })();
-    const topup = w.need > 0 && !isLocked() ? `<div class="notice ${w.balance < 0 ? "error" : ""}">
-      <b>補繳建議</b>：現金公費${w.balance < 0 ? "已透支" : "低於安全水位"}，還差 ${fmt(cur, w.need)}。
-      依分攤權重每人補收（${cur === "JPY" ? "進位到 ¥1,000" : cur === "TWD" ? "進位到 NT$100" : "進位到 10"}），補完預計餘額 ${fmt(cur, w.projectedBalance)}。
-      ${w.suggestions.map(s => `<div class="topup-row"><label><input type="checkbox" data-topup-check="${esc(s.name)}" checked></label><span class="nm">${esc(s.name)}</span><input type="number" min="0" step="any" value="${s.amount}" data-topup-amt="${esc(s.name)}"><span>${cur}</span></div>`).join("")}
-      <p><button class="btn small" data-topup-all="${cur}">一鍵登記勾選的補收</button></p></div>` : "";
-    return `<div class="person-card"><h4>現金公費（${cur}）</h4>
-      <div class="balance ${w.balance < 0 ? "neg" : ""}">${fmt(cur, w.balance)}</div>
-      <div class="formula">已收公費 ${fmt(cur, w.contribTotal)} − 現金公費支出 ${fmt(cur, w.fundCashSpend)} − 已償還代墊 ${fmt(cur, w.reimbursedTotal)} = 餘額 ${fmt(cur, w.balance)}${w.balance < 0 ? "（⚠️ 透支，保管人先墊著）" : ""}</div>
-      <div class="formula">信用卡刷的公費不扣現金公費，列在下方信用卡公費，以台幣結算。</div>
-      ${isAdmin() ? `<label>安全水位（${cur}，低於此金額就建議補收）</label><div class="topup-row"><input type="number" min="0" step="any" value="${Number(safety[cur]) || 0}" data-safety="${cur}"><button class="btn secondary small" data-safety-save="${cur}">儲存</button></div>` : ""}
-      ${topup}<h4>每人已繳</h4>${paidRows}${cashRows}${cardRows}</div>`;
+    const safetyVal = Number(safety[cur]) || 0;
+    const topupInner = w.need > 0
+      ? `<div>餘額 ${fmtS(cur,w.balance)}，低於安全水位 ${fmtS(cur,safetyVal)}，還差 ${fmtS(cur,w.need)}。依分攤權重每人補收（${cur==="JPY"?"進位到 ¥1,000":cur==="TWD"?"進位到 NT$100":"進位到 10"}），補完預計餘額 ${fmtS(cur,w.projectedBalance)}。</div>
+         ${!isLocked() ? w.suggestions.map(sg => `<div class="topup-row"><label><input type="checkbox" data-topup-check="${esc(sg.name)}" checked></label><span class="nm">${esc(sg.name)}</span><input type="number" min="0" step="any" value="${sg.amount}" data-topup-amt="${esc(sg.name)}"><span>${cur}</span></div>`).join("") +
+         `<p><button class="greenpill" data-topup-all="${cur}">一鍵登記勾選的補收</button></p>` : ""}`
+      : `<div>餘額 ${fmtS(cur,w.balance)}，已達安全水位 ${fmtS(cur,safetyVal)}，不需補收。</div>`;
+    return `<div class="fundcard">
+      <div class="lb">▣ 現金公費餘額（${cur}）</div>
+      <div class="bigbal ${w.balance < 0 ? "neg" : ""}">${fmtS(cur, w.balance)}</div>
+      <div class="intro" style="margin:0">保管人：${currentTrip.custodian ? esc(currentTrip.custodian) : "尚未設定（在「參加人員」或編輯旅程設定）"}${w.balance<0?'　<span style="color:#b3371f;font-weight:700">⚠️ 透支，保管人先墊著</span>':""}</div>
+      <div class="stat3">
+        <div><div class="k">已收現金公費</div><div class="v">${fmtS(cur,w.contribTotal)}</div></div>
+        <div><div class="k">現金／轉帳支出</div><div class="v">${fmtS(cur,w.fundCashSpend)}</div></div>
+        <div><div class="k">已償還代墊</div><div class="v">${fmtS(cur,w.reimbursedTotal)}</div></div>
+      </div>
+      <div class="formulabox">怎麼算：已收 ${fmtS(cur,w.contribTotal)} − 現金／轉帳公費支出 ${fmtS(cur,w.fundCashSpend)} − 已償還代墊 ${fmtS(cur,w.reimbursedTotal)} = 現金餘額 ${fmtS(cur,w.balance)}
+        <div class="note">現金公費只算現金流：信用卡刷的費用不扣這裡，也不會和台幣信用卡金額互相抵扣。</div></div>
+      <div class="topupbox ${w.need>0?"warnbox":""}"><span class="hd">補繳建議</span>${w.need>0?'<span class="ok" style="color:#9a741f">建議補收</span>':'<span class="ok">不需補收</span>'}
+        ${topupInner}
+        <div class="note" style="color:var(--mut);margin-top:10px">安全水位 ${fmtS(cur,safetyVal)}（餘額低於此金額就建議補收）</div>
+        ${isAdmin() ? `<button class="textbtn" data-safety-edit="${cur}">✎ 修改</button>
+        <div class="topup-row" data-safety-row="${cur}" hidden><input type="number" min="0" step="any" value="${safetyVal}" data-safety="${cur}"><button class="btn secondary small" data-safety-save="${cur}">儲存</button></div>` : ""}
+      </div>
+      <h4 style="margin-top:20px">每人繳款情形（現金公費）</h4>${paidRows}${cashRows}${cardRows}</div>`;
   }).join("");
   document.querySelectorAll("[data-prefill-con]").forEach(b => b.onclick = () => {
     const [name, cur, amt] = b.dataset.prefillCon.split("|");
@@ -308,6 +382,7 @@ function renderWallet() {
     $("contribFormTitle").scrollIntoView({ behavior: "smooth" });
   });
   document.querySelectorAll("[data-topup-all]").forEach(b => b.onclick = () => registerTopups(b.dataset.topupAll));
+  document.querySelectorAll("[data-safety-edit]").forEach(b => b.onclick = () => { document.querySelector(`[data-safety-row="${b.dataset.safetyEdit}"]`).hidden = false; });
   document.querySelectorAll("[data-safety-save]").forEach(b => b.onclick = async () => {
     const cur = b.dataset.safetySave;
     const val = Number(document.querySelector(`[data-safety="${cur}"]`).value) || 0;
@@ -395,21 +470,56 @@ function filteredExpenses() {
   });
 }
 ["fltMethod", "fltCategory", "fltSource", "fltSearch"].forEach(id => $(id).addEventListener("input", renderExpenses));
-$("fltClear").onclick = () => { $("fltMethod").value = ""; $("fltCategory").value = ""; $("fltSource").value = ""; $("fltSearch").value = ""; renderExpenses(); };
+$("fltClear").onclick = () => { $("fltMethod").value = ""; $("fltCategory").value = ""; $("fltSource").value = ""; $("fltSearch").value = ""; $("fltSearch2").value=""; renderExpenses(); };
+function chipRow(elId, selectId, opts){
+  const el=$(elId); if(!el)return;
+  el.innerHTML=opts.map(([v,t])=>`<button type="button" class="fchip ${$(selectId).value===v?"on":""}" data-chip="${selectId}|${v}">${t}</button>`).join("");
+  el.querySelectorAll("[data-chip]").forEach(b=>b.onclick=()=>{const [sid,v]=b.dataset.chip.split("|");$(sid).value=v;renderExpenses();});
+}
+function renderFilterChips(){
+  chipRow("fltCatChips","fltCategory",[["","全部分類"],["住宿","住宿"],["交通","交通"],["公費","公費類"],["其他","其他"]]);
+  chipRow("fltSrcChips","fltSource",[["","全部來源"],["fund","現金公費"],["advance","個人代墊"]]);
+  // 信用卡公費 = fund+信用卡，特殊處理
+  const src=$("fltSrcChips");
+  const cardBtn=document.createElement("button");cardBtn.type="button";cardBtn.className="fchip"+(($("fltSource").value==="fund"&&$("fltMethod").value==="信用卡")?" on":"");cardBtn.textContent="信用卡公費";
+  cardBtn.onclick=()=>{$("fltSource").value="fund";$("fltMethod").value="信用卡";renderExpenses();};
+  src.insertBefore(cardBtn,src.children[2]||null);
+  chipRow("fltMethodChips","fltMethod",[["","全部方式"],["現金","現金"],["信用卡","信用卡"],["轉帳","轉帳"]]);
+}
+$("fltSearch2").addEventListener("input",()=>{$("fltSearch").value=$("fltSearch2").value;renderExpenses();});
 function renderExpenses() {
   const list = filteredExpenses();
-  $("fltCount").textContent = `顯示 ${list.length} / 共 ${expenses.length} 筆`;
+  renderFilterChips();
+  $("expCount").textContent = `共 ${expenses.length} 筆`;
+  const pend = pendingCardExpenses(expenses, participants());
+  const noCard = expenses.filter(e => e.method === "信用卡" && !e.cardholder);
+  $("expAlerts").innerHTML =
+    (pend.length ? `<div class="alertpink" style="padding:14px 18px">💳 有 ${pend.length} 筆信用卡待補登實際台幣金額，點「編輯」補登。</div>` : "") +
+    (noCard.length ? `<div class="alertpink" style="padding:14px 18px">⚠️ 有 ${noCard.length} 筆信用卡費用還沒選刷卡人，點「編輯」補上。</div>` : "");
+  $("fltCount").textContent = list.length === expenses.length ? "" : `篩選後 ${list.length} 筆（共 ${expenses.length} 筆）`;
   $("expenseList").innerHTML = list.length ? list.map(e => {
     const pending = e.method === "信用卡" && e.currency !== "TWD" && effectiveAmount(e) === null;
-    return `<div class="expense"><span class="amount">${fmt(e.currency, e.amount)}</span>　<b>${esc(e.title)}</b>
-    ${pending ? '<span class="tag warn">待補登台幣</span>' : ""}${e.reimbursed ? '<span class="tag">已償還</span>' : ""}
-    <br><span class="muted">${esc(e.date)}｜${esc(e.category)}｜${sourceLabel(e)}｜${esc(e.method)}｜付款人 ${esc(e.payer)}${e.method === "信用卡" ? "｜刷卡人 " + esc(e.cardholder || e.payer) + (e.twdAmount ? "｜實際 " + fmt("TWD", e.twdAmount) : "") : ""}${e.split ? "｜分攤：" + esc(e.splitParticipants.join("、")) : "｜不分攤"}${e.note ? "｜" + esc(e.note) : ""}</span>
-    ${canEdit(e) && !isLocked() ? `<br><button class="btn secondary small" data-edit-exp="${e.id}">編輯</button><button class="btn secondary small" data-del-exp="${e.id}">刪除</button>` : ""}</div>`;
+    const eff = effectiveAmount(e);
+    const amtText = (e.method === "信用卡" && eff && e.currency !== "TWD") ? fmtS("TWD", eff.amount) : fmtS(e.currency, e.amount);
+    const srcPill = e.method === "信用卡" && e.source === "fund"
+      ? `<span class="srcpill">信用卡公費・${esc(e.cardholder || e.payer)} 刷卡代墊</span>`
+      : e.source === "fund" ? `<span class="srcpill green">現金公費</span>`
+      : e.fundBorne ? `<span class="srcpill pink">${esc(e.payer)} 代墊・公費負擔</span>`
+      : `<span class="srcpill pink">${esc(e.payer)} 代墊・個人分攤</span>`;
+    const catLabel = e.category === "公費" ? "公費類" : e.category;
+    const dateText = (e.date || "").replaceAll("-", "/");
+    return `<div class="expcard"><div class="hd"><div><span class="ttl">${esc(e.title)}</span><span class="catpill">${esc(catLabel)}</span></div>
+      <div class="amt">${amtText}</div></div>
+      <div>${srcPill}${pending ? '<span class="srcpill red">待補登台幣</span>' : ""}${e.reimbursed ? '<span class="srcpill green">已償還</span>' : ""}</div>
+      <div class="det">${esc(dateText)}・${esc(e.method)}・${e.split ? e.splitParticipants.length + " 人分攤" : "不分攤"}${e.note ? "・" + esc(e.note) : ""}
+      ${e.method === "信用卡" && eff && e.currency !== "TWD" ? `<br>原幣 ${fmtS(e.currency, e.amount)} 僅供參考，實際扣款 ${fmtS("TWD", eff.amount)}（匯率約 ${(eff.amount / e.amount).toFixed(4)}），只以台幣結算` : ""}</div>
+      ${canEdit(e) && !isLocked() ? `<div class="dashdiv"></div><div class="textbtns"><button class="textbtn" data-edit-exp="${e.id}">✎ 編輯</button><button class="textbtn" data-del-exp="${e.id}">🗑 刪除</button></div>` : ""}
+      </div>`;
   }).join("") : "<p class='muted'>沒有符合的費用。</p>";
   document.querySelectorAll("[data-edit-exp]").forEach(b => b.onclick = () => {
     const raw = expenses.find(x => x.id === b.dataset.editExp); if (!raw) return;
     const e = normaliseExpense(raw, participants());
-    editingExpenseId = e.id; $("expenseFormTitle").textContent = "編輯費用";
+    editingExpenseId = e.id; $("expenseFormTitle").textContent = "編輯費用"; $("expenseFormWrap").hidden = false;
     $("expDate").value = e.date; $("expCategory").value = ["公費", "住宿", "交通", "其他"].includes(e.category) ? e.category : "其他";
     $("expTitle").value = e.title; $("expAmount").value = e.amount; $("expCurrency").value = e.currency;
     $("expSource").value = e.source === "fund" ? "fund" : e.fundBorne ? "advance" : "personal";
@@ -430,7 +540,7 @@ function resetExpenseForm() {
   $("addExpenseBtn").textContent = "＋ 新增這筆費用"; $("cancelExpenseEditBtn").hidden = true;
   $("expTitle").value = ""; $("expAmount").value = ""; $("expNote").value = ""; $("expTwd").value = "";
   $("expReimbursed").checked = false;
-  renderSplitChecks(participants().filter(p => p.weight > 0).map(p => p.name)); syncExpenseForm();
+  renderSplitChecks(participants().filter(p => p.weight > 0).map(p => p.name)); syncExpenseForm(); $("expenseFormWrap").hidden = true;
 }
 $("cancelExpenseEditBtn").onclick = resetExpenseForm;
 $("addExpenseBtn").onclick = async () => {
@@ -470,7 +580,7 @@ function personCard(name, p, cur) {
   const advanceDue = p.advancePaid + p.cardPaid - p.reimbursed;
   const verdict = p.net > 0 ? `<span class="tag">應收 ${fmt(cur, p.net)}</span>` : p.net < 0 ? `<span class="tag warn">應付 ${fmt(cur, -p.net)}</span>` : `<span class="tag info">剛好結清</span>`;
   const cats = Object.entries(p.owedByCategory).map(([k, v]) => `${k} ${fmt(cur, v)}`).join("、") || "無";
-  return `<div class="person-card"><h4>${esc(name)}　${verdict}</h4>
+  return `<div class="expcard"><div class="hd"><div><span class="ttl">${esc(name)}</span></div><div>${verdict}</div></div>
     <div class="formula">已繳公費 ${fmt(cur, p.contributed)}${advanceDue > 0 ? ` ＋ 代墊未償還 ${fmt(cur, advanceDue)}` : ""} − 應分攤 ${fmt(cur, p.owed)} = ${p.net >= 0 ? "應收" : "應付"} ${fmt(cur, Math.abs(p.net))}</div>
     <details><summary>看計算明細</summary><div class="formula">
       應分攤來源：現金公費支出分攤 ${fmt(cur, p.owedFundCash)}、代墊支出分攤 ${fmt(cur, p.owedAdvance)}、信用卡公費分攤 ${fmt(cur, p.owedCard)}。<br>
@@ -495,16 +605,23 @@ function renderSettlement() {
     ${pending.length ? `<div class="notice error">💳 有 ${pending.length} 筆信用卡公費還沒補登實際台幣金額（${pending.map(e => esc(e.title)).join("、")}），正式結算會先排除它們，補登後再結算才準。</div>` : ""}
     ${valid ? `<div class="notice ok">✅ 已正式結算（${esc(valid.createdAt?.toDate ? valid.createdAt.toDate().toLocaleString("zh-TW") : "")}），帳本鎖定中。下方清除紀錄可登記付款與確認收款。
       ${isAdmin() ? `<p><button class="btn secondary small" id="voidSettleBtn">作廢這次結算（解鎖修改帳目）</button></p>` : ""}</div>`
-    : settlements.length ? `<div class="notice error">⚠️ 資料已變更，舊結算已失效，請重新結算。舊的清除清單移到下方歷史紀錄，不能再登記付款。</div>` : ""}
-    <div class="tabs">${curs.map(c => `<button class="chip ${c === cur ? "on" : ""}" data-settle-cur="${c}">${c} 結算</button>`).join("")}</div>
-    <div class="formula">${cur} 現金公費餘額 ${fmt(cur, pool.fundBalance)}（已收 ${fmt(cur, pool.contribTotal)} − 現金支出 ${fmt(cur, pool.fundCashSpend)} − 已償還代墊 ${fmt(cur, pool.reimbursedTotal)}）</div>
+    : settlements.length ? `<div class="alertpink"><div class="hd">上次結算已失效（資料已變更，請重新結算）</div>
+      結算之後費用／繳款／成員又有異動，舊的清帳清單（例如現金公費退款方向）已不適用，已移到「清帳紀錄」的歷史區、不能再登記付款。下方是依最新帳目即時算出的結果，現金公費不足時會是各人補繳公費；按重新結算就會產生正確的新清單。
+      ${isAdmin() ? `<p><button class="greenpill" id="reSettleBtn">▦ 重新結算</button></p>` : ""}</div>` : ""}
+    <div class="chiprow">${curs.map(c => `<button class="fchip ${c === cur ? "on" : ""}" data-settle-cur="${c}">${c} 結算</button>`).join("")}</div>
+    <div class="settlecard"><h4>${cur} 結算</h4>
+      <div class="wrow"><span>已收現金公費</span><span>${fmtS(cur, pool.contribTotal)}</span></div>
+      <div class="wrow"><span>− 現金／轉帳公費支出</span><span>${fmtS(cur, pool.fundCashSpend)}</span></div>
+      <div class="wrow"><span>− 已償還代墊</span><span>${fmtS(cur, pool.reimbursedTotal)}</span></div>
+      <div class="wrow total"><span>現金公費餘額</span><span>${fmtS(cur, pool.fundBalance)}</span></div>
+    </div>
     ${participants().filter(p => p.weight > 0 || (pool.people[p.name]?.net || 0) !== 0).map(p => personCard(p.name, pool.people[p.name], cur)).join("")}
     <h4>${valid ? "清除紀錄" : "預計清除清單（尚未正式結算）"}</h4>
     ${valid ? `<p class="muted">正式結算的清除紀錄在「清帳紀錄」分頁，共 ${validClearings.length} 筆。</p><p><button class="btn small" data-jump="clearings">🧾 去清帳紀錄</button></p>`
-            : (previewClearings.length ? previewClearings.map(c => `<div class="expense"><b>${esc(c.from)} → ${esc(c.to)}</b>　<span class="amount">${fmt(c.currency, c.amount)}</span>
+            : (previewClearings.length ? previewClearings.map(c => `<div class="expcard"><div class="hd"><div><span class="ttl">${esc(c.from)} → ${esc(c.to)}</span></div><div class="amt">${fmtS(c.currency, c.amount)}</div></div>
                 <details><summary>這筆怎麼來的？</summary><div class="formula">${esc(clearingSourceText(c, pool))}</div></details></div>`).join("")
               : "<p class='muted'>目前沒有需要清除的款項（先登記公費繳款與費用）。</p>")}
-    ${!valid && isAdmin() ? `<p><button class="btn" id="formalSettleBtn">⚖️ 正式結算（鎖定帳本）</button></p>
+    ${!valid && isAdmin() ? `<p><button class="greenpill" id="formalSettleBtn">⚖️ 正式結算（鎖定帳本）</button></p>
       <div class="formula">正式結算後帳本鎖定，產生清除紀錄供登記付款／確認收款；之後若作廢結算再改帳，舊清單會失效。</div>` : ""}
     ${!valid && !isAdmin() ? `<div class="formula">正式結算由管理員執行。</div>` : ""}
     ${invalid.length ? `<h4>歷史結算（已失效）</h4>` + invalid.map(s => `<div class="expense muted">${esc(s.createdAt?.toDate ? s.createdAt.toDate().toLocaleString("zh-TW") : "舊結算")}｜${s.status === "invalid" ? "管理員作廢" : "資料已變更，自動失效"}｜清除紀錄 ${clearings.filter(c => c.settlementId === s.id).length} 筆（不可登記付款）</div>`).join("") : ""}
@@ -512,6 +629,7 @@ function renderSettlement() {
   document.querySelectorAll("[data-settle-cur]").forEach(b => b.onclick = () => { settleCurrency = b.dataset.settleCur; renderSettlement(); });
   document.querySelectorAll("#settlement [data-jump]").forEach(b => b.onclick = () => showTab(b.dataset.jump));
   const fs = $("formalSettleBtn"); if (fs) fs.onclick = formalSettle;
+  const rs = $("reSettleBtn"); if (rs) rs.onclick = formalSettle;
   const vs = $("voidSettleBtn"); if (vs) vs.onclick = async () => {
     if (!confirm("作廢這次結算？帳本會解鎖可修改，舊清除清單失效、不能再登記付款。")) return;
     try { await updateDoc(subDoc("settlements", valid.id), { status: "invalid" }); await reloadLedger(); }
@@ -560,7 +678,7 @@ async function formalSettle() {
   } catch (e) { msg($("settleMsg"), friendly(e), "error"); }
 }
 
-$("bigAddBtn").onclick = () => { $("expenseFormTitle").scrollIntoView({ behavior: "smooth" }); $("expTitle").focus({ preventScroll: true }); };
+$("bigAddBtn").onclick = () => { const w=$("expenseFormWrap"); w.hidden=!w.hidden; if(!w.hidden){w.scrollIntoView({behavior:"smooth"});$("expTitle").focus({preventScroll:true});} };
 $("csvExpensesBtn").onclick = () => exportCsv("expenses");
 $("csvContribBtn").onclick = () => exportCsv("contrib");
 $("csvSettleBtn").onclick = () => exportCsv("settle");
