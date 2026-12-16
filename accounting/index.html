@@ -2,14 +2,34 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>旅伴記帳｜小姐姐愛旅遊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261216b"><style>input,select{max-width:100%;min-width:0}.row>div{min-width:0}input[type="date"]{-webkit-appearance:none;appearance:none;text-align:left}.email-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2px;border-bottom:2px dashed var(--line)}.email-row:last-child{border-bottom:0}.email-row .em{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}.tag{background:#eef7ef;border:2px solid #bcdcc2;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:700;color:#3d6b45}.btn.small{padding:8px 16px;font-size:16px;margin:0}</style></head>
+<link rel="stylesheet" href="../assets/style.css?v=20261216c"><style>
+input,select{max-width:100%;min-width:0}.row>div{min-width:0}input[type="date"]{-webkit-appearance:none;appearance:none;text-align:left}
+.email-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2px;border-bottom:2px dashed var(--line)}
+.email-row:last-child{border-bottom:0}.email-row .em{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
+.tag{background:#eef7ef;border:2px solid #bcdcc2;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:700;color:#3d6b45}
+.tag.warn{background:#fff0ec;border-color:#efb8a8;color:#8c3b24}.tag.info{background:#eef3fb;border-color:#bfd2ee;color:#33527d}
+.btn.small{padding:8px 16px;font-size:16px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:17px;cursor:pointer;color:#7a4f30}
+.chip.on{background:#c96f4a;color:#fff;border-color:#c96f4a}
+.balance{font-size:34px;font-weight:900;color:#a6532f}.balance.neg{color:#b3371f}
+.formula{color:var(--muted);font-size:16px;margin-top:4px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px}
+.checks label{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:500}
+.checks input{width:auto}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:#7a4f30}
+.tabs{position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:5;display:flex;gap:8px;flex-wrap:wrap}
+.person-card{border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px;background:#fff}
+.topup-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:2px dashed var(--line)}
+.topup-row:last-child{border-bottom:0}.topup-row .nm{font-weight:700;min-width:64px}
+.topup-row input[type="number"]{width:140px}
+</style></head>
 <body><div class="wrap">
 <nav class="topnav"><a href="../">🏠 首頁</a><a href="../japan-2027/">🇯🇵 日本行程</a></nav>
 <header class="hero"><div class="eyebrow">MEMBERS ONLY</div><h1>🔐 旅伴記帳</h1><p>登入後，只會看到你參加的旅程帳本。</p></header>
 
 <section class="card" id="loginCard"><h2>登入</h2>
 <button class="btn" id="googleBtn">使用 Google 登入</button>
-<div class="notice">如果 Google 登入出現「未授權網域」，請管理員到 Firebase Authentication 設定加入本站網域（步驟見 repo 的 SETUP.md）。</div>
 <label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
 <label for="password">密碼</label><input id="password" type="password" autocomplete="current-password">
 <p><button class="btn secondary" id="emailLoginBtn">Email 登入</button><button class="btn secondary" id="emailRegisterBtn">第一次使用：註冊</button></p>
@@ -21,22 +41,62 @@
 <div id="seedBox" hidden><div class="notice"><b>第一次建立日本帳本（管理員）：</b>如果清單是空的，可按下方按鈕建立「日本北陸・東京」帳本，你會成為管理員。建立後開啟帳本，就能在頁面上加入每位旅伴登入用的 email。</div>
 <button class="btn" id="seedBtn">建立日本北陸・東京帳本</button></div></section>
 
-<section class="card" id="expenseCard" hidden><h2 id="expenseTitle">費用</h2><div id="participants" class="muted"></div>
+<section class="card" id="expenseCard" hidden><h2 id="expenseTitle">帳本</h2><div id="participants" class="muted"></div>
+<div class="chips">
+<button class="chip" data-goto="walletBox">👛 公費錢包</button>
+<button class="chip" data-goto="expenseBox">🧾 費用帳本</button>
+<button class="chip" data-goto="settleBox">⚖️ 結算中心</button>
+</div>
+<div id="lockMsg"></div>
+
 <div id="adminBox" hidden><h3>👥 旅伴登入 email（管理員）</h3>
 <p class="muted">把旅伴登入用的 email 加進來，他們用這個 email 登入後，只會看得到這一趟的帳本。沒有 Google 帳號的旅伴，可以在登入頁用同一個 email 註冊。</p>
 <div id="emailList"></div>
 <label for="newEmail">新增旅伴 email</label><input id="newEmail" type="email" autocomplete="off" placeholder="例如：friend@example.com">
 <p><button class="btn" id="addEmailBtn">＋ 加入這位旅伴</button></p><div id="emailMsg"></div></div>
-<h3>新增費用</h3>
+
+<div id="walletBox"><h3>👛 公費錢包</h3><div id="walletMsg"></div><div id="wallet"></div>
+<h3 id="contribFormTitle">登記公費繳款</h3>
+<div class="row"><div><label>繳款人</label><select id="conPayer"></select></div>
+<div><label>日期</label><input id="conDate" type="date"></div></div>
+<div class="row"><div><label>金額</label><input id="conAmount" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label>幣別</label><select id="conCurrency"><option>JPY</option><option>TWD</option><option>THB</option><option>CNY</option><option>USD</option></select></div></div>
+<div class="row"><div><label>方式</label><select id="conMethod"><option>現金</option><option>轉帳</option></select></div>
+<div><label>備註（可空）</label><input id="conNote"></div></div>
+<p><button class="btn" id="addContribBtn">＋ 登記這筆繳款</button><button class="btn secondary" id="cancelContribEditBtn" hidden>取消編輯</button></p>
+<div id="conMsg"></div>
+<h3>繳款紀錄</h3><div id="contribList"></div></div>
+
+<div id="expenseBox"><h3 id="expenseFormTitle">新增費用</h3>
 <div class="row"><div><label>日期</label><input id="expDate" type="date"></div>
-<div><label>類別</label><select id="expCategory"><option>公費</option><option>住宿</option><option>交通</option><option>餐飲</option><option>門票體驗</option><option>購物</option><option>其他</option></select></div></div>
+<div><label>類別</label><select id="expCategory"><option>公費</option><option>住宿</option><option>交通</option><option>其他</option></select></div></div>
 <label>項目</label><input id="expTitle" placeholder="例如：午餐、計程車、門票">
 <div class="row"><div><label>金額</label><input id="expAmount" type="number" min="0" step="any" inputmode="decimal"></div>
 <div><label>幣別</label><select id="expCurrency"><option>JPY</option><option>TWD</option><option>THB</option><option>CNY</option><option>USD</option></select></div></div>
-<div class="row"><div><label>付款人</label><input id="expPayer" placeholder="例如：花"></div>
-<div><label>付款方式</label><select id="expMethod"><option>現金公費</option><option>個人代墊</option><option>信用卡</option><option>轉帳</option></select></div></div>
+<div class="row"><div><label>來源</label><select id="expSource">
+<option value="fund">公費支出</option>
+<option value="advance">個人代墊（公費負擔）</option>
+<option value="personal">個人支出分攤（非公費）</option></select></div>
+<div><label>付款方式</label><select id="expMethod"><option>現金</option><option>信用卡</option><option>轉帳</option></select></div></div>
+<div class="row"><div><label>付款人</label><select id="expPayer"></select></div>
+<div id="cardholderWrap" hidden><label>刷卡人（信用卡）</label><select id="expCardholder"></select></div></div>
+<div id="twdWrap" hidden><label>信用卡實際台幣金額（帳單出來再補登，可先空著）</label>
+<input id="expTwd" type="number" min="0" step="any" inputmode="decimal" placeholder="未補登會標「待補登」，不進正式結算"></div>
+<label class="checks"><label><input type="checkbox" id="expSplit" checked> 要分攤</label>
+<label id="reimbursedWrap" hidden><input type="checkbox" id="expReimbursed"> 已從公費償還這筆代墊</label></label>
+<div id="splitWrap"><label>分攤的人</label><div class="checks" id="splitChecks"></div></div>
 <label>備註（可空）</label><input id="expNote">
-<p><button class="btn" id="addExpenseBtn">＋ 新增這筆費用</button></p><div id="expMsg"></div>
-<h3>費用列表</h3><div id="expenseList"></div></section>
+<p><button class="btn" id="addExpenseBtn">＋ 新增這筆費用</button><button class="btn secondary" id="cancelExpenseEditBtn" hidden>取消編輯</button></p>
+<div id="expMsg"></div>
+<h3>費用列表</h3>
+<div class="row"><div><label>付款方式</label><select id="fltMethod"><option value="">全部方式</option><option>現金</option><option>信用卡</option><option>轉帳</option></select></div>
+<div><label>類別</label><select id="fltCategory"><option value="">全部類別</option><option>公費</option><option>住宿</option><option>交通</option><option>其他</option><option>餐飲</option><option>門票體驗</option><option>購物</option></select></div></div>
+<div class="row"><div><label>來源</label><select id="fltSource"><option value="">全部來源</option><option value="fund">公費支出</option><option value="advance">個人代墊（公費負擔）</option><option value="personal">個人支出分攤</option></select></div>
+<div><label>搜尋</label><input id="fltSearch" placeholder="項目／付款人／備註"></div></div>
+<p><button class="btn secondary small" id="fltClear">清除篩選</button> <span id="fltCount" class="muted"></span></p>
+<div id="expenseList"></div></div>
+
+<div id="settleBox"><h3>⚖️ 結算中心</h3><div id="settleMsg"></div><div id="settlement"></div></div>
+</section>
 </div><footer>Our Travel Book · 帳目只對該旅程參與者開放</footer>
-<script type="module" src="../assets/accounting.js?v=20261216b"></script></body></html>
+<script type="module" src="../assets/accounting.js?v=20261216c"></script></body></html>
