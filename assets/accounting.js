@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { getFirestore, collection, query, where, getDocs, addDoc, doc, setDoc, serverTimestamp, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { getFirestore, collection, query, where, getDocs, addDoc, doc, setDoc, updateDoc, serverTimestamp, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
@@ -33,6 +33,7 @@ async function loadTrips(user){
       snap.forEach(d => snaps.set(d.id,{id:d.id,...d.data()}));
     }
     const trips=[...snaps.values()];
+    $("seedBox").hidden = trips.length>0;
     if(!trips.length){ $("trips").innerHTML="<p class='muted'>目前沒有你參加的旅程帳本。若你是管理員，可用下方按鈕建立日本帳本；若你是旅伴，請管理員把你的登入 email 加入該旅程。</p>"; return; }
     $("trips").innerHTML = trips.map(t=>`<div class="expense"><h3>${esc(t.name)}</h3><p class="muted">${esc(t.startDate||"")} – ${esc(t.endDate||"")}｜公費保管人：${esc(t.custodian||"")}</p><button class="btn" data-trip="${esc(t.id)}">開啟帳本</button></div>`).join("");
     document.querySelectorAll("[data-trip]").forEach(b=>b.onclick=()=>openTrip(trips.find(t=>t.id===b.dataset.trip)));
@@ -44,9 +45,43 @@ async function openTrip(trip){
   const names=(trip.participants||[]).map(p=>`${p.name}${p.weight===0?"（不分攤）":""}`).join("、");
   $("participants").textContent = "參與者：" + names + "｜公費保管人：" + (trip.custodian||"");
   $("expDate").value = trip.startDate || "";
+  renderAdminEmails();
   await loadExpenses();
   $("expenseCard").scrollIntoView({behavior:"smooth"});
 }
+function isAdmin(){
+  const email=(auth.currentUser?.email||"").toLowerCase();
+  return !!currentTrip && (currentTrip.adminEmails||[]).map(e=>String(e).toLowerCase()).includes(email);
+}
+function renderAdminEmails(){
+  const box=$("adminBox"); if(!box) return;
+  box.hidden=!isAdmin(); if(box.hidden) return;
+  const admins=(currentTrip.adminEmails||[]).map(e=>String(e).toLowerCase());
+  const emails=(currentTrip.participantEmails||[]).map(e=>String(e).toLowerCase());
+  $("emailList").innerHTML = emails.length ? emails.map(e=>`<div class="email-row"><span class="em">${esc(e)}</span>${admins.includes(e)?'<span class="tag">管理員</span>':`<button class="btn secondary small" data-remove-email="${esc(e)}">移除</button>`}</div>`).join("") : "<p class='muted'>目前還沒有旅伴 email。</p>";
+  document.querySelectorAll("[data-remove-email]").forEach(b=>b.onclick=()=>removeEmail(b.dataset.removeEmail));
+}
+async function saveEmails(emails, okText){
+  try{
+    await updateDoc(doc(db,"trips",currentTrip.id),{participantEmails:emails});
+    currentTrip.participantEmails=emails; renderAdminEmails(); msg($("emailMsg"),okText,"ok");
+  }catch(e){ msg($("emailMsg"),friendly(e),"error"); }
+}
+async function removeEmail(email){
+  if(!isAdmin()) return;
+  if(!confirm("確定要移除 " + email + " 嗎？移除後他登入就看不到這趟帳本。")) return;
+  await saveEmails((currentTrip.participantEmails||[]).map(e=>String(e).toLowerCase()).filter(e=>e!==email), "已移除 " + email + "。");
+}
+$("addEmailBtn").onclick = async () => {
+  if(!isAdmin()) return;
+  const email=$("newEmail").value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg($("emailMsg"),"email 格式看起來不對，請再檢查一次。","error"); return; }
+  const emails=(currentTrip.participantEmails||[]).map(e=>String(e).toLowerCase());
+  if(emails.includes(email)){ msg($("emailMsg"),"這個 email 已經在名單裡了。","error"); return; }
+  $("addEmailBtn").disabled=true;
+  await saveEmails([...emails,email], "已加入 " + email + "，他用這個 email 登入就看得到這趟帳本。");
+  $("addEmailBtn").disabled=false; $("newEmail").value="";
+};
 async function loadExpenses(){
   if(!currentTrip) return;
   try{
@@ -79,7 +114,7 @@ $("seedBtn").onclick = async () => {
       participants:[{name:"瑤",weight:1},{name:"花",weight:1},{name:"Patten",weight:1},{name:"大姨",weight:1},{name:"小姨",weight:1},{name:"媽",weight:1},{name:"翰",weight:1},{name:"Maggie",weight:1},{name:"肉",weight:0}],
       createdAt:serverTimestamp()
     },{merge:true});
-    msg($("tripMsg"),"日本帳本已建立。請到 Firestore 把旅伴 email 加入 participantEmails。","ok");
+    msg($("tripMsg"),"日本帳本已建立。開啟帳本後，就能在頁面上加入旅伴 email。","ok");
     await loadTrips(user);
   }catch(e){ msg($("tripMsg"), friendly(e), "error"); }
 };
