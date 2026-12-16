@@ -36,15 +36,33 @@ export function splitShares(amount, splitters, currency) {
 // Legacy methods: 現金公費 / 個人代墊 / 信用卡 / 轉帳.
 export function normaliseExpense(x, participants) {
   const e = { ...x };
+  // Legacy method-only shapes.
   if (!e.source) {
-    if (e.method === "個人代墊") { e.source = "personal"; e.fundBorne = true; e.method = "現金"; }
+    if (e.method === "個人代墊") { e.source = "personal"; e.fundEligible = true; e.method = "現金"; }
     else if (e.method === "現金公費") { e.source = "fund"; e.method = "現金"; }
-    else if (e.method === "信用卡") { e.source = "fund"; e.method = "信用卡"; e.cardholder = e.cardholder || e.payer; }
+    else if (e.method === "信用卡") { e.source = "personal"; e.fundEligible = true; e.method = "信用卡"; e.cardholder = e.cardholder || e.payer; }
     else if (e.method === "轉帳") { e.source = "fund"; e.method = "轉帳"; }
     else { e.source = "fund"; e.method = e.method || "現金"; }
   }
-  if (e.source === "personal" && e.fundBorne === undefined) e.fundBorne = true;
-  if (e.method === "信用卡" && !e.cardholder) e.cardholder = e.payer;
+  // Canonical model (Space): cash fund = source fund, payer null;
+  // card fund = personal + 信用卡 + fundEligible; personal advance =
+  // personal + fundEligible勾選. fundBorne is the old name of fundEligible.
+  if (e.fundEligible === undefined) e.fundEligible = e.fundBorne;
+  if (e.source === "fund" && e.method === "信用卡") {
+    // Old formal card-fund records.
+    e.source = "personal"; e.fundEligible = true;
+    e.cardholder = e.cardholder || e.payer; e.payer = e.cardholder;
+  } else if (e.source === "fund" && e.reimbursed && e.payer) {
+    // Old formal record ticked 已從公費償還 on a 公費支出 (e.g. 今料 ¥2,000,
+    // payer 花): that is a personal advance already repaid by the fund.
+    e.source = "personal"; e.fundEligible = true; e.legacyReimbursed = true;
+  }
+  if (e.source === "personal" && e.fundEligible === undefined) e.fundEligible = true;
+  e.fundBorne = e.source === "personal" ? !!e.fundEligible : false;
+  if (e.source === "fund") { e.payer = null; e.cardholder = null; e.fundEligible = false; }
+  if (e.method === "信用卡" && e.source === "personal") {
+    e.cardholder = e.cardholder || e.payer; e.payer = e.cardholder;
+  }
   if (e.split === undefined) e.split = true;
   if (!Array.isArray(e.splitParticipants) || !e.splitParticipants.length) {
     e.splitParticipants = participants.filter(p => (Number(p.weight) || 0) > 0).map(p => p.name);
@@ -52,6 +70,17 @@ export function normaliseExpense(x, participants) {
   e.amount = Number(e.amount) || 0;
   e.twdAmount = e.twdAmount === null || e.twdAmount === undefined || e.twdAmount === "" ? null : Number(e.twdAmount);
   return e;
+}
+
+// Bound reimbursement records (wallet 償還代墊) summed per expense, in the
+// expense's effective settlement currency. Legacy boolean reimbursed with no
+// bound records counts as fully repaid.
+export function reimbursedFor(e, reimbursements = []) {
+  const eff = effectiveAmount(e);
+  if (!eff) return 0;
+  const bound = (reimbursements || []).filter(r => r.expenseId === e.id && r.currency === eff.currency);
+  if (bound.length) return Math.min(eff.amount, r2(bound.reduce((a, r) => a + (Number(r.amount) || 0), 0)));
+  return e.reimbursed ? eff.amount : 0;
 }
 
 // Effective settlement currency/amount for an expense, or null if 待補登.
@@ -70,7 +99,7 @@ function blankPerson() {
 
 // Compute one currency pool (fund side). Returns per-person figures, fund
 // cash balance, and clearing records (fund <-> person).
-export function computeCurrencyPool(currency, participants, contributions, expenses) {
+export function computeCurrencyPool(currency, participants, contributions, expenses, reimbursements = []) {
   const people = {};
   participants.forEach(p => { people[p.name] = blankPerson(); });
   const ensure = n => (people[n] = people[n] || blankPerson());
@@ -86,23 +115,22 @@ export function computeCurrencyPool(currency, participants, contributions, expen
 
   for (const raw of expenses) {
     const e = normaliseExpense(raw, participants);
-    if (!e.split) continue;
     const eff = effectiveAmount(e);
     if (!eff || eff.currency !== currency) continue;
     const isCard = e.method === "信用卡";
     const isFundCash = e.source === "fund" && !isCard;
-    const isAdvance = e.source === "personal" && e.fundBorne;      // incl. card below
-    const isFundCard = e.source === "fund" && isCard;
-    if (!isFundCash && !isAdvance && !isFundCard) continue;        // non-fund handled separately
-    const splitters = participants.filter(p => e.splitParticipants.includes(p.name));
+    const isAdvance = e.source === "personal" && e.fundEligible;   // incl. card fund
+    if (!isFundCash && !isAdvance) continue;                       // non-fund handled separately
+    const splitters = e.split ? participants.filter(p => e.splitParticipants.includes(p.name)) : [];
     const shares = splitShares(eff.amount, splitters, currency);
     byCategory[e.category || "其他"] = r2((byCategory[e.category || "其他"] || 0) + eff.amount);
     if (isFundCash) fundCashSpend = r2(fundCashSpend + eff.amount);
-    if (isAdvance || isFundCard) {
+    if (isAdvance) {
       const payer = isCard ? (e.cardholder || e.payer) : e.payer;
       const pp = ensure(payer);
       if (isCard) pp.cardPaid = r2(pp.cardPaid + eff.amount); else pp.advancePaid = r2(pp.advancePaid + eff.amount);
-      if (e.reimbursed) { pp.reimbursed = r2(pp.reimbursed + eff.amount); reimbursedTotal = r2(reimbursedTotal + eff.amount); }
+      const repaid = reimbursedFor(e, reimbursements);
+      if (repaid > 0) { pp.reimbursed = r2(pp.reimbursed + repaid); reimbursedTotal = r2(reimbursedTotal + repaid); }
     }
     for (const [name, share] of Object.entries(shares)) {
       const pp = ensure(name);
@@ -135,24 +163,30 @@ export function computeCurrencyPool(currency, participants, contributions, expen
     if (residual > 0) clearings.push({ from: "公費", to: p.name, amount: residual, currency, kind: "refund" });
     else if (residual < 0) clearings.push({ from: p.name, to: "公費", amount: -residual, currency, kind: "topup" });
   }
-  return { currency, people, contribTotal, fundCashSpend, reimbursedTotal, fundBalance, byCategory, clearings };
+  const cardTotal = r2(Object.values(people).reduce((a, p) => a + p.cardPaid, 0));
+  const unreimbursed = r2(Object.values(people).reduce((a, p) => a + Math.max(0, p.advancePaid + p.cardPaid - p.reimbursed), 0));
+  return { currency, people, contribTotal, fundCashSpend, reimbursedTotal, fundBalance, byCategory, clearings, cardTotal, unreimbursed };
 }
 
 // Non-fund personal expenses: person-to-person netting, greedy matching.
 export function computeNonFund(currency, participants, expenses) {
-  const net = {};
-  participants.forEach(p => { net[p.name] = 0; });
-  const ensure = n => (net[n] = net[n] || 0);
+  const net = {}; const detail = {};
+  participants.forEach(p => { net[p.name] = 0; detail[p.name] = { paid: 0, owed: 0, owedByCategory: {} }; });
+  const ensure = n => { if (!(n in net)) { net[n] = 0; detail[n] = { paid: 0, owed: 0, owedByCategory: {} }; } return net[n]; };
   for (const raw of expenses) {
     const e = normaliseExpense(raw, participants);
-    if (!e.split || e.source !== "personal" || e.fundBorne) continue;
+    if (e.source !== "personal" || e.fundEligible) continue;
     const eff = effectiveAmount(e);
     if (!eff || eff.currency !== currency) continue;
     const payer = e.method === "信用卡" ? (e.cardholder || e.payer) : e.payer;
     ensure(payer); net[payer] = r2(net[payer] + eff.amount);
-    const splitters = participants.filter(p => e.splitParticipants.includes(p.name));
+    detail[payer].paid = r2(detail[payer].paid + eff.amount);
+    const splitters = e.split ? participants.filter(p => e.splitParticipants.includes(p.name)) : [];
     for (const [name, share] of Object.entries(splitShares(eff.amount, splitters, currency))) {
       ensure(name); net[name] = r2(net[name] - share);
+      detail[name].owed = r2(detail[name].owed + share);
+      const cat = e.category || "其他";
+      detail[name].owedByCategory[cat] = r2((detail[name].owedByCategory[cat] || 0) + share);
     }
   }
   const debtors = Object.entries(net).filter(([, v]) => v < 0).map(([n, v]) => ({ n, v: -v })).sort((a, b) => b.v - a.v);
@@ -165,17 +199,18 @@ export function computeNonFund(currency, participants, expenses) {
     debtors[i].v = r2(debtors[i].v - amt); creditors[j].v = r2(creditors[j].v - amt);
     if (debtors[i].v <= 0) i++; if (creditors[j].v <= 0) j++;
   }
-  return { currency, net, clearings };
+  return { currency, net, detail, clearings };
 }
 
-export function currenciesInPlay(contributions, expenses, participants) {
+export function currenciesInPlay(contributions, expenses, participants, reimbursements = []) {
   const set = new Set();
-  contributions.forEach(c => set.add(c.currency));
+  contributions.forEach(c => { if (Number(c.amount) > 0) set.add(c.currency); });
   expenses.forEach(raw => {
     const e = normaliseExpense(raw, participants);
     const eff = effectiveAmount(e);
-    if (eff) set.add(eff.currency); else set.add("TWD"); // 待補登 card will land in TWD
+    if (eff) set.add(eff.currency); // 待補登 card excluded until TWD back-entered
   });
+  (reimbursements || []).forEach(r => { if (Number(r.amount) > 0) set.add(r.currency); });
   const order = ["JPY", "TWD", "THB", "CNY", "USD", "EUR", "KRW"];
   return [...set].sort((a, b) => (order.indexOf(a) + 99 * (order.indexOf(a) < 0)) - (order.indexOf(b) + 99 * (order.indexOf(b) < 0)));
 }
@@ -186,8 +221,8 @@ export function pendingCardExpenses(expenses, participants) {
 }
 
 // Cash-fund balance + top-up suggestion for one currency.
-export function fundWallet(currency, participants, contributions, expenses, safetyLevel = 0) {
-  const pool = computeCurrencyPool(currency, participants, contributions, expenses);
+export function fundWallet(currency, participants, contributions, expenses, safetyLevel = 0, reimbursements = []) {
+  const pool = computeCurrencyPool(currency, participants, contributions, expenses, reimbursements);
   const balance = pool.fundBalance;
   const need = r2(Math.max(0, safetyLevel - balance));
   const unit = topupUnitOf(currency);
@@ -202,22 +237,23 @@ export function fundWallet(currency, participants, contributions, expenses, safe
   const cardList = expenses.map(x => normaliseExpense(x, participants)).filter(e => {
     if (e.method !== "信用卡") return false;
     const eff = effectiveAmount(e);
-    return eff ? eff.currency === currency : currency === "TWD";
+    return e.fundEligible && (eff ? eff.currency === currency : currency === "TWD");
   });
   return { ...pool, balance, safetyLevel, need, suggestions, suggestedTotal,
            projectedBalance: r2(balance + suggestedTotal), cardList };
 }
 
 // Fingerprint of everything that affects settlement; any change invalidates.
-export function ledgerFingerprint(contributions, expenses, participants) {
+export function ledgerFingerprint(contributions, expenses, participants, reimbursements = []) {
   const parts = [];
   const sorted = arr => [...arr].sort((a, b) => String(a.id || "").localeCompare(String(b.id || "")));
   for (const c of sorted(contributions)) parts.push(["c", c.payer, c.amount, c.currency, c.date, c.method].join("|"));
   for (const raw of sorted(expenses)) {
     const e = normaliseExpense(raw, participants);
-    parts.push(["e", e.date, e.category, e.title, e.amount, e.currency, e.payer, e.source, e.fundBorne, e.method,
+    parts.push(["e", e.date, e.category, e.title, e.amount, e.currency, e.payer, e.source, e.fundEligible, e.method,
                 e.cardholder || "", e.twdAmount ?? "", !!e.reimbursed, e.split, (e.splitParticipants || []).join(",")].join("|"));
   }
+  for (const r of sorted(reimbursements || [])) parts.push(["r", r.expenseId, r.amount, r.currency, r.date].join("|"));
   let h = 5381; const s = parts.join("\n");
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
   return "fp" + h.toString(36) + "-" + parts.length;
