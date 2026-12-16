@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { getFirestore, collection, query, where, getDocs, addDoc, doc, setDoc, updateDoc, deleteDoc, serverTimestamp, orderBy, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { getFirestore, collection, query, where, getDocs, addDoc, doc, setDoc, updateDoc, deleteDoc, serverTimestamp, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 import { normaliseExpense, effectiveAmount, computeCurrencyPool, computeNonFund, currenciesInPlay, pendingCardExpenses, fundWallet, ledgerFingerprint, reimbursedFor, splitShares } from "./ledger-math.js?v=20261216l";
 
@@ -189,54 +189,14 @@ function renderOverview() {
       公費保管人：${esc(currentTrip.custodian || "")}<br>公費幣別：${primaryCurrency()}<br>參與者：${esc(names)}</p>
       ${isAdmin() && !valid ? `<label>公費幣別（管理員）</label><select id="fundCurSel">${["JPY","TWD","THB","CNY","USD"].map(c=>`<option ${c===primaryCurrency()?"selected":""}>${c}</option>`).join("")}</select>` : ""}
       <p><a class="btn secondary" href="../japan-2027/">🇯🇵 看公開行程</a></p>
-    </div>
-    ${isAdmin() ? `<div class="dangerzone"><h3>🧹 清除測試資料（管理員）</h3>
-      <p class="muted">刪除這趟帳本的全部測試資料：公費繳款 ${contributions.length} 筆、費用 ${expenses.length} 筆、償還代墊 ${reimbursements.length} 筆、現金核對 ${cashChecks.length} 筆、結算 ${settlements.length} 筆、清帳紀錄 ${clearings.length} 筆。旅程、參加人員、公費保管人、旅伴 email 與設定都會保留，帳本會回到乾淨的零、解除鎖定。<b>刪除後無法復原。</b></p>
-      <label class="clearcheck"><input type="checkbox" id="clearConfirmCheck"> 我確定要清除這趟的全部測試資料</label>
-      <label>在下方輸入「清除」兩個字</label><input id="clearConfirmText" autocomplete="off" placeholder="清除">
-      <p><button class="dangerbtn" id="clearTestBtn" disabled>清除全部測試資料</button></p>
-      <div id="clearMsg"></div></div>` : ""}`;
+    </div>`;
   document.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => showTab(b.dataset.jump));
-  const clearBtn = $("clearTestBtn");
-  if (clearBtn) {
-    const syncClear = () => { clearBtn.disabled = !($("clearConfirmCheck").checked && $("clearConfirmText").value.trim() === "清除"); };
-    $("clearConfirmCheck").onchange = syncClear;
-    $("clearConfirmText").oninput = syncClear;
-    clearBtn.onclick = clearTestData;
-  }
   const fcs = $("fundCurSel");
   if (fcs) fcs.onchange = async () => {
     try { await updateDoc(doc(db, "trips", currentTrip.id), { fundCurrency: fcs.value });
       currentTrip.fundCurrency = fcs.value; renderAll(); }
     catch (e) { msg($("walletMsg"), friendly(e), "error"); }
   };
-}
-async function clearTestData() {
-  if (!isAdmin() || !currentTrip) return;
-  const btn = $("clearTestBtn");
-  btn.disabled = true; btn.textContent = "清除中…";
-  const names = [["contributions","公費繳款"],["expenses","費用"],["reimbursements","償還代墊"],["cashChecks","現金核對"],["settlements","結算"],["clearings","清帳紀錄"]];
-  const counts = {};
-  try {
-    const refs = [];
-    for (const [name, label] of names) {
-      const snap = await getDocs(sub(name));
-      counts[label] = snap.size;
-      snap.forEach(d => refs.push(d.ref));
-    }
-    for (let i = 0; i < refs.length; i += 450) {
-      const batch = writeBatch(db);
-      refs.slice(i, i + 450).forEach(r => batch.delete(r));
-      await batch.commit();
-    }
-    await reloadLedger();
-    const total = Object.values(counts).reduce((a,b)=>a+b,0);
-    const detail = names.map(([,label]) => `${label} ${counts[label]} 筆`).join("、");
-    msg($("clearMsg"), `✅ 已清除完成，共 ${total} 筆（${detail}）。帳本已回到乾淨的零，參加人員與設定都保留。`, "ok");
-  } catch (e) {
-    btn.disabled = false; btn.textContent = "清除全部測試資料";
-    msg($("clearMsg"), friendly(e), "error");
-  }
 }
 let editingMemberIdx=null, confirmRemoveIdx=null;
 function renderMembers() {
