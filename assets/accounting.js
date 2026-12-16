@@ -16,6 +16,7 @@ const today = () => { const d = new Date(); return d.getFullYear() + "-" + Strin
 let currentTrip = null, expenses = [], contributions = [], settlements = [], clearings = [], cashChecks = [], reimbursements = [];
 let editingExpenseId = null, editingContribId = null, settleCurrency = null, rulesOutdated = false, activeTab = "overview";
 let expMode = "cash", expMethodVal = "現金", reimburseTargetId = null, editingReimburseId = null;
+let expReceipt = null; // optional receipt photo data URL for the expense sheet
 
 function msg(el, text, cls = "notice") { el.innerHTML = text ? `<div class="notice ${cls}">${esc(text)}</div>` : ""; }
 function friendly(e) {
@@ -825,6 +826,76 @@ function renderFilterChips() {
   chipRow("fltMethodChips", "fltMethod", [["", "全部方式"], ["現金", "現金"], ["信用卡", "信用卡"], ["轉帳", "轉帳"]]);
 }
 $("fltSearch2").addEventListener("input", () => { $("fltSearch").value = $("fltSearch2").value; renderExpenses(); });
+
+/* ----- optional receipt photo (compressed data URL stored on the expense doc) ----- */
+const RECEIPT_MAX_CHARS = 700 * 1024;
+const validReceipt = v => typeof v === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+function renderReceiptPreview() {
+  const has = validReceipt(expReceipt);
+  $("expReceiptThumb").hidden = !has;
+  $("expReceiptRemove").hidden = !has;
+  $("expReceiptEmpty").hidden = has;
+  $("expReceiptBtn").textContent = has ? "📷 更換照片" : "📷 選擇照片";
+  if (has) $("expReceiptImg").src = expReceipt; else $("expReceiptImg").removeAttribute("src");
+}
+async function compressReceipt(file) {
+  let bmp;
+  try { bmp = await createImageBitmap(file); }
+  catch {
+    bmp = await new Promise((res, rej) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(url); res(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("bad image")); };
+      img.src = url;
+    });
+  }
+  const ow = bmp.width, oh = bmp.height;
+  if (!ow || !oh) throw new Error("bad image");
+  let scale = Math.min(1, 1200 / Math.max(ow, oh));
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const w = Math.max(1, Math.round(ow * scale)), hh = Math.max(1, Math.round(oh * scale));
+    const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = hh;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, hh);
+    ctx.drawImage(bmp, 0, 0, w, hh);
+    let quality = 0.8, url = canvas.toDataURL("image/jpeg", quality);
+    while (url.length > RECEIPT_MAX_CHARS && quality > 0.4) {
+      quality = Math.round((quality - 0.1) * 10) / 10;
+      url = canvas.toDataURL("image/jpeg", quality);
+    }
+    if (url.length <= RECEIPT_MAX_CHARS) return url;
+    scale *= 0.75;
+    if (Math.max(ow, oh) * scale < 480) break;
+  }
+  return null;
+}
+$("expReceiptBtn").onclick = () => $("expReceiptFile").click();
+$("expReceiptFile").addEventListener("change", async ev => {
+  const file = ev.target.files?.[0]; ev.target.value = "";
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { msg($("expMsg"), "請選擇圖片檔（收據照片）。", "error"); return; }
+  $("expReceiptBtn").disabled = true; $("expReceiptBtn").textContent = "處理照片中…";
+  try {
+    const url = await compressReceipt(file);
+    if (!url) { msg($("expMsg"), "這張照片壓縮後還是太大，請換一張或先裁切後再上傳。費用仍可不附照片儲存。", "error"); return; }
+    expReceipt = url; msg($("expMsg"), "");
+  } catch { msg($("expMsg"), "照片讀取失敗，請換一張試試。費用仍可不附照片儲存。", "error"); }
+  finally { $("expReceiptBtn").disabled = false; renderReceiptPreview(); }
+});
+$("expReceiptRemove").onclick = () => { expReceipt = null; renderReceiptPreview(); };
+function openReceiptLightbox(src) {
+  if (!validReceipt(src)) return;
+  $("lightboxImg").src = src;
+  $("receiptLightbox").hidden = false; document.body.style.overflow = "hidden";
+}
+function closeReceiptLightbox() {
+  $("receiptLightbox").hidden = true; $("lightboxImg").removeAttribute("src");
+  if ($("expenseSheet").hidden) document.body.style.overflow = "";
+}
+$("expReceiptThumb").onclick = () => openReceiptLightbox(expReceipt);
+$("closeLightboxBtn").onclick = closeReceiptLightbox;
+$("receiptLightbox").addEventListener("click", e => { if (e.target === $("receiptLightbox")) closeReceiptLightbox(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("receiptLightbox").hidden) closeReceiptLightbox(); });
 function expensePills(e) {
   const pills = [];
   if (e.source === "fund") pills.push('<span class="srcpill green">現金公費</span>');
@@ -863,10 +934,13 @@ function renderExpenses() {
       ${repaid > 0 && eff ? `<div class="greenline">✓ 現金公費已償還 ${fmtS(eff.currency, repaid)}${repaid < eff.amount ? `（還差 ${fmtS(eff.currency, Math.round((eff.amount - repaid) * 100) / 100)}）` : ""}</div>` : ""}
       <div class="det">${esc(dateSlash(e.date))}・${esc(e.method)}・${e.split ? e.splitParticipants.length + " 人分攤" : "不分攤"}${e.note ? "・" + esc(e.note) : ""}
       ${e.method === "信用卡" && eff && e.currency !== "TWD" ? `<br>原幣 ${fmtS(e.currency, e.amount)} 僅供參考，實際扣款 ${fmtS("TWD", eff.amount)}${e.amount ? `（匯率約 ${(eff.amount / e.amount).toFixed(4)}）` : ""}，只以台幣結算` : ""}</div>
+      ${validReceipt(e.receipt) ? `<div class="receiptrow" style="margin-top:10px"><button type="button" class="receiptthumb cardthumb" data-receipt-exp="${e.id}" aria-label="看收據照片"><img src="${e.receipt}" alt="收據照片" loading="lazy"></button><span class="receiptempty">收據照片（點圖看大圖）</span></div>` : ""}
       ${canEdit(e) && !isLocked() ? `<div class="dashdiv"></div><div class="textbtns"><button class="textbtn" data-edit-exp="${e.id}">✎ 編輯</button><button class="textbtn" data-del-exp="${e.id}">🗑 刪除</button></div>` : ""}
       </div>`;
   }).join("") : "<p class='muted'>沒有符合的費用。</p>";
   document.querySelectorAll("[data-edit-exp]").forEach(b => b.onclick = () => openExpenseSheet(b.dataset.editExp));
+  document.querySelectorAll("[data-receipt-exp]").forEach(b => b.onclick = () =>
+    openReceiptLightbox(expenses.find(x => x.id === b.dataset.receiptExp)?.receipt));
   document.querySelectorAll("[data-del-exp]").forEach(b => b.onclick = async () => {
     const bound = reimbursements.filter(r => r.expenseId === b.dataset.delExp);
     if (!confirm(bound.length ? `確定刪除這筆費用？連同 ${bound.length} 筆償還紀錄也會一起刪除。` : "確定刪除這筆費用？")) return;
@@ -893,6 +967,7 @@ function openExpenseSheet(editId = null) {
     $("expTwd").value = e.twdAmount ?? ""; $("expSplit").checked = !!e.split;
     $("expFundEligible").checked = !!e.fundEligible;
     $("expNote").value = e.note || "";
+    expReceipt = validReceipt(raw.receipt) ? raw.receipt : null;
     renderSplitChecks(e.splitParticipants);
   } else {
     expMode = "cash"; expMethodVal = "現金";
@@ -902,10 +977,10 @@ function openExpenseSheet(editId = null) {
     $("expTitle").value = ""; $("expAmount").value = ""; $("expCurrency").value = primaryCurrency();
     if (currentTrip.custodian) $("expPayer").value = currentTrip.custodian;
     $("expTwd").value = ""; $("expSplit").checked = true;
-    $("expFundEligible").checked = true; $("expNote").value = "";
+    $("expFundEligible").checked = true; $("expNote").value = ""; expReceipt = null;
     renderSplitChecks(participants().filter(pp => pp.weight > 0).map(pp => pp.name));
   }
-  syncExpenseForm();
+  syncExpenseForm(); renderReceiptPreview();
   $("expenseSheet").hidden = false; document.body.style.overflow = "hidden";
 }
 function closeExpenseSheet() { $("expenseSheet").hidden = true; document.body.style.overflow = ""; editingExpenseId = null; }
@@ -931,6 +1006,7 @@ $("addExpenseBtn").onclick = async () => {
     reimbursed: editingExpenseId ? !!(expenses.find(x => x.id === editingExpenseId)?.reimbursed)
       && !reimbursements.some(r => r.expenseId === editingExpenseId) : false,
     split: $("expSplit").checked, splitParticipants, note: $("expNote").value.trim(),
+    receipt: validReceipt(expReceipt) ? expReceipt : null,
   };
   try {
     if (editingExpenseId) await updateDoc(subDoc("expenses", editingExpenseId), data);
