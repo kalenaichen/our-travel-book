@@ -67,6 +67,8 @@ h1{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;font-weight:900;font-
 .own-photos .hint{margin:4px 0 0;color:var(--ink2);font-size:15px;font-weight:700}
 .photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 2px}
 .photo-grid figure{margin:0}
+.photo-grid figure:last-child:nth-child(odd){grid-column:span 2}
+.photo-grid figure:last-child:nth-child(odd) img{aspect-ratio:16/9}
 .photo-grid a{display:block;border-radius:16px;overflow:hidden;border:var(--border);box-shadow:3px 3px 0 rgba(91,58,50,.85)}
 .photo-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .photo-grid figcaption{text-align:center;font-size:15px;color:var(--ink2);padding:6px 2px 0;line-height:1.5;font-weight:700}
@@ -150,13 +152,18 @@ const DAYS=[
    {cat:"spot",label:"🌊 景點",name:"天使之路",note:"退潮才浮現的沙洲小路，傳說與心愛的人一起走過能實現心願。"},
    {cat:"move",label:"⛴️ 交通",name:"渡輪 土庄 → 高松",note:"傍晚搭渡輪返回高松。"}]},
  {date:"8/29",week:"週六",icon:"♨️",title:"金刀比羅宮・道後溫泉",
-  photo:"../assets/photos/shikoku-d4-dogo.jpg?v=20261215-photo",credit:"道後溫泉本館｜照片：Wikimedia Commons",ownPhotos:[],
+  photo:"../assets/photos/shikoku-d4-dogo.jpg?v=20261215-photo",credit:"道後溫泉本館｜照片：Wikimedia Commons",ownPhotos:[
+   {src:"../assets/photos/shikoku-0829-kotohiragu.jpg?v=20261216b",caption:"金刀比羅宮御本宮"},
+   {src:"../assets/photos/shikoku-0829-kotohiragu-group.jpg?v=20261216b",caption:"金刀比羅宮合照"},
+   {src:"../assets/photos/shikoku-0829-dogo-honkan.jpg?v=20261216b",caption:"道後溫泉本館"},
+   {src:"../assets/photos/shikoku-0829-dogo-clock.jpg?v=20261216b",caption:"道後溫泉少爺機關鐘"},
+   {src:"../assets/photos/shikoku-0829-kotohiragu-torii.jpg?v=20261216b",caption:"金刀比羅宮鳥居"}],
   stops:[
    {cat:"spot",label:"⛩️ 景點",name:"金刀比羅宮",note:"一生必訪一次，爬 785 階石階到本宮，表參道商店街一路熱鬧。"},
    {cat:"shop",label:"🛍️ 購物",name:"免稅店",note:"採買伴手禮時間。"},
    {cat:"spot",label:"♨️ 景點",name:"道後溫泉街散策",note:"三千年古湯，《神隱少女》油屋取材地，還有少爺音樂鐘。"}]},
  {date:"8/30",week:"週日",icon:"✈️",title:"松山返台",
-  photo:"../assets/photos/shikoku-d5-matsuyama-airport.jpg?v=20261215-photo",credit:"松山空港｜照片：Wikimedia Commons",ownPhotos:[],
+  photo:"../assets/photos/shikoku-d5-matsuyama-airport.jpg?v=20261215-photo",credit:"松山空港｜照片：Wikimedia Commons",ownPhotos:[],hideOwnPhotos:true,
   stops:[
    {cat:"move",label:"✈️ 交通",name:"松山空港 → 桃園機場",note:"帶著四國的回憶回家，結束五天員工旅遊。"}]}
 ];
@@ -179,14 +186,14 @@ function render(){
         <h3>${s.name}</h3><p>${s.note}</p></div>
       </div>`).join("")}
     </div>
-    <section class="own-photos" aria-label="我們的照片">
+    ${d.hideOwnPhotos?"":`<section class="own-photos" aria-label="我們的照片">
       <h2>📷 我們的照片</h2>
-      <p class="hint">${d.date} 這天可以放 2–4 張我們的旅遊照片</p>
+      <p class="hint">${d.date} 我們的旅遊照片</p>
       <div class="photo-grid">${(d.ownPhotos&&d.ownPhotos.length)
         ? d.ownPhotos.map(ph=>`<figure><a href="${ph.src}"><img src="${ph.src}" alt="${ph.caption||"我們的照片"}" loading="lazy"></a>${ph.caption?`<figcaption>${ph.caption}</figcaption>`:""}</figure>`).join("")
         : Array.from({length:4},()=>`<div class="photo-slot"><span class="cam">📷</span><span>照片待補</span></div>`).join("")}
       </div>
-    </section>`;
+    </section>`}`;
   document.getElementById("prev").disabled=cur===0;
   document.getElementById("next").disabled=cur===DAYS.length-1;
   datesEl.querySelectorAll(".date").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render();});
