@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebas
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, collection, query, where, getDocs, addDoc, doc, setDoc, updateDoc, deleteDoc, serverTimestamp, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { normaliseExpense, effectiveAmount, computeCurrencyPool, computeNonFund, currenciesInPlay, pendingCardExpenses, fundWallet, ledgerFingerprint, reimbursedFor, splitShares } from "./ledger-math.js?v=20261216l";
+import { normaliseExpense, effectiveAmount, computeCurrencyPool, computeNonFund, currenciesInPlay, pendingCardExpenses, fundWallet, ledgerFingerprint, reimbursedFor, splitShares } from "./ledger-math.js?v=20261216n2";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
