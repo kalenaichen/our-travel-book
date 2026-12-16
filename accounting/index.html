@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>旅伴記帳｜小姐姐愛旅遊</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261216g"><style>
+<link rel="stylesheet" href="../assets/style.css?v=20261216h"><style>
 :root{--bg:#fdf8ee;--surface:#fffdf7;--alt:#f7ecd9;--text:#4a3f35;--dim:#8a7a68;--border:#eadfc8;--accent:#5b8c5a;--wood:#c8a87e;--woodsoft:#f0e2cb;--sakura:#e8a2b4;--sakurasoft:#fbe9ee;--sky:#7fb3c8;--skysoft:#e3f0f5;--sun:#e9b44c;--sunsoft:#fdf0d3;--mint:#8fc1a9;--mintsoft:#e6f3ec;--danger:#c96f5a;--dangersoft:#fbeae4;--muted:#8a7a68;--line:#eadfc8;--paper:#fffdf7;--ink:#4a3f35}
 *{box-sizing:border-box}html{font-size:16px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Maru Gothic ProN","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:24px}
 a{color:#7d5f38}.wrap{max-width:1024px;margin:auto;padding:16px 16px 112px}
@@ -114,6 +114,39 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:500;color:var(--dim);f
 .methodcap{border:1px solid var(--border);background:var(--surface);color:var(--dim);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;line-height:20px;cursor:pointer;min-height:40px}
 .methodcap.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .sheetsave{display:flex;width:100%;padding:14px 20px}
+
+.tag,.pill,.catpill,.srcpill{white-space:nowrap}
+.member .top>div{min-width:0}.member .nm{white-space:nowrap}
+.expcard .hd>div{min-width:0}.expcard .ttl{overflow-wrap:anywhere}
+.fundactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.softbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:0;border-radius:999px;background:var(--woodsoft);color:var(--text);text-decoration:none;font:inherit;font-size:16px;line-height:24px;font-weight:500;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.softbtn:disabled,.greenpill:disabled{opacity:.55}
+.sectiontitle{margin:20px 0 12px}
+.paidgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.paidgrid{grid-template-columns:1fr 1fr}}
+.paidcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px 16px;box-shadow:0 2px 10px rgba(200,168,126,.12);display:flex;align-items:center;gap:12px}
+.paidcard .main{flex:1;min-width:0}
+.paidcard .nmrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.paidcard .nm{font-size:16px;line-height:24px;font-weight:500;white-space:nowrap}
+.paidcard .nmrow .pill{margin-left:0}
+.paidcard .sub{color:var(--dim);font-size:14px;line-height:20px;white-space:nowrap}
+.paidcard>.pill{margin-left:0;flex:0 0 auto}
+.listcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 2px 10px rgba(200,168,126,.12);overflow:hidden}
+.listrow{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.listrow:last-child{border-bottom:0}
+.listrow .main{flex:1;min-width:0}
+.listrow .ttl{font-size:16px;line-height:24px;font-weight:500;overflow-wrap:anywhere}
+.listrow .ttl .dim{color:var(--dim);font-weight:400}
+.listrow .sub{color:var(--dim);font-size:14px;line-height:20px;overflow-wrap:anywhere}
+.listrow .amt{font-weight:600;white-space:nowrap}
+.listrow .amt.plus{color:#3d7a5c}
+.iconbtn{width:40px;height:40px;flex:0 0 40px;border:0;background:none;color:var(--dim);font-size:16px;line-height:24px;cursor:pointer;border-radius:999px;padding:0}
+.iconbtn:hover{background:var(--alt)}
+.inlist{margin-top:12px}
+.inlist .listrow{padding:12px 0}
+.creditbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.creditbig .note{color:var(--dim);font-size:14px;line-height:20px}
+.infobox{background:var(--skysoft);border-radius:16px;padding:12px 16px;margin-top:16px;font-size:14px;line-height:24px;color:#3d6e84}
 footer{text-align:center;color:var(--dim);font-size:12px;line-height:16px;padding:10px 16px 44px}
 #expenseTitle{font-size:24px;line-height:32px}#participants{font-size:14px;line-height:20px;color:var(--dim)}
 </style></head>
@@ -162,9 +195,8 @@ footer{text-align:center;color:var(--dim);font-size:12px;line-height:16px;paddin
 </div></div>
 
 <div class="tabpane" id="pane-wallet"><div class="panecard"><div id="walletBox"><div id="walletMsg"></div><div id="wallet"></div>
-<p><button class="greenpill" id="openContribBtn">＋ 登記繳款／補收</button></p>
 <div id="conMsg"></div>
-<h3>繳款紀錄</h3><div id="contribList"></div></div>
+<h3 class="sectiontitle">繳款紀錄</h3><div id="contribList"></div></div>
 
 </div></div>
 
@@ -231,5 +263,19 @@ footer{text-align:center;color:var(--dim);font-size:12px;line-height:16px;paddin
 <div id="conSheetMsg"></div>
 <button class="greenpill sheetsave" id="addContribBtn">登記繳款</button>
 </div></div>
+
+<div class="sheetmask" id="reimburseSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="償還代墊">
+<div class="hd"><h3>償還代墊</h3><button class="sheetx" id="closeReimburseBtn" aria-label="關閉">✕</button></div>
+<p class="intro" style="margin:0">用現金公費還給先代墊的人。按「償還」後，這筆會從現金公費餘額扣除。</p>
+<div id="reimburseList"></div><div id="reimburseMsg"></div>
+</div></div>
+<div class="sheetmask" id="cashCheckSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="核對實際現金">
+<div class="hd"><h3>核對實際現金</h3><button class="sheetx" id="closeCashCheckBtn" aria-label="關閉">✕</button></div>
+<p class="intro" id="cashCheckBook" style="margin:0"></p>
+<label>實際數到的現金</label><input id="cashCheckActual" type="number" min="0" step="any" inputmode="decimal">
+<label>備註（可空）</label><input id="cashCheckNote">
+<div id="cashCheckMsg"></div>
+<button class="greenpill sheetsave" id="saveCashCheckBtn">登記核對</button>
+</div></div>
 <footer>Our Travel Book · 帳目只對該旅程參與者開放</footer>
-<script type="module" src="../assets/accounting.js?v=20261216g"></script></body></html>
+<script type="module" src="../assets/accounting.js?v=20261216h"></script></body></html>
