@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>旅伴記帳｜小姐姐愛旅遊</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261216d"><style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261216e"><style>
 input,select{max-width:100%;min-width:0}.row>div{min-width:0}input[type="date"]{-webkit-appearance:none;appearance:none;text-align:left}
 .email-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2px;border-bottom:2px dashed var(--line)}
 .email-row:last-child{border-bottom:0}.email-row .em{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
@@ -51,6 +51,75 @@ body{background:#fdf8ee}
 .chip.on{background:#5b8c5a;border-color:#5b8c5a}
 .tabs{top:64px;background:#fdf8ee}
 .grouptitle{margin:22px 0 4px}
+
+/* Space pixel polish 2026-12-16 */
+:root{--green:#5b8c5a;--cream2:#fdf8ee;--card2:#fffdf7;--line2:#eadfc8;--mut:#8a7a68;--ink2:#3d3428}
+body{background:var(--cream2)!important;font-size:17px}
+.wrap{max-width:760px;padding:14px 16px 56px}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Noto Sans TC",serif;color:var(--ink2)}
+#expenseCard{padding:6px 0;background:transparent}
+#expenseTitle{font-size:26px;margin:4px 0 2px}
+#participants{font-size:14px}
+.tabbar{margin:12px -16px 0;padding:10px 16px;gap:10px}
+.tabbtn{border:1.5px solid var(--line2);padding:13px 24px;font-size:19px;font-weight:500;color:#7d6f5f;box-shadow:0 2px 8px rgba(120,90,50,.05)}
+.tabbtn.on{font-weight:700;box-shadow:0 4px 12px rgba(91,140,90,.35)}
+.panecard{background:transparent;border:0;box-shadow:none;padding:8px 0;margin-top:6px}
+.panehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 8px}
+.panehead h3{font-size:27px;margin:0;font-weight:700}
+.panehead .cnt{font-family:"Noto Serif TC",serif;font-size:20px;color:var(--mut);font-weight:400}
+.greenpill{background:var(--green)!important;color:#fff!important;border:0;border-radius:999px;padding:14px 28px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(91,140,90,.3);white-space:nowrap}
+.intro{color:var(--mut);font-size:17px;line-height:1.7;margin:6px 0 16px}
+.membergrid{grid-template-columns:1fr;gap:14px;margin-top:0}
+@media(min-width:640px){.membergrid{grid-template-columns:1fr 1fr}}
+.member{background:var(--card2);border:1.5px solid var(--line2);border-radius:22px;padding:20px 20px 14px;box-shadow:0 4px 14px rgba(120,90,50,.05)}
+.member .top{display:flex;gap:16px;align-items:flex-start}
+.avatar{width:58px;height:58px;flex:0 0 58px;font-size:25px;font-weight:700}
+.av0{background:#dff0e2;color:#3d7a4a}.av1{background:#fbe3ee;color:#b04a72}.av2{background:#e0eefb;color:#3d6b9a}.av3{background:#fdf0d3;color:#9a741f}.av4{background:#e8e4f7;color:#63549e}
+.member .nm{font-size:22px;font-weight:500;margin:0;display:inline}
+.member .sub{color:var(--mut);font-size:17px;line-height:1.65;margin-top:4px}
+.pill{border:0!important;font-size:15px;padding:3px 14px;vertical-align:3px;margin-left:8px}
+.pill.p{background:#fbe3ee;color:#b04a72}.pill.y{background:#fdf0d3;color:#9a741f}.pill.b{background:#e0eefb;color:#3d6b9a}.pill.g{background:#dff0e2;color:#3d7a4a}
+.dashdiv{border-top:1.5px dashed var(--line2);margin:14px 0 6px}
+.textbtns{display:flex;gap:8px;flex-wrap:wrap}
+.textbtn{background:none;border:0;font:inherit;font-size:18px;color:#7d6f5f;cursor:pointer;padding:8px 14px 8px 2px}
+.textbtn.danger{color:#b04a3a;font-weight:700}
+.fundcard{background:var(--card2);background-image:radial-gradient(#eee3cd 1.6px,transparent 1.7px);background-size:26px 26px;border:1.5px solid var(--line2);border-radius:24px;padding:24px 22px;margin-top:14px;box-shadow:0 4px 14px rgba(120,90,50,.05)}
+.fundcard .lb{color:var(--mut);font-size:18px}
+.bigbal{font-family:"Noto Serif TC",serif;font-size:58px;font-weight:700;line-height:1.25;color:var(--ink2)}
+.bigbal.neg{color:#b3371f}
+.stat3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}
+.stat3>div{background:#f7ecd9;border-radius:18px;padding:14px 10px;text-align:center}
+.stat3 .k{color:var(--mut);font-size:15px;line-height:1.45}
+.stat3 .v{font-size:21px;font-weight:700;margin-top:4px;white-space:nowrap}
+@media(max-width:420px){.stat3 .v{font-size:18px}.bigbal{font-size:50px}}
+.formulabox{background:#f7ecd9;border-radius:18px;padding:18px 20px;font-size:18px;line-height:1.75}
+.formulabox .note{color:var(--mut);margin-top:10px}
+.topupbox{background:#e2f0e4;border-radius:18px;padding:18px 20px;margin-top:16px;font-size:18px;line-height:1.75}
+.topupbox.warnbox{background:#fdf0d3}
+.topupbox .hd{font-weight:700}.topupbox .ok{color:#3d7a4a;font-weight:500;margin-left:14px}
+.searchbox{width:100%;border:1.5px solid var(--line2);border-radius:18px;padding:16px 20px;font-size:19px;background:#fffdf7}
+.chiprow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.fchip{border:1.5px solid var(--line2);background:#fffdf7;color:#7d6f5f;border-radius:999px;padding:11px 22px;font:inherit;font-size:18px;cursor:pointer}
+.fchip.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.expcard{background:var(--card2);border:1.5px solid var(--line2);border-radius:22px;padding:20px 20px 12px;margin-top:16px;box-shadow:0 4px 14px rgba(120,90,50,.05)}
+.expcard .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.expcard .ttl{font-size:22px;font-weight:500}
+.expcard .amt{font-family:"Noto Serif TC",serif;font-size:27px;font-weight:700;white-space:nowrap}
+.catpill{display:inline-block;background:#e0eefb;color:#3d6b9a;border-radius:999px;padding:2px 14px;font-size:15px;margin-left:8px;vertical-align:3px}
+.srcpill{display:inline-block;background:#fdf0d3;color:#9a741f;border-radius:999px;padding:3px 16px;font-size:16px;margin-top:10px}
+.srcpill.green{background:#dff0e2;color:#3d7a4a}.srcpill.pink{background:#fbe3ee;color:#b04a72}.srcpill.red{background:#fbe0d8;color:#b04a3a}
+.expcard .det{color:var(--mut);font-size:17px;line-height:1.7;margin-top:8px}
+.expcard .textbtns{justify-content:flex-end}
+.csvrow{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.csvpill{background:#f3e7d0;border:0;border-radius:999px;padding:13px 26px;font:inherit;font-size:19px;color:var(--ink2);cursor:pointer}
+.alertpink{background:#fbe9e2;border-radius:22px;padding:22px;margin-top:16px;color:#a03d2a;font-size:18px;line-height:1.75}
+.alertpink .hd{font-size:23px;font-weight:700;line-height:1.5}
+.settlecard{background:var(--card2);border:1.5px solid var(--line2);border-radius:22px;padding:22px;margin-top:16px}
+.settlecard h4{font-family:"Noto Serif TC",serif;font-size:25px;margin:0 0 12px}
+.wrow{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:18px}
+.wrow.total{border-top:1.5px dashed var(--line2);font-weight:700;margin-top:6px;padding-top:12px}
+.sheetcard{background:var(--card2);border:1.5px solid var(--line2);border-radius:22px;padding:20px;margin-top:14px}
+.btn{background:var(--green)}
 </style></head>
 <body><div class="wrap">
 <nav class="topnav"><a href="../">🏠 首頁</a><a href="../japan-2027/">🇯🇵 日本行程</a></nav>
@@ -83,6 +152,11 @@ body{background:#fdf8ee}
 <div class="tabpane on" id="pane-overview"><div id="overview"></div></div>
 
 <div class="tabpane" id="pane-members"><div id="members"></div>
+<div class="sheetcard" id="memberForm" hidden><h3 id="memberFormTitle">新增人員</h3>
+<label>姓名</label><input id="memName" autocomplete="off">
+<label>分攤比例</label><select id="memWeight"><option value="1">1（成人）</option><option value="0.5">0.5（兒童半份）</option><option value="0">0（兒童不分攤）</option></select>
+<label>備註（可空）</label><input id="memNote">
+<p><button class="greenpill" id="saveMemberBtn">儲存</button> <button class="btn secondary" id="cancelMemberBtn">取消</button></p><div id="memMsg"></div></div>
 <div class="panecard"><div id="adminBox" hidden><h3>👥 旅伴登入 email（管理員）</h3>
 <p class="muted">把旅伴登入用的 email 加進來，他們用這個 email 登入後，只會看得到這一趟的帳本。沒有 Google 帳號的旅伴，可以在登入頁用同一個 email 註冊。</p>
 <div id="emailList"></div>
@@ -91,7 +165,7 @@ body{background:#fdf8ee}
 
 </div></div>
 
-<div class="tabpane" id="pane-wallet"><div class="panecard"><div id="walletBox"><h3>👛 公費錢包</h3><div id="walletMsg"></div><div id="wallet"></div>
+<div class="tabpane" id="pane-wallet"><div class="panecard"><div id="walletBox"><div id="walletMsg"></div><div id="wallet"></div>
 <h3 id="contribFormTitle">登記公費繳款</h3>
 <div class="row"><div><label>繳款人</label><select id="conPayer"></select></div>
 <div><label>日期</label><input id="conDate" type="date"></div></div>
@@ -105,7 +179,11 @@ body{background:#fdf8ee}
 
 </div></div>
 
-<div class="tabpane" id="pane-expenses"><div class="panecard"><div id="expenseBox"><button class="btn bigadd" id="bigAddBtn">＋ 記一筆</button><h3 id="expenseFormTitle">新增費用</h3>
+<div class="tabpane" id="pane-expenses"><div class="panecard"><div id="expenseBox"><div class="panehead"><h3>費用帳本 <span class="cnt" id="expCount"></span></h3><button class="greenpill" id="bigAddBtn">＋ 記一筆</button></div>
+<div id="expAlerts"></div>
+<input class="searchbox" id="fltSearch2" placeholder="🔍 搜尋費用名稱…">
+<div class="chiprow" id="fltCatChips"></div><div class="chiprow" id="fltSrcChips"></div><div class="chiprow" id="fltMethodChips"></div>
+<div id="expenseFormWrap" hidden><h3 id="expenseFormTitle">新增費用</h3>
 <div class="row"><div><label>日期</label><input id="expDate" type="date"></div>
 <div><label>類別</label><select id="expCategory"><option>公費</option><option>住宿</option><option>交通</option><option>其他</option></select></div></div>
 <label>項目</label><input id="expTitle" placeholder="例如：午餐、計程車、門票">
@@ -126,22 +204,21 @@ body{background:#fdf8ee}
 <label>備註（可空）</label><input id="expNote">
 <p><button class="btn" id="addExpenseBtn">＋ 新增這筆費用</button><button class="btn secondary" id="cancelExpenseEditBtn" hidden>取消編輯</button></p>
 <div id="expMsg"></div>
-<h3>費用列表</h3>
-<div class="row"><div><label>付款方式</label><select id="fltMethod"><option value="">全部方式</option><option>現金</option><option>信用卡</option><option>轉帳</option></select></div>
-<div><label>類別</label><select id="fltCategory"><option value="">全部類別</option><option>公費</option><option>住宿</option><option>交通</option><option>其他</option><option>餐飲</option><option>門票體驗</option><option>購物</option></select></div></div>
-<div class="row"><div><label>來源</label><select id="fltSource"><option value="">全部來源</option><option value="fund">公費支出</option><option value="advance">個人代墊（公費負擔）</option><option value="personal">個人支出分攤</option></select></div>
-<div><label>搜尋</label><input id="fltSearch" placeholder="項目／付款人／備註"></div></div>
-<p><button class="btn secondary small" id="fltClear">清除篩選</button> <span id="fltCount" class="muted"></span></p>
+</div><div id="fltCount" class="muted" style="margin-top:12px"></div>
+<div hidden><select id="fltMethod"><option value="">全部方式</option><option>現金</option><option>信用卡</option><option>轉帳</option></select>
+<select id="fltCategory"><option value="">全部類別</option><option>公費</option><option>住宿</option><option>交通</option><option>其他</option></select>
+<select id="fltSource"><option value="">全部來源</option><option value="fund">公費支出</option><option value="advance">個人代墊（公費負擔）</option><option value="personal">個人支出分攤</option></select>
+<input id="fltSearch"><button id="fltClear"></button></div>
 <div id="expenseList"></div></div>
 
 </div></div>
 
-<div class="tabpane" id="pane-settlement"><div class="panecard"><div id="settleBox"><h3>⚖️ 結算中心</h3><div id="settleMsg"></div><div id="settlement"></div></div>
+<div class="tabpane" id="pane-settlement"><div class="panecard"><div id="settleBox"><div class="panehead"><h3>結算中心</h3></div><div id="settleMsg"></div><div id="settlement"></div></div>
 
-<p><button class="btn secondary small" id="csvExpensesBtn">⬇ 匯出費用 CSV</button><button class="btn secondary small" id="csvContribBtn">⬇ 匯出公費 CSV</button><button class="btn secondary small" id="csvSettleBtn">⬇ 匯出結算 CSV</button></p>
+<div class="csvrow"><button class="csvpill" id="csvExpensesBtn">⬇ 費用 CSV</button><button class="csvpill" id="csvContribBtn">⬇ 公費 CSV</button><button class="csvpill" id="csvSettleBtn">⬇ 結算 CSV</button></div>
 </div></div>
 
 <div class="tabpane" id="pane-clearings"><div class="panecard"><h3>🧾 清帳紀錄</h3><div id="clearingMsg"></div><div id="clearingList"></div></div></div>
 </section>
 </div><footer>Our Travel Book · 帳目只對該旅程參與者開放</footer>
-<script type="module" src="../assets/accounting.js?v=20261216d"></script></body></html>
+<script type="module" src="../assets/accounting.js?v=20261216e"></script></body></html>
