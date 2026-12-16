@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行程版型預覽｜小姐姐愛旅遊</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:1.65;color:#3d3226;background:#f3ede2}
+img{max-width:100%;display:block}
+.switcher{position:sticky;top:0;z-index:50;background:#fffdf7;border-bottom:2px solid #eadfc8;padding:10px 12px}
+.switcher h1{font-size:17px;margin-bottom:8px}
+.switcher .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.switcher button{flex:0 0 auto;border:2px solid #d8c9a8;background:#fff;border-radius:999px;padding:8px 16px;font-size:16px;font-family:inherit;cursor:pointer;color:#6b5b45}
+.switcher button.on{background:#5b8c5a;border-color:#5b8c5a;color:#fff;font-weight:700}
+.note{max-width:760px;margin:14px auto 0;padding:0 16px;color:#8a7a68;font-size:15px}
+.tpl{display:none;max-width:760px;margin:0 auto;padding:18px 14px 70px}
+.tpl.on{display:block}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drive{0%{transform:translateX(0)}50%{transform:translateX(10px)}100%{transform:translateX(0)}}
+.floaty{display:inline-block;animation:floaty 3s ease-in-out infinite}
+.sway{display:inline-block;animation:sway 2.6s ease-in-out infinite}
+.drive{display:inline-block;animation:drive 3.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.floaty,.sway,.drive{animation:none}}
+
+/* ===== A 手帳風 ===== */
+.tA{background:#fdf6e9;background-image:linear-gradient(#f3e5c8 1px,transparent 1px),linear-gradient(90deg,#f3e5c8 1px,transparent 1px);background-size:26px 26px;border-radius:24px}
+.tA .head{text-align:center;padding:8px 0 4px}
+.tA .dogs{width:92px;margin:0 auto}
+.tA h2{font-size:30px;color:#c8503f;letter-spacing:2px}
+.tA .dates{color:#8a7a68}
+.tA .route{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.tA .route span{background:#fff;border:2px solid #e8a2b4;color:#a34a63;border-radius:999px;padding:2px 12px;font-size:15px}
+.tA .daycards{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px}
+.tA .dc{flex:0 0 auto;background:#fff;border:2.5px solid #3d3226;border-radius:14px;box-shadow:3px 3px 0 #e8a2b4;padding:8px 14px;text-align:center;font-size:15px}
+.tA .dc b{display:block;font-size:17px}
+.tA .dc.sel{background:#c8503f;color:#fff;box-shadow:3px 3px 0 #3d3226}
+.tA .card{background:#fffdf7;border:2.5px solid #3d3226;border-radius:18px;box-shadow:4px 4px 0 #f0e2cb;padding:16px;margin:14px 0}
+.tA .card h3{font-size:20px;margin-bottom:6px}
+.tA .photo{border-radius:12px;margin:8px 0}
+.tA .tl{border-left:3px dashed #c8a87e;margin:10px 0 0 8px;padding-left:18px}
+.tA .tl div{position:relative;padding:7px 0}
+.tA .tl div::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:#e9b44c;border:2.5px solid #3d3226}
+.tA .time{font-weight:700;color:#c8503f}
+.tA .tag{display:inline-block;background:#e6f3ec;color:#3d7a5c;border-radius:999px;padding:0 10px;font-size:14px;margin-left:6px}
+.tA .stay{background:#fbe9ee;border-radius:12px;padding:8px 12px;margin-top:10px}
+
+/* ===== B 護照蓋章風 ===== */
+.tB{background:#f4ead3;border-radius:10px;color:#2e3a52}
+.tB .cover{background:#26365c;color:#e8d9ae;border-radius:10px;padding:26px 20px;text-align:center;border:3px double #c8a87e}
+.tB .cover .emblem{font-size:40px}
+.tB .cover h2{font-family:Georgia,"Songti TC",serif;font-size:30px;letter-spacing:6px;margin:6px 0}
+.tB .cover p{letter-spacing:3px;font-size:15px}
+.tB .stamp{display:inline-block;border:3px solid #b03a2e;color:#b03a2e;border-radius:50%;width:104px;height:104px;line-height:1.35;padding-top:24px;text-align:center;transform:rotate(-10deg);font-weight:700;font-size:15px;opacity:.88;margin:14px 6px;background:rgba(255,255,255,.35)}
+.tB .stamp.blue{border-color:#2e5f8a;color:#2e5f8a;transform:rotate(7deg)}
+.tB .stamp.green{border-color:#3d7a5c;color:#3d7a5c;transform:rotate(-5deg)}
+.tB .stamps{text-align:center}
+.tB .ticket{background:#fffdf4;border:2px solid #c8a87e;border-radius:12px;margin:16px 0;position:relative;overflow:hidden}
+.tB .ticket::before,.tB .ticket::after{content:"";position:absolute;width:24px;height:24px;background:#f4ead3;border:2px solid #c8a87e;border-radius:50%;top:52px}
+.tB .ticket::before{left:-14px}.tB .ticket::after{right:-14px}
+.tB .ticket .th{border-bottom:2px dashed #c8a87e;padding:12px 18px;display:flex;justify-content:space-between;align-items:baseline}
+.tB .ticket h3{font-family:Georgia,"Songti TC",serif;font-size:21px}
+.tB .ticket .no{color:#b03a2e;font-weight:700;letter-spacing:2px}
+.tB .ticket .tb{padding:12px 18px}
+.tB .ticket .tb div{padding:5px 0;border-bottom:1px dotted #e0d2ae}
+.tB .ticket .tb div:last-child{border-bottom:none}
+.tB .time{font-family:Georgia,serif;font-weight:700;color:#26365c}
+.tB .stay{color:#6b5b45}
+.tB .summary{background:#26365c;color:#f4ead3;border-radius:12px;padding:16px 18px;margin-top:18px}
+.tB .summary h3{color:#e8d9ae;letter-spacing:3px;margin-bottom:6px}
+
+/* ===== C 雜誌編輯風 ===== */
+.tC{background:#fff;color:#222}
+.tC .kicker{letter-spacing:5px;font-size:14px;color:#999;text-transform:uppercase}
+.tC h2{font-family:Georgia,"Songti TC","PMingLiU",serif;font-size:44px;line-height:1.2;font-weight:700;margin:8px 0}
+.tC .dek{font-size:18px;color:#555;border-top:3px solid #222;border-bottom:1px solid #ddd;padding:12px 0}
+.tC .hero{margin:18px 0 6px}
+.tC .cap{font-size:14px;color:#888;margin-bottom:20px}
+.tC .day{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:22px 0;border-top:1px solid #e5e5e5}
+.tC .num{font-family:Georgia,serif;font-size:46px;line-height:1;color:#c8503f}
+.tC .day h3{font-family:Georgia,"Songti TC",serif;font-size:24px;margin-bottom:4px}
+.tC .day .d{color:#999;font-size:15px;margin-bottom:8px}
+.tC .day p{padding:3px 0;color:#333}
+.tC .time{font-family:Georgia,serif;font-weight:700}
+.tC .summary{background:#faf7f0;border-top:3px solid #222;padding:18px;margin-top:10px}
+.tC .summary h3{font-family:Georgia,"Songti TC",serif;font-size:22px;margin-bottom:8px}
+.tC .summary li{list-style:none;padding:4px 0;border-bottom:1px solid #eee}
+
+/* ===== D 明信片風 ===== */
+.tD{background:#f7e8d8}
+.tD .post{background:#fffdf8;border-radius:6px;box-shadow:0 6px 22px rgba(120,80,40,.18);padding:20px;margin:18px 0;position:relative;border:1px solid #ecd9bd}
+.tD .post::before{content:"";position:absolute;inset:8px;border:2px dashed #e8c9a0;border-radius:4px;pointer-events:none}
+.tD .stampbox{position:absolute;top:16px;right:16px;width:74px;border:2px dashed #c8a87e;padding:4px;background:#fff;transform:rotate(3deg)}
+.tD .stampbox img{height:58px;width:100%;object-fit:cover}
+.tD .stampbox span{display:block;text-align:center;font-size:12px;color:#a34a63}
+.tD h2{font-family:"Segoe Script","Bradley Hand","PingFang TC",cursive;font-size:32px;color:#b06a3b;padding-right:90px}
+.tD h3{font-family:"Segoe Script","Bradley Hand","PingFang TC",cursive;font-size:25px;color:#b06a3b;padding-right:90px}
+.tD .dates{color:#8a7a68}
+.tD .polaroid{background:#fff;padding:10px 10px 34px;box-shadow:0 4px 14px rgba(0,0,0,.16);transform:rotate(-2deg);margin:16px auto;max-width:420px;position:relative}
+.tD .polaroid img{height:220px;width:100%;object-fit:cover}
+.tD .polaroid figcaption{position:absolute;bottom:6px;left:0;right:0;text-align:center;color:#6b5b45;font-size:15px}
+.tD .polaroid.r{transform:rotate(2deg)}
+.tD .lines div{padding:6px 2px;border-bottom:1px solid #f0dfc2}
+.tD .time{font-weight:700;color:#c8503f}
+.tD .stay{color:#3d7a5c}
+
+/* ===== E 地圖路線風 ===== */
+.tE{background:#eef6f2;color:#23403a}
+.tE .map{background:linear-gradient(160deg,#dff0e6,#cfe8f2);border:2px solid #9fc6b5;border-radius:20px;padding:18px 14px;margin-bottom:16px}
+.tE h2{font-size:28px;text-align:center}
+.tE .dates{text-align:center;color:#5b7a70}
+.tE .routeline{display:flex;align-items:flex-start;justify-content:space-between;margin:22px 4px 6px;position:relative}
+.tE .routeline::before{content:"";position:absolute;left:6%;right:6%;top:11px;border-top:4px dotted #3d8a6d}
+.tE .stop{position:relative;text-align:center;flex:1;font-size:14px}
+.tE .stop i{display:block;width:22px;height:22px;margin:0 auto 5px;background:#fff;border:4px solid #c8503f;border-radius:50%;position:relative;z-index:1}
+.tE .stop.big i{width:28px;height:28px;border-color:#26365c;margin-top:-3px}
+.tE .station{display:flex;gap:14px;margin:0 2px}
+.tE .rail{display:flex;flex-direction:column;align-items:center}
+.tE .rail i{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #3d8a6d;flex:0 0 auto;margin-top:18px}
+.tE .rail::after{content:"";width:4px;flex:1;background:repeating-linear-gradient(#3d8a6d 0 8px,transparent 8px 16px)}
+.tE .scard{flex:1;background:#fff;border:2px solid #cfe3d8;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 3px 10px rgba(35,64,58,.08)}
+.tE .scard h3{font-size:20px}
+.tE .scard .d{color:#5b7a70;font-size:15px;margin-bottom:6px}
+.tE .scard div{padding:4px 0}
+.tE .time{display:inline-block;background:#23403a;color:#fff;border-radius:6px;padding:0 8px;font-weight:700;margin-right:6px;font-size:15px}
+.tE .stay{background:#e6f3ec;border-radius:10px;padding:6px 10px;margin-top:8px}
+.tE .summary{background:#23403a;color:#eef6f2;border-radius:16px;padding:16px 18px;margin-top:16px}
+.tE .summary h3{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="switcher">
+<h1>🗂️ 行程版型預覽（同一份日本行程，換五種長相）</h1>
+<div class="row" id="tabs">
+<button data-t="A" class="on">A 手帳風</button>
+<button data-t="B">B 護照蓋章風</button>
+<button data-t="C">C 雜誌編輯風</button>
+<button data-t="D">D 明信片風</button>
+<button data-t="E">E 地圖路線風</button>
+</div>
+</div>
+<p class="note">範例內容：日本北陸・東京 2027/1/31–2/7，只放前三天示意。點上面切換，每種都可以往下滑看完整範例。喜歡哪種，以後每趟行程可以挑不同版型。</p>
+
+<!-- A -->
+<section class="tpl tA on" id="tpl-A">
+<div class="head">
+<img class="dogs sway" src="../assets/photos/gubao-dogs.webp" alt="咕寶小狗">
+<h2><span class="floaty">✈️</span> 日本北陸・東京</h2>
+<p class="dates">2027.1.31 – 2.7　8大1小</p>
+<div class="route"><span>長野</span><span>→</span><span>界 ALPS</span><span>→</span><span>金澤</span><span>→</span><span>加賀溫泉</span><span>→</span><span>東京</span></div>
+<div class="daycards">
+<div class="dc sel"><b>DAY 1</b>1/31 日</div><div class="dc"><b>DAY 2</b>2/1 一</div><div class="dc"><b>DAY 3</b>2/2 二</div><div class="dc"><b>DAY 4</b>2/3 三</div><div class="dc"><b>DAY 5</b>2/4 四</div><div class="dc"><b>DAY 6</b>2/5 五</div><div class="dc"><b>DAY 7</b>2/6 六</div><div class="dc"><b>DAY 8</b>2/7 日</div>
+</div></div>
+<div class="card"><h3>🛬 DAY 1｜抵達日本・前往長野</h3>
+<img class="photo" src="../assets/photos/d1-nagano-station.jpg" alt="長野站">
+<div class="tl">
+<div><span class="time">12:10</span> 獅航 SL394 桃園出發<span class="tag">交通</span></div>
+<div><span class="time">16:20</span> 抵達成田機場</div>
+<div><span class="time">18:45</span> JR 成田 → 東京 → 長野 21:19<span class="tag">交通</span></div>
+</div><p class="stay">🏨 今晚住：HOTEL NEW NAGANO NEXT（不含早餐）</p></div>
+<div class="card"><h3>⛩️ DAY 2｜善光寺・入住界 ALPS</h3>
+<img class="photo" src="../assets/photos/d2-zenkoji.jpg" alt="善光寺">
+<div class="tl">
+<div><span class="time">09:00</span> 善光寺參拜、表參道逛逛<span class="tag">景點</span></div>
+<div><span class="time">13:15</span> 接駁車 長野站 → 界 ALPS 14:45</div>
+<div><span class="time">17:30</span> 溫泉旅館晚餐<span class="tag">餐廳</span></div>
+</div><p class="stay">🏨 今晚住：界 ALPS（含早晚餐）</p></div>
+<div class="card"><h3>🚄 DAY 3｜前往金澤・車站商圈</h3>
+<img class="photo" src="../assets/photos/d3-kanazawa-station.jpg" alt="金澤站鼓門">
+<div class="tl">
+<div><span class="time">11:15</span> 接駁車回長野站</div>
+<div><span class="time">13:55</span> Hakutaka 563 → 金澤 15:17<span class="tag">交通</span></div>
+<div><span class="time">下午</span> 金澤站商圈逛街、晚餐<span class="tag">購物</span></div>
+</div><p class="stay">🏨 今晚住：HOTEL VISTA KANAZAWA（連住2晚）</p></div>
+<div class="card"><h3><span class="drive">🧳</span> 航班與住宿總覽</h3>
+<p>✈️ 1/31 獅航 SL394 12:10–16:20｜2/7 SL395 17:20–20:25</p>
+<p>🏨 長野1晚 → 界 ALPS 1晚 → 金澤2晚 → 河鹿荘1晚 → 上野2晚</p>
+<p>🚄 JR 北陸拱型周遊券 7日，1/31 啟用</p></div>
+</section>
+
+<!-- B -->
+<section class="tpl tB" id="tpl-B">
+<div class="cover"><div class="emblem">🧭</div>
+<p>TRAVEL PASSPORT</p><h2>日本北陸・東京</h2>
+<p>2027.01.31 – 02.07　8大1小</p>
+<p style="margin-top:8px">長野 → 界 ALPS → 金澤 → 加賀溫泉 → 東京</p></div>
+<div class="stamps">
+<span class="stamp">長野<br>NAGANO<br>1/31</span>
+<span class="stamp blue">金澤<br>KANAZAWA<br>2/2</span>
+<span class="stamp green">東京<br>TOKYO<br>2/5</span>
+</div>
+<div class="ticket"><div class="th"><h3>DAY 1｜抵達日本・前往長野</h3><span class="no">No.0131</span></div>
+<div class="tb">
+<div><span class="time">12:10</span>　獅航 SL394 桃園 → 成田 16:20</div>
+<div><span class="time">18:45</span>　JR 成田 → 東京 → 長野 21:19</div>
+<div class="stay">🏨 HOTEL NEW NAGANO NEXT（不含早餐）</div>
+</div></div>
+<div class="ticket"><div class="th"><h3>DAY 2｜善光寺・入住界 ALPS</h3><span class="no">No.0201</span></div>
+<div class="tb">
+<div><span class="time">09:00</span>　善光寺參拜、表參道</div>
+<div><span class="time">13:15</span>　接駁車 長野站 → 界 ALPS</div>
+<div><span class="time">17:30</span>　溫泉旅館晚餐</div>
+<div class="stay">🏨 界 ALPS（含早晚餐）</div>
+</div></div>
+<div class="ticket"><div class="th"><h3>DAY 3｜前往金澤・車站商圈</h3><span class="no">No.0202</span></div>
+<div class="tb">
+<div><span class="time">11:15</span>　接駁車回長野站</div>
+<div><span class="time">13:55</span>　Hakutaka 563 → 金澤 15:17</div>
+<div><span class="time">下午</span>　金澤站商圈逛街、晚餐</div>
+<div class="stay">🏨 HOTEL VISTA KANAZAWA（連住2晚）</div>
+</div></div>
+<div class="summary"><h3>✈ 航班與住宿</h3>
+<p>1/31 SL394 12:10–16:20｜2/7 SL395 17:20–20:25</p>
+<p>長野 → 界 ALPS → 金澤2晚 → 河鹿荘 → 上野2晚</p>
+<p>JR 北陸拱型周遊券 7日</p></div>
+</section>
+
+<!-- C -->
+<section class="tpl tC" id="tpl-C">
+<p class="kicker">Winter Journey · Hokuriku, Japan</p>
+<h2>北陸冬日<br>八天七夜</h2>
+<p class="dek">從長野的善光寺出發，泡進大町與加賀的溫泉，穿過金澤的雪，最後回到東京。2027 年 1 月 31 日至 2 月 7 日，八大一小。</p>
+<img class="hero" src="../assets/photos/d5-kenrokuen.jpg" alt="兼六園冬景">
+<p class="cap">金澤・兼六園冬景。這趟的重點：溫泉、和服、雪。</p>
+<div class="day"><div class="num">1</div><div>
+<h3>抵達日本，前往長野</h3><p class="d">1月31日 星期日</p>
+<p><span class="time">12:10</span> 獅航 SL394 自桃園出發，16:20 抵達成田。</p>
+<p><span class="time">18:45</span> 搭 JR 經東京前往長野，21:19 抵達。</p>
+<p>夜宿 HOTEL NEW NAGANO NEXT。</p></div></div>
+<div class="day"><div class="num">2</div><div>
+<h3>善光寺與溫泉之夜</h3><p class="d">2月1日 星期一</p>
+<p><span class="time">09:00</span> 善光寺參拜，表參道慢慢逛。</p>
+<p><span class="time">13:15</span> 接駁車前往界 ALPS，17:30 旅館晚餐。</p>
+<p>夜宿界 ALPS，含早晚餐。</p></div></div>
+<div class="day"><div class="num">3</div><div>
+<h3>往金澤去</h3><p class="d">2月2日 星期二</p>
+<p><span class="time">13:55</span> Hakutaka 563，15:17 抵達金澤。</p>
+<p>下午車站商圈，夜宿 HOTEL VISTA KANAZAWA，連住兩晚。</p></div></div>
+<div class="summary"><h3>航班與住宿</h3>
+<ul>
+<li>去程 1/31 SL394 12:10–16:20</li>
+<li>回程 2/7 SL395 17:20–20:25</li>
+<li>住宿 長野 → 界 ALPS → 金澤 → 河鹿荘 → 上野</li>
+<li>交通 JR 北陸拱型周遊券 7日</li>
+</ul></div>
+</section>
+
+<!-- D -->
+<section class="tpl tD" id="tpl-D">
+<div class="post">
+<div class="stampbox"><img src="../assets/photos/d8-kaminarimon.jpg" alt="淺草寺雷門"><span>日本 ¥</span></div>
+<h2>日本北陸・東京 💌</h2>
+<p class="dates">2027.1.31 – 2.7　8大1小</p>
+<p>長野 → 界 ALPS → 金澤 → 加賀溫泉 → 東京</p>
+<figure class="polaroid"><img src="../assets/photos/d2-zenkoji.jpg" alt="善光寺"><figcaption>善光寺的冬天 ❄️</figcaption></figure>
+</div>
+<div class="post">
+<div class="stampbox"><img src="../assets/photos/d1-nagano-station.jpg" alt="長野站"><span>長野</span></div>
+<h3>Day 1｜出發囉</h3>
+<div class="lines">
+<div><span class="time">12:10</span> 獅航 SL394 桃園 → 成田 16:20</div>
+<div><span class="time">18:45</span> JR 經東京到長野 21:19</div>
+<div class="stay">🏨 HOTEL NEW NAGANO NEXT</div>
+</div></div>
+<div class="post">
+<div class="stampbox"><img src="../assets/photos/d6-kakusenkei.jpg" alt="鶴仙溪"><span>溫泉</span></div>
+<h3>Day 2｜善光寺＋泡湯</h3>
+<div class="lines">
+<div><span class="time">09:00</span> 善光寺、表參道</div>
+<div><span class="time">13:15</span> 接駁車去界 ALPS</div>
+<div><span class="time">17:30</span> 旅館晚餐</div>
+<div class="stay">🏨 界 ALPS（含早晚餐）</div>
+</div>
+<figure class="polaroid r"><img src="../assets/photos/d4-higashi-chaya.jpg" alt="東茶屋街"><figcaption>之後去金澤東茶屋街 🍵</figcaption></figure>
+</div>
+<div class="post">
+<div class="stampbox"><img src="../assets/photos/d3-kanazawa-station.jpg" alt="金澤站"><span>金澤</span></div>
+<h3>Day 3｜前往金澤</h3>
+<div class="lines">
+<div><span class="time">13:55</span> Hakutaka 563 → 金澤 15:17</div>
+<div><span class="time">下午</span> 車站商圈逛街吃晚餐</div>
+<div class="stay">🏨 HOTEL VISTA KANAZAWA（2晚）</div>
+</div></div>
+<div class="post"><h3>航班與住宿 ✈️</h3>
+<div class="lines">
+<div>1/31 SL394 12:10–16:20｜2/7 SL395 17:20–20:25</div>
+<div>長野 → 界 ALPS → 金澤 → 河鹿荘 → 上野</div>
+<div>JR 北陸拱型周遊券 7日</div>
+</div></div>
+</section>
+
+<!-- E -->
+<section class="tpl tE" id="tpl-E">
+<div class="map">
+<h2><span class="floaty">🗺️</span> 日本北陸・東京</h2>
+<p class="dates">2027.1.31 – 2.7　8大1小</p>
+<div class="routeline">
+<div class="stop big"><i></i>成田<br>1/31</div>
+<div class="stop"><i></i>長野<br>1/31</div>
+<div class="stop"><i></i>界 ALPS<br>2/1</div>
+<div class="stop"><i></i>金澤<br>2/2</div>
+<div class="stop"><i></i>加賀溫泉<br>2/4</div>
+<div class="stop big"><i></i>東京<br>2/5</div>
+</div></div>
+<div class="station"><div class="rail"><i></i></div><div class="scard">
+<h3>🚉 長野站</h3><p class="d">DAY 1｜1/31 抵達日本・前往長野</p>
+<div><span class="time">12:10</span>獅航 SL394 桃園 → 成田 16:20</div>
+<div><span class="time">18:45</span>JR 成田 → 東京 → 長野 21:19</div>
+<p class="stay">🏨 HOTEL NEW NAGANO NEXT</p></div></div>
+<div class="station"><div class="rail"><i></i></div><div class="scard">
+<h3>⛩️ 善光寺 → 界 ALPS</h3><p class="d">DAY 2｜2/1</p>
+<div><span class="time">09:00</span>善光寺參拜、表參道</div>
+<div><span class="time">13:15</span>接駁車 長野站 → 界 ALPS</div>
+<div><span class="time">17:30</span>溫泉旅館晚餐</div>
+<p class="stay">🏨 界 ALPS（含早晚餐）</p></div></div>
+<div class="station"><div class="rail"><i></i></div><div class="scard">
+<h3>🚄 金澤站</h3><p class="d">DAY 3｜2/2 前往金澤</p>
+<div><span class="time">11:15</span>接駁車回長野站</div>
+<div><span class="time">13:55</span>Hakutaka 563 → 金澤 15:17</div>
+<div><span class="time">下午</span>車站商圈逛街、晚餐</div>
+<p class="stay">🏨 HOTEL VISTA KANAZAWA（2晚）</p></div></div>
+<div class="summary"><h3>🧭 航班與住宿</h3>
+<p>✈️ 1/31 SL394 12:10–16:20｜2/7 SL395 17:20–20:25</p>
+<p>🏨 長野 → 界 ALPS → 金澤 → 河鹿荘 → 上野</p>
+<p>🚄 JR 北陸拱型周遊券 7日，1/31 啟用</p></div>
+</section>
+
+<script>
+document.getElementById('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('.tpl').forEach(function(s){s.classList.toggle('on',s.id==='tpl-'+b.dataset.t)});
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
