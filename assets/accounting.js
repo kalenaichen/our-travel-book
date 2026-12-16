@@ -757,16 +757,16 @@ $("addContribBtn").onclick = async () => {
 
 /* ---------- expenses ---------- */
 const MODE_HINT = {
-  cash: "從保管人手上的現金公費直接付，會扣現金公費餘額。",
-  card: "刷卡人先代墊，不扣現金公費；補登台幣實際扣款後以台幣結算。",
-  personal: "某個人先付，之後再結算；可勾「由公費負擔」讓現金公費優先償還。",
+  cash: "從現金公費直接付現金／轉帳，會扣現金公費餘額，不算保管人的代墊。",
+  card: "用某人的信用卡刷、由公費負擔：本質是刷卡人先代墊，不扣現金公費，結算時再分攤或由現金公費償還。",
+  personal: "先由某位旅伴墊付，結算時再分攤；勾「由公費負擔」才會優先用現金公費償還。",
 };
 function syncExpenseForm() {
   document.querySelectorAll("[data-exp-mode]").forEach(b => b.classList.toggle("on", b.dataset.expMode === expMode));
   $("expModeHint").textContent = MODE_HINT[expMode];
   const isCard = expMode === "card" || (expMode === "personal" && expMethodVal === "信用卡");
   $("expPayerWrap").hidden = expMode === "cash";
-  $("expPayerLabel").textContent = isCard ? "刷卡付款人 *" : "付款人（代墊的人）";
+  $("expPayerLabel").textContent = expMode === "card" ? "刷卡付款人 *（先代墊的人）" : "付款人（代墊的人）";
   $("expMethodWrap").hidden = expMode === "card";
   $("expCardBox").hidden = expMode !== "card";
   const methods = expMode === "cash" ? ["現金", "轉帳"] : ["現金", "信用卡", "轉帳"];
@@ -774,7 +774,7 @@ function syncExpenseForm() {
   $("expMethodSeg").innerHTML = methods.map(m =>
     `<button type="button" class="${m === expMethodVal ? "on" : ""}" data-exp-method="${m}">${m}</button>`).join("");
   document.querySelectorAll("[data-exp-method]").forEach(b => b.onclick = () => { expMethodVal = b.dataset.expMethod; syncExpenseForm(); });
-  $("expMethodHint").textContent = expMode === "cash" ? "刷卡的費用請改選上方「信用卡公費」。" : "";
+  $("expMethodHint").textContent = expMode === "cash" ? "刷卡請改選「信用卡公費」，並指定刷卡付款人。" : "";
   const cur = $("expCurrency").value;
   $("twdWrap").hidden = !(isCard && cur !== "TWD");
   $("expTwdHint").textContent = Number($("expTwd").value) > 0
