@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebas
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, collection, query, where, getDocs, addDoc, doc, setDoc, updateDoc, deleteDoc, serverTimestamp, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { normaliseExpense, effectiveAmount, computeCurrencyPool, computeNonFund, currenciesInPlay, pendingCardExpenses, fundWallet, ledgerFingerprint, reimbursedFor, splitShares } from "./ledger-math.js?v=20261216i";
+import { normaliseExpense, effectiveAmount, computeCurrencyPool, computeNonFund, currenciesInPlay, pendingCardExpenses, fundWallet, ledgerFingerprint, reimbursedFor, splitShares } from "./ledger-math.js?v=20261216l";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -88,7 +88,7 @@ function splitPreview() {
   const isCard = expMode === "card" || (expMode === "personal" && expMethodVal === "信用卡");
   const eff = isCard && cur !== "TWD" && twd > 0 ? { currency: "TWD", amount: twd } : { currency: cur, amount: amt };
   const checked = [...document.querySelectorAll("[data-split]")].filter(c => c.checked).map(c => c.dataset.split);
-  const splitters = participants().filter(pp => checked.includes(pp.name));
+  const splitters = participants().filter(pp => checked.includes(pp.name)).map(pp => ({ name: pp.name, weight: Number(pp.weight) > 0 ? Number(pp.weight) : 1 }));
   return { eff, shares: amt > 0 ? splitShares(eff.amount, splitters, eff.currency) : {} };
 }
 function renderSplitChecks(selected) {
@@ -187,7 +187,7 @@ function renderOverview() {
       <p><b>${esc(currentTrip.name)}</b></p>
       <p class="muted">日期：${esc(currentTrip.startDate || "")} – ${esc(currentTrip.endDate || "")}<br>
       公費保管人：${esc(currentTrip.custodian || "")}<br>公費幣別：${primaryCurrency()}<br>參與者：${esc(names)}</p>
-      ${isAdmin() ? `<label>公費幣別（管理員）</label><select id="fundCurSel">${["JPY","TWD","THB","CNY","USD"].map(c=>`<option ${c===primaryCurrency()?"selected":""}>${c}</option>`).join("")}</select>` : ""}
+      ${isAdmin() && !valid ? `<label>公費幣別（管理員）</label><select id="fundCurSel">${["JPY","TWD","THB","CNY","USD"].map(c=>`<option ${c===primaryCurrency()?"selected":""}>${c}</option>`).join("")}</select>` : ""}
       <p><a class="btn secondary" href="../japan-2027/">🇯🇵 看公開行程</a></p>
     </div>`;
   document.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => showTab(b.dataset.jump));
@@ -237,6 +237,10 @@ function renderMembers() {
   document.querySelectorAll("[data-mem-remove-no]").forEach(b=>b.onclick=()=>{confirmRemoveIdx=null;renderMembers();});
   document.querySelectorAll("[data-mem-remove-yes]").forEach(b=>b.onclick=async()=>{
     const i=+b.dataset.memRemoveYes, gone=participants()[i];
+    const hasRecords = contributions.some(c=>c.payer===gone.name)
+      || expenses.some(raw=>{const e=normaliseExpense(raw,participants());return e.payer===gone.name||e.cardholder===gone.name||(e.splitParticipants||[]).includes(gone.name);})
+      || clearings.some(c=>c.from===gone.name||c.to===gone.name);
+    if(hasRecords){confirmRemoveIdx=null;renderMembers();msg($("memMsg2"),gone.name+" 已經有繳款／費用／清帳紀錄，不能移除（移除會讓金額對不起來）。如需更名請用「編輯」。","error");return;}
     const next=participants().filter((_,j)=>j!==i);
     const upd={participants:next}; if(currentTrip.custodian===gone.name) upd.custodian=null;
     try{await updateDoc(doc(db,"trips",currentTrip.id),upd);currentTrip.participants=next;if(upd.custodian===null)currentTrip.custodian=null;confirmRemoveIdx=null;refreshParticipantInputs();renderAll();}
@@ -272,6 +276,8 @@ $("saveMemberBtn").onclick=async()=>{
         if(e.payer===oldName)u.payer=name; if(e.cardholder===oldName)u.cardholder=name;
         if((e.splitParticipants||[]).includes(oldName))u.splitParticipants=e.splitParticipants.map(n=>n===oldName?name:n);
         if(Object.keys(u).length)await updateDoc(subDoc("expenses",raw.id),u);}
+      for(const c of clearings){const u={};if(c.from===oldName)u.from=name;if(c.to===oldName)u.to=name;
+        if(Object.keys(u).length)await updateDoc(subDoc("clearings",c.id),u);}
       await reloadLedger();
     }
     $("memberForm").hidden=true;editingMemberIdx=null;refreshParticipantInputs();renderAll();
@@ -409,7 +415,7 @@ function renderWallet() {
     const safetyVal = Number(safety[cur]) || 0;
     const topupInner = w.need > 0
       ? `<div>餘額 ${fmtS(cur,w.balance)}，低於安全水位 ${fmtS(cur,safetyVal)}，還差 ${fmtS(cur,w.need)}。依分攤權重每人補收（${cur==="JPY"?"進位到 ¥1,000":cur==="TWD"?"進位到 NT$100":"進位到 10"}），補完預計餘額 ${fmtS(cur,w.projectedBalance)}。</div>
-         ${!isLocked() ? w.suggestions.map(sg => `<div class="topup-row"><label><input type="checkbox" data-topup-check="${esc(sg.name)}" checked></label><span class="nm">${esc(sg.name)}</span><input type="number" min="0" step="any" value="${sg.amount}" data-topup-amt="${esc(sg.name)}"><span>${cur}</span></div>`).join("") +
+         ${!isLocked() ? w.suggestions.map(sg => `<div class="topup-row"><label><input type="checkbox" data-topup-check="${esc(sg.name)}" data-topup-cur="${cur}" checked></label><span class="nm">${esc(sg.name)}</span><input type="number" min="0" step="any" value="${sg.amount}" data-topup-amt="${esc(sg.name)}" data-topup-amt-cur="${cur}"><span>${cur}</span></div>`).join("") +
          `<p><button class="greenpill" data-topup-all="${cur}">一鍵登記全員補收</button>
          <button class="softbtn" data-topup-one="${cur}">逐人登記</button></p>` : ""}`
       : `<div>餘額 ${fmtS(cur,w.balance)}，已達安全水位 ${fmtS(cur,safetyVal)}，不需補收。</div>`;
@@ -432,7 +438,7 @@ function renderWallet() {
       <div class="topupbox ${w.need>0?"warnbox":""}"><span class="hd">補繳建議</span>${w.need>0?'<span class="ok" style="color:#9a741f">建議補收</span>':'<span class="ok">不需補收</span>'}
         ${topupInner}
         <div class="note" style="color:var(--dim);margin-top:10px">安全水位 ${fmtS(cur,safetyVal)}（餘額低於此金額就建議補收）</div>
-        ${isAdmin() ? `<button class="textbtn" data-safety-edit="${cur}">✎ 修改</button>
+        ${isAdmin() && !isLocked() ? `<button class="textbtn" data-safety-edit="${cur}">✎ 修改</button>
         <div class="topup-row" data-safety-row="${cur}" hidden><input type="number" min="0" step="any" value="${safetyVal}" data-safety="${cur}"><button class="btn secondary small" data-safety-save="${cur}">儲存</button></div>` : ""}
       </div>${actions}</div>`;
   }).join("");
@@ -636,8 +642,8 @@ $("saveCashCheckBtn").onclick = async () => {
   } catch (e) { msg($("cashCheckMsg"), friendly(e), "error"); }
 };
 async function registerTopups(cur) {
-  const rows = [...document.querySelectorAll("[data-topup-check]")].filter(c => c.checked)
-    .map(c => ({ name: c.dataset.topupCheck, amount: Number(document.querySelector(`[data-topup-amt="${CSS.escape(c.dataset.topupCheck)}"]`).value) }))
+  const rows = [...document.querySelectorAll(`[data-topup-check][data-topup-cur="${cur}"]`)].filter(c => c.checked)
+    .map(c => ({ name: c.dataset.topupCheck, amount: Number(document.querySelector(`[data-topup-amt="${CSS.escape(c.dataset.topupCheck)}"][data-topup-amt-cur="${cur}"]`).value) }))
     .filter(r => r.amount > 0);
   if (!rows.length) { msg($("conMsg"), "沒有勾選任何補收。", "error"); return; }
   if (!confirm(`登記 ${rows.length} 筆補收公費（${cur}）？金額以畫面上填的為準。`)) return;
@@ -1005,7 +1011,9 @@ $("addExpenseBtn").onclick = async () => {
     twdAmount: method === "信用卡" && $("expCurrency").value !== "TWD" && $("expTwd").value ? Number($("expTwd").value) : null,
     reimbursed: editingExpenseId ? !!(expenses.find(x => x.id === editingExpenseId)?.reimbursed)
       && !reimbursements.some(r => r.expenseId === editingExpenseId) : false,
-    split: $("expSplit").checked, splitParticipants, note: $("expNote").value.trim(),
+    split: $("expSplit").checked, splitParticipants,
+    splitWeights: Object.fromEntries(splitParticipants.map(n => { const pp = participants().find(x => x.name === n); return [n, Number(pp?.weight) > 0 ? Number(pp.weight) : 1]; })),
+    note: $("expNote").value.trim(),
     receipt: validReceipt(expReceipt) ? expReceipt : null,
   };
   try {
@@ -1138,6 +1146,9 @@ function clearingRow(c, active) {
   </div>`;
 }
 async function updateClearing(id, data) {
+  const valid = validSettlement();
+  const rec = clearings.find(c => c.id === id);
+  if (!valid || !rec || rec.settlementId !== valid.id) { msg($("settleMsg"), "這筆是已失效的歷史清帳紀錄，不能登記付款。", "error"); return; }
   try { await updateDoc(subDoc("clearings", id), data); await reloadLedger(); }
   catch (e) { msg($("settleMsg"), friendly(e), "error"); }
 }
