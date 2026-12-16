@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>旅伴記帳｜小姐姐愛旅遊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261216c"><style>
+<link rel="stylesheet" href="../assets/style.css?v=20261216d"><style>
 input,select{max-width:100%;min-width:0}.row>div{min-width:0}input[type="date"]{-webkit-appearance:none;appearance:none;text-align:left}
 .email-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2px;border-bottom:2px dashed var(--line)}
 .email-row:last-child{border-bottom:0}.email-row .em{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
@@ -23,6 +23,34 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:#7a4f30}
 .topup-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:2px dashed var(--line)}
 .topup-row:last-child{border-bottom:0}.topup-row .nm{font-weight:700;min-width:64px}
 .topup-row input[type="number"]{width:140px}
+
+body{background:#fdf8ee}
+#expenseCard{background:#fdf8ee;border:0;box-shadow:none;padding:18px 14px}
+.tabbar{position:sticky;top:0;z-index:20;background:#fdf8ee;padding:10px 2px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbtn{flex:0 0 auto;border:2px solid #e3d9c8;background:#fff;color:#6b6257;border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;position:relative}
+.tabbtn.on{background:#5b8c5a;border-color:#5b8c5a;color:#fff}
+.tabbtn .badge{position:absolute;top:-7px;right:-4px;background:#d33;color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;font-size:14px;padding:0 6px;text-align:center}
+.tabpane{display:none}.tabpane.on{display:block}
+.panecard{background:#fffdf7;border:2px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:14px;box-shadow:0 6px 18px rgba(138,90,59,.07)}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.sumcard{background:#fffdf7;border:2px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.sumcard .lb{color:var(--muted);font-weight:700;font-size:15px}
+.sumcard .vl{font-size:26px;font-weight:900;color:#3d6b45;line-height:1.4;overflow-wrap:anywhere}
+.sumcard .vl.neg{color:#b3371f}.sumcard .sub{color:var(--muted);font-size:14px}
+.alertbtn{display:block;width:100%;text-align:left;font:inherit;cursor:pointer}
+.membergrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:520px){.membergrid{grid-template-columns:1fr}.sumgrid{grid-template-columns:1fr 1fr}}
+.member{background:#fffdf7;border:2px solid var(--line);border-radius:18px;padding:16px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#dff0e2;color:#3d6b45;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center}
+.member .nm{font-size:21px;font-weight:900;margin-top:8px}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin:3px 4px 0 0}
+.pill.g{background:#eef7ef;color:#3d6b45;border:2px solid #bcdcc2}.pill.p{background:#fff0f4;color:#a03d63;border:2px solid #f0bfd2}
+.pill.y{background:#fff6e0;color:#8a6a1f;border:2px solid #ecd9a0}.pill.b{background:#eef3fb;color:#33527d;border:2px solid #bfd2ee}
+.bigadd{display:block;width:100%;text-align:center;font-size:21px;padding:16px;margin:14px 0;background:#5b8c5a}
+.chip.on{background:#5b8c5a;border-color:#5b8c5a}
+.tabs{top:64px;background:#fdf8ee}
+.grouptitle{margin:22px 0 4px}
 </style></head>
 <body><div class="wrap">
 <nav class="topnav"><a href="../">🏠 首頁</a><a href="../japan-2027/">🇯🇵 日本行程</a></nav>
@@ -42,20 +70,28 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:#7a4f30}
 <button class="btn" id="seedBtn">建立日本北陸・東京帳本</button></div></section>
 
 <section class="card" id="expenseCard" hidden><h2 id="expenseTitle">帳本</h2><div id="participants" class="muted"></div>
-<div class="chips">
-<button class="chip" data-goto="walletBox">👛 公費錢包</button>
-<button class="chip" data-goto="expenseBox">🧾 費用帳本</button>
-<button class="chip" data-goto="settleBox">⚖️ 結算中心</button>
-</div>
+<nav class="tabbar" id="tabbar">
+<button class="tabbtn on" data-tab="overview">行程總覽</button>
+<button class="tabbtn" data-tab="members">參加人員</button>
+<button class="tabbtn" data-tab="wallet">公費錢包</button>
+<button class="tabbtn" data-tab="expenses">費用帳本<span class="badge" id="pendingBadge" hidden></span></button>
+<button class="tabbtn" data-tab="settlement">結算中心</button>
+<button class="tabbtn" data-tab="clearings">清帳紀錄</button>
+</nav>
 <div id="lockMsg"></div>
 
-<div id="adminBox" hidden><h3>👥 旅伴登入 email（管理員）</h3>
+<div class="tabpane on" id="pane-overview"><div id="overview"></div></div>
+
+<div class="tabpane" id="pane-members"><div id="members"></div>
+<div class="panecard"><div id="adminBox" hidden><h3>👥 旅伴登入 email（管理員）</h3>
 <p class="muted">把旅伴登入用的 email 加進來，他們用這個 email 登入後，只會看得到這一趟的帳本。沒有 Google 帳號的旅伴，可以在登入頁用同一個 email 註冊。</p>
 <div id="emailList"></div>
 <label for="newEmail">新增旅伴 email</label><input id="newEmail" type="email" autocomplete="off" placeholder="例如：friend@example.com">
 <p><button class="btn" id="addEmailBtn">＋ 加入這位旅伴</button></p><div id="emailMsg"></div></div>
 
-<div id="walletBox"><h3>👛 公費錢包</h3><div id="walletMsg"></div><div id="wallet"></div>
+</div></div>
+
+<div class="tabpane" id="pane-wallet"><div class="panecard"><div id="walletBox"><h3>👛 公費錢包</h3><div id="walletMsg"></div><div id="wallet"></div>
 <h3 id="contribFormTitle">登記公費繳款</h3>
 <div class="row"><div><label>繳款人</label><select id="conPayer"></select></div>
 <div><label>日期</label><input id="conDate" type="date"></div></div>
@@ -67,7 +103,9 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:#7a4f30}
 <div id="conMsg"></div>
 <h3>繳款紀錄</h3><div id="contribList"></div></div>
 
-<div id="expenseBox"><h3 id="expenseFormTitle">新增費用</h3>
+</div></div>
+
+<div class="tabpane" id="pane-expenses"><div class="panecard"><div id="expenseBox"><button class="btn bigadd" id="bigAddBtn">＋ 記一筆</button><h3 id="expenseFormTitle">新增費用</h3>
 <div class="row"><div><label>日期</label><input id="expDate" type="date"></div>
 <div><label>類別</label><select id="expCategory"><option>公費</option><option>住宿</option><option>交通</option><option>其他</option></select></div></div>
 <label>項目</label><input id="expTitle" placeholder="例如：午餐、計程車、門票">
@@ -96,7 +134,14 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:#7a4f30}
 <p><button class="btn secondary small" id="fltClear">清除篩選</button> <span id="fltCount" class="muted"></span></p>
 <div id="expenseList"></div></div>
 
-<div id="settleBox"><h3>⚖️ 結算中心</h3><div id="settleMsg"></div><div id="settlement"></div></div>
+</div></div>
+
+<div class="tabpane" id="pane-settlement"><div class="panecard"><div id="settleBox"><h3>⚖️ 結算中心</h3><div id="settleMsg"></div><div id="settlement"></div></div>
+
+<p><button class="btn secondary small" id="csvExpensesBtn">⬇ 匯出費用 CSV</button><button class="btn secondary small" id="csvContribBtn">⬇ 匯出公費 CSV</button><button class="btn secondary small" id="csvSettleBtn">⬇ 匯出結算 CSV</button></p>
+</div></div>
+
+<div class="tabpane" id="pane-clearings"><div class="panecard"><h3>🧾 清帳紀錄</h3><div id="clearingMsg"></div><div id="clearingList"></div></div></div>
 </section>
 </div><footer>Our Travel Book · 帳目只對該旅程參與者開放</footer>
-<script type="module" src="../assets/accounting.js?v=20261216c"></script></body></html>
+<script type="module" src="../assets/accounting.js?v=20261216d"></script></body></html>
