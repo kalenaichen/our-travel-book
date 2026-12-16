@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>旅伴記帳｜小姐姐愛旅遊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css"></head>
+<link rel="stylesheet" href="../assets/style.css?v=20261216b"><style>input,select{max-width:100%;min-width:0}.row>div{min-width:0}input[type="date"]{-webkit-appearance:none;appearance:none;text-align:left}.email-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2px;border-bottom:2px dashed var(--line)}.email-row:last-child{border-bottom:0}.email-row .em{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}.tag{background:#eef7ef;border:2px solid #bcdcc2;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:700;color:#3d6b45}.btn.small{padding:8px 16px;font-size:16px;margin:0}</style></head>
 <body><div class="wrap">
 <nav class="topnav"><a href="../">🏠 首頁</a><a href="../japan-2027/">🇯🇵 日本行程</a></nav>
 <header class="hero"><div class="eyebrow">MEMBERS ONLY</div><h1>🔐 旅伴記帳</h1><p>登入後，只會看到你參加的旅程帳本。</p></header>
@@ -18,10 +18,15 @@
 <section class="card" id="appCard" hidden><h2>我的旅程</h2><p id="who" class="muted"></p>
 <button class="btn secondary" id="logoutBtn">登出</button>
 <div id="tripMsg"></div><div id="trips"></div>
-<div class="notice"><b>第一次建立日本帳本（管理員）：</b>如果清單是空的，可按下方按鈕建立「日本北陸・東京」帳本，你會成為管理員。之後請在 Firestore 的該旅程文件 <code>participantEmails</code> 加入每位旅伴登入用的 email，他們登入後才看得到。</div>
-<button class="btn" id="seedBtn">建立日本北陸・東京帳本</button></section>
+<div id="seedBox" hidden><div class="notice"><b>第一次建立日本帳本（管理員）：</b>如果清單是空的，可按下方按鈕建立「日本北陸・東京」帳本，你會成為管理員。建立後開啟帳本，就能在頁面上加入每位旅伴登入用的 email。</div>
+<button class="btn" id="seedBtn">建立日本北陸・東京帳本</button></div></section>
 
 <section class="card" id="expenseCard" hidden><h2 id="expenseTitle">費用</h2><div id="participants" class="muted"></div>
+<div id="adminBox" hidden><h3>👥 旅伴登入 email（管理員）</h3>
+<p class="muted">把旅伴登入用的 email 加進來，他們用這個 email 登入後，只會看得到這一趟的帳本。沒有 Google 帳號的旅伴，可以在登入頁用同一個 email 註冊。</p>
+<div id="emailList"></div>
+<label for="newEmail">新增旅伴 email</label><input id="newEmail" type="email" autocomplete="off" placeholder="例如：friend@example.com">
+<p><button class="btn" id="addEmailBtn">＋ 加入這位旅伴</button></p><div id="emailMsg"></div></div>
 <h3>新增費用</h3>
 <div class="row"><div><label>日期</label><input id="expDate" type="date"></div>
 <div><label>類別</label><select id="expCategory"><option>公費</option><option>住宿</option><option>交通</option><option>餐飲</option><option>門票體驗</option><option>購物</option><option>其他</option></select></div></div>
@@ -34,4 +39,4 @@
 <p><button class="btn" id="addExpenseBtn">＋ 新增這筆費用</button></p><div id="expMsg"></div>
 <h3>費用列表</h3><div id="expenseList"></div></section>
 </div><footer>Our Travel Book · 帳目只對該旅程參與者開放</footer>
-<script type="module" src="../assets/accounting.js"></script></body></html>
+<script type="module" src="../assets/accounting.js?v=20261216b"></script></body></html>
