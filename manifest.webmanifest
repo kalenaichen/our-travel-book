@@ -2,7 +2,7 @@
   "name": "小姐姐愛旅遊",
   "short_name": "小姐姐愛旅遊",
   "start_url": ".",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#fdfbf7",
   "theme_color": "#f78fb0",
   "icons": [
