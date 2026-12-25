@@ -671,7 +671,7 @@ function renderContributions() {
   });
   document.querySelectorAll("[data-del-con]").forEach(b => b.onclick = async () => {
     if (!confirm("確定刪除這筆繳款紀錄？")) return;
-    try { await deleteDoc(subDoc("contributions", b.dataset.delCon)); await reloadLedger(); }
+    try { await deleteDoc(subDoc("contributions", b.dataset.delCon)); msg($("conMsg"), "已刪除這筆繳款紀錄，餘額已重算。", "ok"); await reloadLedger(); }
     catch (e) { msg($("conMsg"), friendly(e), "error"); }
   });
 }
