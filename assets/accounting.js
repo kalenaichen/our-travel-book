@@ -50,11 +50,11 @@ document.querySelectorAll(".tabbtn").forEach(b => b.onclick = () => showTab(b.da
 
 
 const TRIP_DEFS = {
-  "japan-2027": { name:"日本北陸・東京", startDate:"2027-01-31", endDate:"2027-02-07", custodian:"花", fundCurrency:"JPY",
+  "japan-2027": { name:"日本北陸・東京", startDate:"2027-01-31", endDate:"2027-02-07", custodian:"花", fundCurrency:"JPY", page:"../japan-2027/", pageLabel:"🇯🇵 日本行程",
     participants:[{name:"瑤",weight:1},{name:"花",weight:1},{name:"Patten",weight:1},{name:"大姨",weight:1},{name:"小姨",weight:1},{name:"媽",weight:1},{name:"翰",weight:1},{name:"Maggie",weight:1},{name:"肉",weight:0}] },
-  "chiang-mai-2027": { name:"清邁・清萊", startDate:"2027-02-27", endDate:"2027-03-03", custodian:"", fundCurrency:"THB",
+  "chiang-mai-2027": { name:"清邁・清萊", startDate:"2027-02-27", endDate:"2027-03-03", custodian:"", fundCurrency:"THB", page:"../chiang-mai-2027/", pageLabel:"🇹🇭 清邁行程",
     participants:[1,2,3,4,5,6].map(i=>({name:"旅伴"+i,weight:1})) },
-  "huangshan-shanghai-2027": { name:"黃山・徽州・上海", startDate:"2027-04-03", endDate:"2027-04-10", custodian:"", fundCurrency:"CNY",
+  "huangshan-shanghai-2027": { name:"黃山・徽州・上海", startDate:"2027-04-03", endDate:"2027-04-10", custodian:"", fundCurrency:"CNY", page:"../huangshan-shanghai-2027/", pageLabel:"🇨🇳 黃山行程",
     participants:[1,2,3,4,5].map(i=>({name:"旅伴"+i,weight:1})) },
 };
 const wantedTrip = new URLSearchParams(location.search).get("trip");
@@ -83,6 +83,8 @@ async function loadTrips(user) {
 
 async function openTrip(trip) {
   currentTrip = trip; $("expenseCard").hidden = false;
+  { const def = TRIP_DEFS[trip.id]; const link = $("tripPageLink");
+    if (link && def?.page) { link.href = def.page; link.textContent = def.pageLabel; } }
   $("expenseTitle").textContent = trip.name + "｜帳本";
   const names = participants().map(p => `${p.name}${p.weight === 0 ? "（不分攤）" : ""}`).join("、");
   $("participants").textContent = "參與者：" + names + "｜公費保管人：" + (trip.custodian || "");
@@ -1233,7 +1235,8 @@ $("seedBtn").onclick = async () => {
   const id = (wantedTrip && TRIP_DEFS[wantedTrip]) ? wantedTrip : "japan-2027";
   const def = TRIP_DEFS[id];
   try {
-    await setDoc(doc(db, "trips", id), { ...def,
+    const { page, pageLabel, ...seedDef } = def;
+    await setDoc(doc(db, "trips", id), { ...seedDef,
       adminEmails: [email], participantEmails: [email], createdAt: serverTimestamp()
     }, { merge: true });
     msg($("tripMsg"), "「" + def.name + "」帳本已建立。開啟帳本後，就能在頁面上加入旅伴 email。", "ok");
