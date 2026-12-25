@@ -48,6 +48,16 @@ function showTab(name) {
 document.querySelectorAll(".tabbtn").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 { const csv=document.querySelector(".csvrow"); if(csv) $("settlement").before(csv); }
 
+
+const TRIP_DEFS = {
+  "japan-2027": { name:"日本北陸・東京", startDate:"2027-01-31", endDate:"2027-02-07", custodian:"花", fundCurrency:"JPY",
+    participants:[{name:"瑤",weight:1},{name:"花",weight:1},{name:"Patten",weight:1},{name:"大姨",weight:1},{name:"小姨",weight:1},{name:"媽",weight:1},{name:"翰",weight:1},{name:"Maggie",weight:1},{name:"肉",weight:0}] },
+  "chiang-mai-2027": { name:"清邁・清萊", startDate:"2027-02-27", endDate:"2027-03-03", custodian:"", fundCurrency:"THB",
+    participants:[1,2,3,4,5,6].map(i=>({name:"旅伴"+i,weight:1})) },
+  "huangshan-shanghai-2027": { name:"黃山・徽州・上海", startDate:"2027-04-03", endDate:"2027-04-10", custodian:"", fundCurrency:"CNY",
+    participants:[1,2,3,4,5].map(i=>({name:"旅伴"+i,weight:1})) },
+};
+const wantedTrip = new URLSearchParams(location.search).get("trip");
 async function loadTrips(user) {
   const email = (user.email || "").toLowerCase();
   $("trips").innerHTML = "<p class='muted'>讀取中…</p>";
@@ -58,10 +68,16 @@ async function loadTrips(user) {
       snap.forEach(d => snaps.set(d.id, { id: d.id, ...d.data() }));
     }
     const trips = [...snaps.values()];
-    $("seedBox").hidden = trips.length > 0;
+    const wantDef = wantedTrip && TRIP_DEFS[wantedTrip];
+    const wantMissing = wantDef && !trips.some(t => t.id === wantedTrip);
+    $("seedBox").hidden = !(wantMissing || !trips.length);
+    if (wantDef) { $("seedBtn").textContent = "建立「" + wantDef.name + "」帳本";
+      $("seedNote").innerHTML = "<b>建立「" + wantDef.name + "」帳本（管理員）：</b>這趟還沒有帳本，按下方按鈕建立，你會成為管理員。參加人員先用「旅伴1、旅伴2…」暫代，開啟帳本後在「參加人員」改成真名並設定公費保管人。"; }
     if (!trips.length) { $("trips").innerHTML = "<p class='muted'>目前沒有你參加的旅程帳本。若你是管理員，可用下方按鈕建立日本帳本；若你是旅伴，請管理員把你的登入 email 加入該旅程。</p>"; return; }
     $("trips").innerHTML = trips.map(t => `<div class="expense"><h3>${esc(t.name)}</h3><p class="muted">${esc(t.startDate || "")} – ${esc(t.endDate || "")}｜公費保管人：${esc(t.custodian || "")}</p><button class="btn" data-trip="${esc(t.id)}">開啟帳本</button></div>`).join("");
     document.querySelectorAll("[data-trip]").forEach(b => b.onclick = () => openTrip(trips.find(t => t.id === b.dataset.trip)));
+    const auto = wantedTrip && trips.find(t => t.id === wantedTrip);
+    if (auto) openTrip(auto);
   } catch (e) { $("trips").innerHTML = ""; msg($("tripMsg"), friendly(e), "error"); }
 }
 
@@ -1214,14 +1230,13 @@ $("saveManualClearBtn").onclick = async () => {
 $("seedBtn").onclick = async () => {
   const user = auth.currentUser; if (!user) return;
   const email = (user.email || "").toLowerCase();
+  const id = (wantedTrip && TRIP_DEFS[wantedTrip]) ? wantedTrip : "japan-2027";
+  const def = TRIP_DEFS[id];
   try {
-    await setDoc(doc(db, "trips", "japan-2027"), {
-      name: "日本北陸・東京", startDate: "2027-01-31", endDate: "2027-02-07", custodian: "花", fundCurrency: "JPY",
-      adminEmails: [email], participantEmails: [email],
-      participants: [{name:"瑤",weight:1},{name:"花",weight:1},{name:"Patten",weight:1},{name:"大姨",weight:1},{name:"小姨",weight:1},{name:"媽",weight:1},{name:"翰",weight:1},{name:"Maggie",weight:1},{name:"肉",weight:0}],
-      createdAt: serverTimestamp()
+    await setDoc(doc(db, "trips", id), { ...def,
+      adminEmails: [email], participantEmails: [email], createdAt: serverTimestamp()
     }, { merge: true });
-    msg($("tripMsg"), "日本帳本已建立。開啟帳本後，就能在頁面上加入旅伴 email。", "ok");
+    msg($("tripMsg"), "「" + def.name + "」帳本已建立。開啟帳本後，就能在頁面上加入旅伴 email。", "ok");
     await loadTrips(user);
   } catch (e) { msg($("tripMsg"), friendly(e), "error"); }
 };
