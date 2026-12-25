@@ -50,11 +50,11 @@ document.querySelectorAll(".tabbtn").forEach(b => b.onclick = () => showTab(b.da
 
 
 const TRIP_DEFS = {
-  "japan-2027": { name:"日本北陸・東京", startDate:"2027-01-31", endDate:"2027-02-07", custodian:"花", fundCurrency:"JPY", page:"../japan-2027/", pageLabel:"🇯🇵 日本行程",
+  "japan-2027": { name:"日本北陸・東京", startDate:"2027-01-31", endDate:"2027-02-07", custodian:"花", fundCurrency:"JPY", page:"../japan-2027/", pageLabel:"🇯🇵 日本行程", flag:"🇯🇵",
     participants:[{name:"瑤",weight:1},{name:"花",weight:1},{name:"Patten",weight:1},{name:"大姨",weight:1},{name:"小姨",weight:1},{name:"媽",weight:1},{name:"翰",weight:1},{name:"Maggie",weight:1},{name:"肉",weight:0}] },
-  "chiang-mai-2027": { name:"清邁・清萊", startDate:"2027-02-27", endDate:"2027-03-03", custodian:"", fundCurrency:"THB", page:"../chiang-mai-2027/", pageLabel:"🇹🇭 清邁行程",
+  "chiang-mai-2027": { name:"清邁・清萊", startDate:"2027-02-27", endDate:"2027-03-03", custodian:"", fundCurrency:"THB", page:"../chiang-mai-2027/", pageLabel:"🇹🇭 清邁行程", flag:"🇹🇭",
     participants:[1,2,3,4,5,6].map(i=>({name:"旅伴"+i,weight:1})) },
-  "huangshan-shanghai-2027": { name:"黃山・徽州・上海", startDate:"2027-04-03", endDate:"2027-04-10", custodian:"", fundCurrency:"CNY", page:"../huangshan-shanghai-2027/", pageLabel:"🇨🇳 黃山行程",
+  "huangshan-shanghai-2027": { name:"黃山・徽州・上海", startDate:"2027-04-03", endDate:"2027-04-10", custodian:"", fundCurrency:"CNY", page:"../huangshan-shanghai-2027/", pageLabel:"🇨🇳 黃山行程", flag:"🇨🇳",
     participants:[1,2,3,4,5].map(i=>({name:"旅伴"+i,weight:1})) },
 };
 const wantedTrip = new URLSearchParams(location.search).get("trip");
@@ -206,7 +206,7 @@ function renderOverview() {
       <p class="muted">日期：${esc(currentTrip.startDate || "")} – ${esc(currentTrip.endDate || "")}<br>
       公費保管人：${esc(currentTrip.custodian || "")}<br>公費幣別：${primaryCurrency()}<br>參與者：${esc(names)}</p>
       ${isAdmin() && !valid ? `<label>公費幣別（管理員）</label><select id="fundCurSel">${["JPY","TWD","THB","CNY","USD"].map(c=>`<option ${c===primaryCurrency()?"selected":""}>${c}</option>`).join("")}</select>` : ""}
-      <p><a class="btn secondary" href="../japan-2027/">🇯🇵 看公開行程</a></p>
+      <p><a class="btn secondary" href="${(TRIP_DEFS[currentTrip.id]||{}).page || "../"}">${(TRIP_DEFS[currentTrip.id]||{}).flag || "✈️"} 看公開行程</a></p>
     </div>`;
   document.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => showTab(b.dataset.jump));
   const fcs = $("fundCurSel");
@@ -1235,7 +1235,7 @@ $("seedBtn").onclick = async () => {
   const id = (wantedTrip && TRIP_DEFS[wantedTrip]) ? wantedTrip : "japan-2027";
   const def = TRIP_DEFS[id];
   try {
-    const { page, pageLabel, ...seedDef } = def;
+    const { page, pageLabel, flag, ...seedDef } = def;
     await setDoc(doc(db, "trips", id), { ...seedDef,
       adminEmails: [email], participantEmails: [email], createdAt: serverTimestamp()
     }, { merge: true });
