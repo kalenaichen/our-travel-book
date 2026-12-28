@@ -276,8 +276,8 @@ const DAYS = [
     {t:"12:50",cat:"spot",name:"帕拉寺 Wat Pha Lat",note:"12:50–13:40 藏在林間的幽靜古寺，先在這裡慢下來。",tip:"🛕 進寺廟肩膀、膝蓋要遮住，薄披肩先準備好",map:"Wat Pha Lat Chiang Mai"},
     {t:"14:05",cat:"spot",name:"雙龍寺 Wat Phra That Doi Suthep",note:"14:05–15:35 清邁地標金色佛塔，俯瞰整個清邁市區。",tip:"📸 觀景台看市景；伴手禮：寺廟周邊小物先看看，不急著買",map:"Wat Phra That Doi Suthep"},
     {t:"16:30",cat:"stay",name:"入住 Moose Hotel Nimman",note:"15:35 下山，16:30–17:30 辦理入住休息。",map:"Moose Hotel Nimman Chiang Mai"},
-    {t:"17:30",cat:"food",name:"One Nimman・Ginger Farm Kitchen 晚餐",note:"寧曼商圈散步吃晚餐，第一天先用泰北菜開場。",tip:"🍛 泰北咖哩麵 Khao Soi、烤肉拼盤；One Nimman 順逛文創小店",map:"One Nimman Chiang Mai"},
-    {t:"19:30",cat:"spot",name:"按摩",note:"約 1–2 小時，飛機加爬山的第一天，用按摩收尾剛剛好。",map:"Nimman Chiang Mai massage"}
+    {t:"17:30",cat:"food",name:"One Nimman・Ginger Farm Kitchen 晚餐",note:"One Nimman 裡的精緻泰北菜，米其林必比登推薦，第一天先用泰北菜開場。6 人建議先訂位。",tip:"🍛 必點：脆皮五花肉（配三種醬）、咖哩雞腿麵 Khao Soi、泰北拼盤、炸蝦餅；每人約 ฿300–500",map:"Ginger Farm Kitchen One Nimman Chiang Mai"},
+    {t:"19:30",cat:"spot",name:"Varalee Massage @ One Nimman 按摩",note:"19:30–20:30 約 1 小時，古式或精油按摩。吃完晚餐就在 One Nimman 旁邊按，飛機加爬山的第一天用按摩收尾。",tip:"💆 古式約 ฿300／小時、精油約 ฿500／小時；6 人建議先預約",map:"Varalee Massage One Nimman Chiang Mai"}
   ]},
 { n:2,date:"2/28",week:"週日",icon:"🌸",title:"真心市集・清邁古城・週日夜市",route:"寧曼 → 真心市集 → 古城 → 週日步行街",
   stay:"今晚住宿 · 寧曼 Moose Hotel Nimman（連住四晚）",
@@ -287,7 +287,7 @@ const DAYS = [
     {t:"08:20",cat:"shop",name:"真心市集 Jing Jai Market",note:"08:00 飯店出發車程約 20 分，08:20–10:00 週末限定的文青市集，手作、農產、咖啡一次逛。",tip:"🧺 手作棉麻、陶器、咖啡豆；看到喜歡的先下手，週末才有",map:"Jing Jai Market Chiang Mai"},
     {t:"10:10",cat:"shop",name:"瓦洛洛市場 Warorot Market",note:"10:10–11:30 在地人大市場，採買伴手禮的好地方。",tip:"🥭 芒果乾、龍眼乾、泰式香料、草藥膏；記得比價殺價",map:"Warorot Market Chiang Mai"},
     {t:"12:00",cat:"spot",name:"古城四大寺巡禮（含午餐）",note:"11:30 步行約 1 公里前往塔佩門，12:00–15:30 塔佩門 → 清曼寺 → 契迪龍寺 → 盼道寺 → 帕辛寺，步行約 2 公里。",tip:"🛕 四間寺廟各有特色，契迪龍寺的大佛塔最震撼",map:"Tha Phae Gate Chiang Mai"},
-    {t:"15:30",cat:"spot",name:"帕辛寺附近泰式按摩",note:"15:30–17:30 走了一天古城，按摩回血。",map:"Wat Phra Singh Chiang Mai"},
+    {t:"15:30",cat:"spot",name:"ChabaPrai Spa 按摩（帕辛寺旁）",note:"15:30–17:30 約 2 小時，古式或精油按摩。離帕辛寺和週日步行街都只要步行約 2 分鐘，有私人包廂，走了一天古城按摩回血，按完直接逛夜市。",tip:"💆 古式約 ฿400 起／小時、精油約 ฿800 起／小時；6 人同行建議先預約",map:"ChabaPrai Spa Chiang Mai"},
     {t:"17:30",cat:"shop",name:"週日步行街 Sunday Walking Street",note:"17:30–19:00 帕辛寺至塔佩門整條封街夜市，小吃、手作、路邊按摩都有。",tip:"🍢 泰式小吃邊走邊吃；伴手禮：手工皂、銀飾、棉麻衣",map:"Sunday Walking Street Chiang Mai"},
     {t:"19:30",cat:"move",name:"返回寧曼飯店",note:"車程約 20 分，早點休息，明天清萊長途日。",map:"Moose Hotel Nimman Chiang Mai"}
   ]},
@@ -303,7 +303,8 @@ const DAYS = [
     {t:"13:50",cat:"spot",name:"藍廟 Wat Rong Suea Ten",note:"13:50–14:30 深藍金紋的華麗寺廟，和白廟完全不同風格。",map:"Wat Rong Suea Ten Chiang Rai"},
     {t:"14:50",cat:"spot",name:"紅廟 Wat Chiang Yuen",note:"14:50–15:30 紅色系寺廟，白藍紅三廟一次收集。",map:"Wat Chiang Yuen Chiang Rai"},
     {t:"15:30",cat:"move",name:"返回寧曼飯店",note:"15:30–19:00 含途中短暫休息，約 3.5 小時，車上好好睡一覺。",map:"Moose Hotel Nimman Chiang Mai"},
-    {t:"21:00",cat:"spot",name:"飯店附近按摩",note:"21:00–22:00 約 1 小時，長途日用按摩結尾。",map:"Nimman Chiang Mai massage"}
+    {t:"19:30",cat:"food",name:"Huen Phen 泰北菜晚餐（尼曼 5 巷）",note:"清萊長途回來後，飯店步行約 5 分鐘的傳統蘭納家常泰北菜，營業到 22:00 不用趕。",tip:"🍛 必點：咖哩雞腿麵、緬甸豬肉咖哩、青辣椒醬配炸豬皮、烤豬頸肉、芒果糯米飯；每人約 ฿200–400",map:"Huen Phen Restaurant Nimman Chiang Mai"},
+    {t:"21:00",cat:"spot",name:"Vintage Thai Massage 2 按摩（尼曼 5 巷）",note:"21:00–22:00 約 1 小時，古式或精油按摩。跟晚餐同一條巷子，吃完走幾步就到，按完步行回飯店。",tip:"💆 約 ฿300／小時，營業到 23:00；6 人建議先預約",map:"Vintage Thai Massage 2 Nimman Chiang Mai"}
   ]},
 { n:4,date:"3/2",week:"週二",icon:"🐘",title:"湄康蓬瀑布・山村・巨樹咖啡",route:"清邁 → 湄康蓬 → 寧曼",
   stay:"今晚住宿 · 寧曼 Moose Hotel Nimman（連住四晚）",
@@ -315,8 +316,9 @@ const DAYS = [
     {t:"10:20",cat:"spot",name:"湄康蓬村 Mae Kampong Village",note:"10:20–12:20 百年山村老街，含溪中廟 Wat Kanthaprueksa，約 120 分慢慢逛。",tip:"🍵 村裡咖啡和茶葉有名；伴手禮：山茶、咖啡豆、手作小物",map:"Mae Kampong Village"},
     {t:"13:00",cat:"cafe",name:"The Giant Chiang Mai 巨樹咖啡廳",note:"12:20 出發車程約 40 分，13:00–14:30 午餐、咖啡、吊橋拍照，坐在巨樹上喝咖啡。",tip:"📸 吊橋和樹屋座位最好拍，先拍照再吃飯",map:"The Giant Chiang Mai"},
     {t:"14:30",cat:"move",name:"返回寧曼飯店",note:"車程約 105 分，回飯店休息一下。",map:"Moose Hotel Nimman Chiang Mai"},
-    {t:"17:00",cat:"shop",name:"One Nimman／MAYA 商圈",note:"17:00–19:00 逛街、吃飯，最後一晚把想買的補齊。",tip:"🛍️ 泰國設計品牌、香氛、零食伴手禮最後採買",map:"MAYA Lifestyle Shopping Center Chiang Mai"},
-    {t:"19:30",cat:"spot",name:"飯店附近按摩",note:"19:30–21:30 約 1–2 小時，完美收尾。",map:"Nimman Chiang Mai massage"}
+    {t:"17:00",cat:"shop",name:"One Nimman／MAYA 商圈逛街",note:"17:00–18:30 逛街，最後一晚把想買的補齊。",tip:"🛍️ 泰國設計品牌、香氛、零食伴手禮最後採買；想吃麵可去尼曼 6 巷 Jongheng（冬蔭功麵、Pad Thai，20:00 打烊）",map:"MAYA Lifestyle Shopping Center Chiang Mai"},
+    {t:"18:30",cat:"food",name:"Mae–Jin 金媽媽晚餐（MAYA 附近）",note:"升級版泰國家常菜加海鮮，菜單有中文，份量大適合 6 人分食。",tip:"🦀 必點：火山媽媽麵（冬蔭功海鮮鍋）、招牌咖哩蟹肉、菠蘿炒飯、脆皮豬肉；每人約 ฿200–400 起",map:"Mae-Jin Thai Food Bistro Chiang Mai"},
+    {t:"20:00",cat:"spot",name:"Muse Forestias 按摩（尼曼 9 巷）",note:"20:00–21:30 約 1.5 小時，古式或精油按摩。尼曼區評價很高的按摩店，最後一晚完美收尾。",tip:"💆 價格約 ฿400–1,000，預約時先確認 1.5 小時價錢；6 人一定要先訂",map:"Muse Forestias Massage Nimman Chiang Mai"}
   ]},
 { n:5,date:"3/3",week:"週三",icon:"🏠",title:"清邁返程・平安回家",route:"寧曼 → 清邁機場 → 桃園",
   stay:"今天返台 · 無住宿安排",
