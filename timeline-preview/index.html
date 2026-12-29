@@ -53,16 +53,9 @@ button{font-family:inherit;cursor:pointer}
 .pin{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.3;color:#fff;text-shadow:0 1px 6px rgba(180,80,40,.6)}
 .pin i{display:block;font-style:normal;font-size:24px;animation:bob var(--d,2.4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.plane{position:absolute;z-index:7;font-size:26px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(180,80,40,.45));animation:flyworld 16s linear infinite}
-@keyframes flyworld{
- 0%{left:6%;top:62%;transform:rotate(18deg)}
- 14%{left:20%;top:30%;transform:rotate(-8deg)}
- 28%{left:38%;top:16%;transform:rotate(6deg)}
- 42%{left:52%;top:34%;transform:rotate(24deg)}
- 56%{left:66%;top:52%;transform:rotate(-6deg)}
- 70%{left:80%;top:34%;transform:rotate(-18deg)}
- 84%{left:90%;top:58%;transform:rotate(28deg)}
- 100%{left:104%;top:74%;transform:rotate(20deg)}}
+.pin i{color:#ffe45e;text-shadow:0 0 6px rgba(255,228,94,.95),0 0 14px rgba(255,200,60,.8);animation:twinkle var(--d,2.4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes twinkle{0%,100%{transform:scale(.82);opacity:.75}50%{transform:scale(1.12);opacity:1}}
+.pin.on i{color:#fff6c9;text-shadow:0 0 10px #fff,0 0 22px rgba(255,228,94,1),0 0 34px rgba(255,180,60,.9)}
 /* 篩選 */
 .filters{display:flex;flex-direction:column;gap:10px;margin:24px 0 6px}
 .filters input{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid #cfe0d8;font-size:17px;background:#fff;font-family:inherit;color:#3d2f26}
@@ -228,19 +221,22 @@ function renderPins(){
  document.getElementById("marquee").innerHTML=`<div class="mtrack">${items}${items}</div>`;
  /* 世界地圖輪廓＋10 個圖釘打點示意，不寫國名 */
  const WORLD=`<svg viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
- <path d="M40 130 L100 75 L200 45 L285 65 L305 115 L265 160 L225 195 L185 225 L145 240 L120 205 L70 175 Z"/>
- <path d="M305 55 L365 45 L375 85 L325 105 Z"/>
- <path d="M205 260 L275 250 L305 300 L275 375 L235 425 L205 365 L175 300 Z"/>
- <path d="M445 120 L485 72 L565 62 L605 95 L565 140 L505 158 L455 158 Z"/>
- <path d="M455 188 L555 178 L605 225 L575 320 L525 385 L475 325 L445 255 Z"/>
- <path d="M585 85 L725 45 L865 65 L925 115 L885 170 L805 205 L765 270 L705 235 L645 188 L585 150 Z"/>
- <path d="M805 315 L905 305 L935 355 L865 390 L795 365 Z"/>
- <path d="M940 395 L965 385 L970 405 L945 415 Z"/></svg>`;
- /* 五大洲都放釘子，每支上下浮動速度不同 */
+ <path d="M48 158 Q58 118 96 96 Q128 66 188 54 Q248 44 292 66 Q318 84 306 116 Q292 140 262 158 Q240 184 214 206 Q190 232 168 248 Q150 232 140 202 Q104 192 72 180 Q46 172 48 158 Z"/>
+ <path d="M300 58 Q338 40 368 54 Q378 80 350 98 Q318 104 302 84 Q294 68 300 58 Z"/>
+ <path d="M196 262 Q232 244 272 256 Q302 278 296 318 Q284 372 252 420 Q232 438 220 402 Q202 340 188 300 Q184 272 196 262 Z"/>
+ <path d="M438 138 Q446 104 478 88 Q492 58 528 50 Q560 56 566 86 Q596 92 600 120 Q584 146 552 150 Q540 172 512 168 Q492 186 470 170 Q444 164 438 138 Z"/>
+ <path d="M452 196 Q500 178 556 188 Q596 204 600 244 Q592 306 556 362 Q532 398 508 372 Q478 322 460 268 Q446 222 452 196 Z"/>
+ <path d="M596 108 Q650 62 742 48 Q838 44 902 78 Q938 104 918 142 Q892 172 844 186 Q820 214 788 226 Q776 262 748 288 Q730 252 706 224 Q664 210 632 182 Q600 152 596 108 Z"/>
+ <path d="M798 322 Q852 302 908 314 Q940 334 928 366 Q892 394 838 388 Q796 374 790 346 Q790 330 798 322 Z"/>
+ <path d="M936 398 Q958 386 972 400 Q966 422 942 424 Q930 412 936 398 Z"/>
+ <ellipse cx="430" cy="96" rx="14" ry="20"/><ellipse cx="884" cy="150" rx="10" ry="26"/>
+ <ellipse cx="760" cy="300" rx="26" ry="9"/><ellipse cx="812" cy="312" rx="20" ry="8"/>
+ <path id="flypath" d="M905 118 C845 88 802 148 762 218 C722 288 642 302 592 262 C546 226 552 148 520 118 C458 78 342 84 272 108 C192 136 118 150 58 178" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.4" stroke-dasharray="2 9" stroke-linecap="round"/>
+ <g font-size="30"><text text-anchor="middle" dominant-baseline="central" transform="rotate(45)">✈️</text>
+ <animateMotion dur="18s" repeatCount="indefinite" rotate="auto"><mpath href="#flypath"/></animateMotion></g></svg>`;
  const SHOW_PINS=[["加拿大",18,24,2.1],["美國",15,40,2.8],["巴西",25,68,3.4],["冰島",41,20,1.9],["義大利",51,37,2.5],["埃及",56,46,3.1],["中國",76,40,2.3],["日本",89,37,1.7],["泰國",73,57,2.9],["澳洲",86,75,3.6]];
  document.getElementById("pins").innerHTML=WORLD+SHOW_PINS.map(([c,x,y,d],i)=>
-  `<button class="pin" data-c="${c}" aria-label="${c}" style="left:${x}%;top:${y}%;--d:${d}s;--dl:-${(i*0.37).toFixed(2)}s"><i>📍</i></button>`).join("")
-  +`<div class="plane" aria-hidden="true">✈️</div>`;
+  `<button class="pin" data-c="${c}" aria-label="${c}" style="left:${x}%;top:${y}%;--d:${d}s;--dl:-${(i*0.37).toFixed(2)}s"><i>✦</i></button>`).join("");
  /* 圖釘輪流亮起 */
  const pinEls=[...document.querySelectorAll(".pin")];let pinIdx=0;
  const cyclePins=()=>{pinEls.forEach((d,i)=>d.classList.toggle("on",i===pinIdx));pinIdx=(pinIdx+1)%pinEls.length;};
