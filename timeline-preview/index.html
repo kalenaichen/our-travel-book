@@ -17,8 +17,8 @@ button{font-family:inherit;cursor:pointer}
 .pins{position:relative;height:190px;margin-top:4px}
 .pin{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.3;color:#fff;text-shadow:0 1px 6px rgba(180,80,40,.6);opacity:1;cursor:pointer;background:none;border:0;padding:0}
 .pin i{display:block;font-style:normal;font-size:22px}
-.pin{font-size:21px;transform:translate(-50%,-50%);transition:all .4s;border-radius:50%}
-.pin.on{font-size:34px;filter:drop-shadow(0 0 10px rgba(255,255,255,.95));z-index:6}
+.pin{font-size:21px;transform:translate(-50%,-50%);transition:filter .4s,opacity .4s;border-radius:50%;opacity:.72;filter:saturate(.85)}
+.pin.on{opacity:1;filter:brightness(1.18) saturate(1.25) drop-shadow(0 0 9px rgba(255,255,255,1)) drop-shadow(0 0 18px rgba(255,228,94,.95));z-index:6}
 .mitem.on{color:#fff;font-weight:900;text-shadow:0 0 12px rgba(255,255,255,.9)}
 
 .marquee{position:relative;overflow:hidden;margin:-14px -24px 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -27,7 +27,7 @@ button{font-family:inherit;cursor:pointer}
 @keyframes mscroll{to{transform:translateX(-50%)}}
 .mitem{border:0;background:none;padding:0;font-size:13px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.92);text-shadow:0 1px 5px rgba(180,80,40,.5);white-space:nowrap;cursor:pointer}
 .mitem small{opacity:.75;margin-left:3px;font-size:11px}
-@media(max-width:560px){.pins{height:170px}.pin{font-size:12px}.pin i{font-size:20px}}
+@media(max-width:560px){.pins{height:180px}.pin{font-size:20px}.pin i{font-size:20px}}
 .worldmap{position:relative;height:300px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.08));overflow:hidden}
 .worldmap svg{position:absolute;inset:0;width:100%;height:100%}
 .basecountries path{fill:rgba(255,255,255,.38);stroke:rgba(255,255,255,.55);stroke-width:.6}
@@ -214,9 +214,16 @@ function renderPins(){
  const count=c=>TRIPS.filter(t=>t.countries.includes(c)).length;
  const items=countries.map(c=>`<button class="mitem" data-c="${c}">${EN[c]||c}</button>`).join("");
  document.getElementById("marquee").innerHTML=`<div class="mtrack">${items}${items}</div>`;
- document.getElementById("pins").innerHTML=countries.map(c=>{
-  const pos=PIN_POS[c]||[50,50];
-  return `<button class="pin" data-c="${c}" style="left:${pos[0]}%;top:${pos[1]}%">${FLAG[c]||""}</button>`}).join("");
+ /* 國旗分散排放：不照地區，洗牌後放進格子加小偏移，避免疊在一起；左下格留給咕寶 */
+ const shuffled=[...countries];
+ let seed=20261229;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+ for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+ const COLS=6,ROWS=5,cells=[];
+ for(let r=0;r<ROWS;r++)for(let col=0;col<COLS;col++){if(r===ROWS-1&&col===0)continue;cells.push([col,r]);}
+ document.getElementById("pins").innerHTML=shuffled.map((c,i)=>{
+  const [col,r]=cells[i%cells.length];
+  const x=8+col*(84/(COLS-1))+(rnd()*6-3),y=10+r*(80/(ROWS-1))+(rnd()*7-3.5);
+  return `<button class="pin" data-c="${c}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${FLAG[c]||""}</button>`}).join("");
  const pick=c=>{state.country=c;render();document.querySelector(".filters").scrollIntoView({behavior:"smooth"});};
  document.querySelectorAll(".pin,.mitem").forEach(d=>d.onclick=()=>pick(d.dataset.c));
  const track=document.querySelector(".mtrack"),mq=document.getElementById("marquee");
