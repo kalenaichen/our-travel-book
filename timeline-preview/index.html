@@ -220,16 +220,16 @@ function renderPins(){
  const pick=c=>{state.country=c;render();document.querySelector(".filters").scrollIntoView({behavior:"smooth"});};
  document.querySelectorAll(".pin,.mitem").forEach(d=>d.onclick=()=>pick(d.dataset.c));
  const track=document.querySelector(".mtrack"),mq=document.getElementById("marquee");
- const items=[...track.children],flags={};
+ const mitems=[...track.children],flags={};
  document.querySelectorAll(".pin").forEach(d=>flags[d.dataset.c]=d);
  let off=0,last=performance.now(),cur=null;
  const step=now=>{const dt=Math.min(50,now-last);last=now;off+=dt*0.028;
   const half=track.scrollWidth/2;if(off>=half)off-=half;
   track.style.transform=`translateX(${-off}px)`;
   const cx=mq.clientWidth/2;let best=null,bd=1e9;
-  items.forEach(it=>{const c=it.offsetLeft-off+it.offsetWidth/2;const d=Math.abs(c-cx);if(d<bd){bd=d;best=it;}});
+  mitems.forEach(it=>{const c=it.offsetLeft-off+it.offsetWidth/2;const d=Math.abs(c-cx);if(d<bd){bd=d;best=it;}});
   if(best&&best.dataset.c!==cur){cur=best.dataset.c;
-   items.forEach(it=>it.classList.toggle("on",it.dataset.c===cur));
+   mitems.forEach(it=>it.classList.toggle("on",it.dataset.c===cur));
    Object.entries(flags).forEach(([c,d])=>d.classList.toggle("on",c===cur));}
   requestAnimationFrame(step);};
  requestAnimationFrame(step);
