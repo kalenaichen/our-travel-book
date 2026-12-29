@@ -209,7 +209,7 @@ let pinTimer=null;
 function renderPins(){
  const countries=[...new Set(TRIPS.flatMap(t=>t.countries))];
  const count=c=>TRIPS.filter(t=>t.countries.includes(c)).length;
- const items=countries.map(c=>`<button class="mitem" data-c="${c}">${FLAG[c]||"🌏"} ${c}<small>${count(c)} 趟</small></button>`).join("");
+ const items=countries.map(c=>`<button class="mitem" data-c="${c}">${EN[c]||c}</button>`).join("");
  document.getElementById("marquee").innerHTML=`<div class="mtrack">${items}${items}</div>`;
  const reps=["美國","冰島","義大利","芬蘭","中國","日本","泰國","澳洲"];
  document.getElementById("pins").innerHTML=reps.map(c=>{
