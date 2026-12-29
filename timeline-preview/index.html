@@ -21,7 +21,7 @@ button{font-family:inherit;cursor:pointer}
 .region b{font-size:15px;color:#fff;text-shadow:0 1px 6px rgba(180,80,40,.55);margin-right:8px}
 .fchip{border:0;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 13px;margin:3px 2px;font-size:15px;font-weight:700;color:#7a3c12}
 .fchip small{color:#c2789a;font-weight:900;margin-left:3px}
-.gubao{position:absolute;left:12px;bottom:6px;width:min(24%,85px);z-index:3;pointer-events:none}
+.gubao{position:absolute;right:10px;bottom:6px;width:min(20%,72px);z-index:3;pointer-events:none}
 .gubao img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(140,60,20,.3));animation:dogsway 2.8s ease-in-out infinite alternate;transform-origin:50% 88%}
 @keyframes dogsway{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-3px) rotate(2deg)}}
 .pin{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.3;color:#fff;text-shadow:0 1px 6px rgba(180,80,40,.6)}
@@ -64,7 +64,7 @@ footer{text-align:center;color:#b3a28c;font-size:13px;padding:0 18px 34px}
 <div class="wrap">
 <header class="maphead">
 <h1 aria-label="小姐姐愛旅遊"><span aria-hidden="true"><span class="t-char" style="--i:0">小</span><span class="t-char" style="--i:1">姐</span><span class="t-char" style="--i:2">姐</span><span class="t-char" style="--i:3">愛</span><span class="t-char" style="--i:4">旅</span><span class="t-char" style="--i:5">遊</span></span></h1>
-<p>足跡地圖・去過的地方都在這裡（預覽版 v2：國旗牆＋命名對齊）</p>
+<p>足跡地圖・去過的地方都在這裡</p>
 <div class="pins" id="pins"></div>
 <div class="gubao" aria-hidden="true"><img src="../assets/photos/gubao-dogs.webp" alt=""></div>
 </header>
@@ -96,50 +96,50 @@ const TRIPS=[
  {name:"加拿大極光＋舊金山",countries:["加拿大","美國"],flag:"🇨🇦🇺🇸",year:2019,date:"2019/9–10",status:"past",cities:"溫哥華・班夫・路易斯湖・哥倫比亞冰原・黃刀鎮・舊金山"},
  {name:"新加坡・馬來西亞",countries:["新加坡","馬來西亞"],flag:"🇸🇬🇲🇾",year:2019,date:"2019/6",status:"past",cities:"新加坡・馬來西亞"},
  {name:"東京櫻花＋香港",countries:["日本","香港"],flag:"🇯🇵🇭🇰",year:2019,date:"2019/4",status:"past",cities:"東京目黑川・香港"},
- {name:"日本・河口湖・箱根",flag:"🇯🇵",year:2019,date:"2019/2",status:"past",cities:"河口湖・箱根"},
- {name:"日本・九州",flag:"🇯🇵",year:2018,date:"2018/9",status:"past",cities:"熊本・湯布院・柳川"},
- {name:"日本・北海道夏",flag:"🇯🇵",year:2018,date:"2018/7–8",status:"past",cities:"富良野・小樽・函館"},
+ {name:"日本・河口湖・箱根",countries:["日本"],flag:"🇯🇵",year:2019,date:"2019/2",status:"past",cities:"河口湖・箱根"},
+ {name:"日本・九州",countries:["日本"],flag:"🇯🇵",year:2018,date:"2018/9",status:"past",cities:"熊本・湯布院・柳川"},
+ {name:"日本・北海道夏",countries:["日本"],flag:"🇯🇵",year:2018,date:"2018/7–8",status:"past",cities:"富良野・小樽・函館"},
  {name:"香港長洲",countries:["香港"],flag:"🇭🇰",year:2018,date:"2018/4",status:"past",cities:"長洲"},
- {name:"日本・白川鄉・高山＋名古屋",flag:"🇯🇵",year:2018,date:"2018/3",status:"past",cities:"白川鄉・高山・名古屋"},
- {name:"日本・藏王＋東京",flag:"🇯🇵",year:2018,date:"2018/2",status:"past",cities:"藏王・東京"},
+ {name:"日本・白川鄉・高山＋名古屋",countries:["日本"],flag:"🇯🇵",year:2018,date:"2018/3",status:"past",cities:"白川鄉・高山・名古屋"},
+ {name:"日本・藏王＋東京",countries:["日本"],flag:"🇯🇵",year:2018,date:"2018/2",status:"past",cities:"藏王・東京"},
  {name:"冰島環島＋倫敦",countries:["冰島","英國"],flag:"🇮🇸🇬🇧",year:2017,date:"2017/10",status:"past",cities:"冰島環島・倫敦・牛津"},
  {name:"中國・上海",countries:["中國"],flag:"🇨🇳",year:2017,date:"2017/6",status:"past",cities:"上海"},
  {name:"香港",countries:["香港"],flag:"🇭🇰",year:2017,date:"2017/4",status:"past",cities:"香港"},
- {name:"日本・福岡・由布院＋輕井澤滑雪",flag:"🇯🇵",year:2017,date:"2017/1",status:"past",cities:"福岡・由布院・輕井澤"},
+ {name:"日本・福岡・由布院＋輕井澤滑雪",countries:["日本"],flag:"🇯🇵",year:2017,date:"2017/1",status:"past",cities:"福岡・由布院・輕井澤"},
  {name:"大阪・京都・奈良＋金門",countries:["日本","台灣"],flag:"🇯🇵🇹🇼",year:2016,date:"2016/10",status:"past",cities:"大阪・京都・奈良・金門"},
  {name:"舊金山",countries:["美國"],flag:"🇺🇸",year:2016,date:"2016/9",status:"past",cities:"舊金山"},
- {name:"日本・東京・橫濱",flag:"🇯🇵",year:2016,date:"2016/8",status:"past",cities:"東京・橫濱"},
- {name:"日本・北海道",flag:"🇯🇵",year:2016,date:"2016/7",status:"past",cities:"函館・洞爺湖・富良野・美瑛"},
+ {name:"日本・東京・橫濱",countries:["日本"],flag:"🇯🇵",year:2016,date:"2016/8",status:"past",cities:"東京・橫濱"},
+ {name:"日本・北海道",countries:["日本"],flag:"🇯🇵",year:2016,date:"2016/7",status:"past",cities:"函館・洞爺湖・富良野・美瑛"},
  {name:"香港",countries:["香港"],flag:"🇭🇰",year:2016,date:"2016/4",status:"past",cities:"香港"},
- {name:"日本・草津",flag:"🇯🇵",year:2016,date:"2016/2",status:"past",cities:"草津"},
+ {name:"日本・草津",countries:["日本"],flag:"🇯🇵",year:2016,date:"2016/2",status:"past",cities:"草津"},
  {name:"北歐四國",countries:["挪威","丹麥","瑞典","芬蘭"],flag:"🇳🇴🇩🇰🇸🇪🇫🇮",year:2015,date:"2015/9–10",status:"past",cities:"挪威峽灣・卑爾根・奧斯陸・哥本哈根・斯德哥爾摩・赫爾辛基・羅瓦涅米・北角"},
- {name:"日本・東京",flag:"🇯🇵",year:2015,date:"2015/7",status:"past",cities:"東京"},
+ {name:"日本・東京",countries:["日本"],flag:"🇯🇵",year:2015,date:"2015/7",status:"past",cities:"東京"},
  {name:"香港",countries:["香港"],flag:"🇭🇰",year:2015,date:"2015/4",status:"past",cities:"香港"},
- {name:"日本・草津滑雪",flag:"🇯🇵",year:2015,date:"2015/2",status:"past",cities:"草津"},
+ {name:"日本・草津滑雪",countries:["日本"],flag:"🇯🇵",year:2015,date:"2015/2",status:"past",cities:"草津"},
  {name:"台灣・台東",countries:["台灣"],flag:"🇹🇼",year:2015,date:"2015/1",status:"past",cities:"台東"},
- {name:"日本・京都楓葉",flag:"🇯🇵",year:2014,date:"2014/11–12",status:"past",cities:"京都"},
+ {name:"日本・京都楓葉",countries:["日本"],flag:"🇯🇵",year:2014,date:"2014/11–12",status:"past",cities:"京都"},
  {name:"那年我們的小東歐",countries:["捷克","奧地利","匈牙利","德國"],flag:"🇨🇿🇦🇹🇭🇺🇩🇪",year:2014,date:"2014/9",status:"past",cities:"慕尼黑進出・克羅倫夫・卡羅維瓦利・布拉格・維也納・布達佩斯・哈修塔特"},
  {name:"台灣・蘭嶼",countries:["台灣"],flag:"🇹🇼",year:2014,date:"2014/7",status:"past",cities:"蘭嶼"},
- {name:"日本・長野高遠城賞櫻",flag:"🇯🇵",year:2014,date:"2014/4",status:"past",cities:"長野・高遠城"},
- {name:"日本・東京",flag:"🇯🇵",year:2014,date:"2014/2",status:"past",cities:"東京"},
- {name:"日本・越後湯澤＋藏王樹冰",flag:"🇯🇵",year:2014,date:"2014/1–2",status:"past",cities:"越後湯澤・藏王"},
- {name:"日本・九州",flag:"🇯🇵",year:2013,date:"2013/12",status:"past",cities:"福岡・長崎・由布院"},
+ {name:"日本・長野高遠城賞櫻",countries:["日本"],flag:"🇯🇵",year:2014,date:"2014/4",status:"past",cities:"長野・高遠城"},
+ {name:"日本・東京",countries:["日本"],flag:"🇯🇵",year:2014,date:"2014/2",status:"past",cities:"東京"},
+ {name:"日本・越後湯澤＋藏王樹冰",countries:["日本"],flag:"🇯🇵",year:2014,date:"2014/1–2",status:"past",cities:"越後湯澤・藏王"},
+ {name:"日本・九州",countries:["日本"],flag:"🇯🇵",year:2013,date:"2013/12",status:"past",cities:"福岡・長崎・由布院"},
  {name:"荷比德",countries:["荷蘭","比利時","德國","盧森堡","法國"],flag:"🇳🇱🇧🇪🇩🇪🇱🇺🇫🇷",year:2013,date:"2013/9",status:"past",cities:"法蘭克福・羊角村・阿姆斯特丹・布魯日・布魯塞爾・盧森堡・史特拉斯堡・海德堡・羅騰堡・紐倫堡・慕尼黑啤酒節"},
- {name:"日本・沖繩郵輪",flag:"🇯🇵",year:2013,date:"2013/8",status:"past",cities:"沖繩"},
+ {name:"日本・沖繩郵輪",countries:["日本"],flag:"🇯🇵",year:2013,date:"2013/8",status:"past",cities:"沖繩"},
  {name:"香港＋京阪奈賞櫻",countries:["香港","日本"],flag:"🇭🇰🇯🇵",year:2013,date:"2013/4",status:"past",cities:"香港・京都・大阪・奈良"},
- {name:"日本・東京過年",flag:"🇯🇵",year:2013,date:"2013/2",status:"past",cities:"東京"},
+ {name:"日本・東京過年",countries:["日本"],flag:"🇯🇵",year:2013,date:"2013/2",status:"past",cities:"東京"},
  {name:"美國西部國家公園",countries:["美國"],flag:"🇺🇸",year:2012,date:"2012/10",status:"past",cities:"黃石・大提頓・拱門・羚羊峽谷・布萊斯峽谷・拉斯維加斯"},
  {name:"香港",countries:["香港"],flag:"🇭🇰",year:2012,date:"2012/4",status:"past",cities:"香港"},
  {name:"中國・海南島",countries:["中國"],flag:"🇨🇳",year:2012,date:"2012/2",status:"past",cities:"海南島"},
  {name:"泰國・曼谷",countries:["泰國"],flag:"🇹🇭",year:2012,date:"2012/1",status:"past",cities:"曼谷"},
  {name:"德瑞",countries:["瑞士","德國"],flag:"🇨🇭🇩🇪",year:2011,date:"2011/9",status:"past",cities:"蘇黎世・少女峰・琉森・新天鵝堡・國王湖・楚格峰"},
- {name:"日本・沖繩",flag:"🇯🇵",year:2011,date:"2011/5",status:"past",cities:"沖繩"},
+ {name:"日本・沖繩",countries:["日本"],flag:"🇯🇵",year:2011,date:"2011/5",status:"past",cities:"沖繩"},
  {name:"澳門",countries:["澳門"],flag:"🇲🇴",year:2011,date:"2011/4",status:"past",cities:"澳門"},
  {name:"菲律賓・長灘島",countries:["菲律賓"],flag:"🇵🇭",year:2011,date:"2011/2",status:"past",cities:"長灘島"},
  {name:"韓國跨年",countries:["韓國"],flag:"🇰🇷",year:2010,date:"2010–2011 跨年",status:"past",cities:"韓國"},
- {name:"日本・大阪",flag:"🇯🇵",year:2010,date:"2010",status:"past",cities:"大阪"},
- {name:"日本・黑部立山＆上高地",flag:"🇯🇵",year:2010,date:"2010",status:"past",cities:"黑部立山・上高地"},
- {name:"日本・東京滑雪",flag:"🇯🇵",year:2010,date:"2010",status:"past",cities:"東京"},
+ {name:"日本・大阪",countries:["日本"],flag:"🇯🇵",year:2010,date:"2010",status:"past",cities:"大阪"},
+ {name:"日本・黑部立山＆上高地",countries:["日本"],flag:"🇯🇵",year:2010,date:"2010",status:"past",cities:"黑部立山・上高地"},
+ {name:"日本・東京滑雪",countries:["日本"],flag:"🇯🇵",year:2010,date:"2010",status:"past",cities:"東京"},
  {name:"義大利＋巴黎",countries:["義大利","法國"],flag:"🇮🇹🇫🇷",year:2009,date:"2009",status:"past",cities:"羅馬・佛羅倫斯・比薩・威尼斯・米蘭・巴黎"},
  {name:"美東",countries:["美國"],flag:"🇺🇸",year:2008,date:"2008/10",status:"past",cities:"紐約・波士頓・哈佛・尼加拉瀑布"}
 ];
