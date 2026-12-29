@@ -221,8 +221,8 @@ function renderPins(){
  /* 世界地圖輪廓＋10 個圖釘打點示意，不寫國名 */
  const WORLD=`<svg viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
  <path id="flypath" d="M905 118 C845 88 802 148 762 218 C722 288 642 302 592 262 C546 226 552 148 520 118 C458 78 342 84 272 108 C192 136 118 150 58 178" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.7" stroke-dasharray="2 9" stroke-linecap="round"/>
- <g><path d="M13 0 L-10 -12 L-4 0 L-10 12 Z" fill="#ffffff" stroke="rgba(230,120,80,.65)" stroke-width="1.6" stroke-linejoin="round"/>
- <path d="M13 0 L-4 0 L-10 12 Z" fill="rgba(255,205,170,.9)"/>
+ <g><path d="M26 0 L-20 -24 L-8 0 L-20 24 Z" fill="#ffffff" stroke="rgba(230,120,80,.65)" stroke-width="1.6" stroke-linejoin="round"/>
+ <path d="M26 0 L-8 0 L-20 24 Z" fill="rgba(255,205,170,.9)"/>
  <animateMotion dur="18s" repeatCount="indefinite" rotate="auto"><mpath href="#flypath"/></animateMotion></g></svg>`;
  const SHOW_PINS=[["加拿大",27,26,2.1],["美國",24,42,2.8],["巴西",38,68,3.4],["冰島",47,24,1.9],["義大利",58,38,2.5],["埃及",60,48,3.1],["中國",82,42,2.3],["日本",90,40,1.7],["泰國",80,58,2.9],["澳洲",88,78,3.6]];
  document.getElementById("pins").innerHTML=WORLD+SHOW_PINS.map(([c,x,y,d],i)=>
