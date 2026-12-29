@@ -17,11 +17,13 @@ button{font-family:inherit;cursor:pointer}
 .pins{position:relative;height:190px;margin-top:4px}
 .pin{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.3;color:#fff;text-shadow:0 1px 6px rgba(180,80,40,.6);opacity:1;cursor:pointer;background:none;border:0;padding:0}
 .pin i{display:block;font-style:normal;font-size:22px}
-.pin{font-size:21px;transform:translate(-50%,-50%)}
+.pin{font-size:21px;transform:translate(-50%,-50%);transition:all .4s;border-radius:50%}
+.pin.on{font-size:34px;filter:drop-shadow(0 0 10px rgba(255,255,255,.95));z-index:6}
+.mitem.on{color:#fff;font-weight:900;text-shadow:0 0 12px rgba(255,255,255,.9)}
 
 .marquee{position:relative;overflow:hidden;margin:-14px -24px 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.mtrack{display:flex;gap:26px;width:max-content;animation:mscroll 110s linear infinite;padding:2px 0}
-.marquee:hover .mtrack{animation-play-state:paused}
+.mtrack{display:flex;gap:26px;width:max-content;padding:2px 0;will-change:transform}
+
 @keyframes mscroll{to{transform:translateX(-50%)}}
 .mitem{border:0;background:none;padding:0;font-size:13px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.92);text-shadow:0 1px 5px rgba(180,80,40,.5);white-space:nowrap;cursor:pointer}
 .mitem small{opacity:.75;margin-left:3px;font-size:11px}
@@ -217,6 +219,20 @@ function renderPins(){
   return `<button class="pin" data-c="${c}" style="left:${pos[0]}%;top:${pos[1]}%">${FLAG[c]||""}</button>`}).join("");
  const pick=c=>{state.country=c;render();document.querySelector(".filters").scrollIntoView({behavior:"smooth"});};
  document.querySelectorAll(".pin,.mitem").forEach(d=>d.onclick=()=>pick(d.dataset.c));
+ const track=document.querySelector(".mtrack"),mq=document.getElementById("marquee");
+ const items=[...track.children],flags={};
+ document.querySelectorAll(".pin").forEach(d=>flags[d.dataset.c]=d);
+ let off=0,last=performance.now(),cur=null;
+ const step=now=>{const dt=Math.min(50,now-last);last=now;off+=dt*0.028;
+  const half=track.scrollWidth/2;if(off>=half)off-=half;
+  track.style.transform=`translateX(${-off}px)`;
+  const cx=mq.clientWidth/2;let best=null,bd=1e9;
+  items.forEach(it=>{const c=it.offsetLeft-off+it.offsetWidth/2;const d=Math.abs(c-cx);if(d<bd){bd=d;best=it;}});
+  if(best&&best.dataset.c!==cur){cur=best.dataset.c;
+   items.forEach(it=>it.classList.toggle("on",it.dataset.c===cur));
+   Object.entries(flags).forEach(([c,d])=>d.classList.toggle("on",c===cur));}
+  requestAnimationFrame(step);};
+ requestAnimationFrame(step);
 
 }
 function render(){
