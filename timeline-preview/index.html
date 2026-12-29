@@ -14,7 +14,15 @@ button{font-family:inherit;cursor:pointer}
 .t-char{display:inline-block;opacity:0;animation:tloop 5.5s cubic-bezier(.2,1.4,.4,1) infinite;animation-delay:calc(.2s + var(--i)*.22s)}
 @keyframes tloop{0%{opacity:0;transform:translateY(.35em) scale(.6)}6%{opacity:1;transform:translateY(-.06em) scale(1.08)}10%,68%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(.12em) scale(.85)}}
 .maphead p{position:relative;margin:0;color:#fff;font-size:15px;text-shadow:0 1px 6px rgba(180,80,40,.5)}
-.pins{position:relative;margin-top:14px;padding-bottom:34px}
+.pins{position:relative;margin-top:10px}
+.worldmap{position:relative;height:300px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.08));overflow:hidden}
+.worldmap svg{position:absolute;inset:0;width:100%;height:100%}
+.mdot{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #e05a86;transform:translate(-50%,-50%);cursor:pointer;padding:0;transition:all .35s}
+.mdot.aurora{border-color:#1fa97a;box-shadow:0 0 0 4px rgba(80,255,190,.45),0 0 14px 4px rgba(80,255,190,.8)}
+.mdot.on{width:19px;height:19px;background:#ffe45e;border-color:#fff;box-shadow:0 0 0 6px rgba(255,228,94,.5),0 0 18px 6px rgba(255,228,94,.85);z-index:5}
+.mlabel{position:absolute;transform:translate(-50%,-150%);background:rgba(61,47,38,.88);color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:5px 14px;white-space:nowrap;z-index:6;pointer-events:none;transition:all .35s}
+.maplegend{position:relative;display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:14.5px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(180,80,40,.55)}
+@media(max-width:560px){.worldmap{height:240px}.mlabel{font-size:15px}}
 .stats{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .stat{background:rgba(255,255,255,.28);border-radius:14px;padding:8px 16px;font-weight:900;font-size:17px;color:#fff;text-shadow:0 1px 6px rgba(180,80,40,.5)}
 .region{position:relative;margin-top:12px;text-align:left}
@@ -175,17 +183,41 @@ function filtered(){return TRIPS.filter(t=>
  (!state.q||(t.name+t.countries.join("")+t.cities).includes(state.q)));}
 const badge=t=>`<span class="badge ${t.status}">${t.status==="up"?"即將出發":"過去回憶"}</span>`;
 const go=t=>t.link?`<a class="go" href="${t.link}" aria-label="看${t.name}"><span class="p">✈️</span> GO!</a>`:`<span class="muted">行程準備中</span>`;
-const REGIONS=[["🌏 亞洲",["日本","中國","香港","澳門","韓國","泰國","菲律賓","新加坡","馬來西亞","台灣"]],
-["🌍 歐洲",["義大利","法國","德國","瑞士","荷蘭","比利時","盧森堡","捷克","奧地利","匈牙利","挪威","丹麥","瑞典","芬蘭","冰島","英國"]],
-["🌎 美洲",["美國","加拿大"]],["🌏 大洋洲",["澳洲","紐西蘭"]]];
+const MAP_POINTS=[
+ ["加拿大",56,-106],["美國",39,-98],["冰島",65,-18],["英國",54,-2],["挪威",65,13],["瑞典",62,15],["芬蘭",64,26],["丹麥",56,10],
+ ["荷蘭",52,5],["比利時",50,4],["盧森堡",50,6],["德國",51,10],["法國",47,2],["瑞士",47,8],["捷克",50,15],["奧地利",47,14],
+ ["匈牙利",47,19],["義大利",42,12],["中國",35,105],["韓國",37,128],["日本",36,138],["台灣",24,121],["香港",22,114],["澳門",22,113],
+ ["泰國",15,101],["菲律賓",13,122],["馬來西亞",4,102],["新加坡",1,104],["澳洲",-25,134],["紐西蘭",-42,173]];
+const AURORA=[["冰島",65,-18],["加拿大・黃刀鎮",62,-114],["阿拉斯加",65,-147],["芬蘭・羅瓦涅米",66,25]];
+const xy=(lat,lon)=>[((lon+180)/360*100).toFixed(1),((78-lat)/140*100).toFixed(1)];
+let mapTimer=null;
 function renderPins(){
- const count=c=>TRIPS.filter(t=>t.countries.includes(c)).length;
  const totalC=new Set(TRIPS.flatMap(t=>t.countries)).size;
+ const continents=`<svg viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><g fill="rgba(255,255,255,.38)">
+ <path d="M60 90 L250 55 L330 95 L300 150 L255 175 L235 235 L200 300 L175 355 L150 300 L140 230 L95 190 L55 150 Z"/>
+ <path d="M405 95 L520 70 L640 55 L820 70 L900 120 L860 185 L790 205 L760 270 L700 250 L650 300 L600 255 L540 235 L470 240 L430 185 L400 140 Z"/>
+ <path d="M455 235 L560 225 L610 285 L575 375 L520 400 L480 330 L450 275 Z"/>
+ <path d="M790 300 L900 290 L930 345 L850 380 L790 350 Z"/></g></svg>`;
+ const dots=MAP_POINTS.map(([c,lat,lon])=>{const[x,y]=xy(lat,lon);
+  const aur=AURORA.some(a=>a[0].startsWith(c));
+  return `<button class="mdot${aur?" aurora":""}" data-c="${c}" style="left:${x}%;top:${y}%" aria-label="${c}"></button>`}).join("");
+ const aurDots=AURORA.filter(a=>a[0]==="阿拉斯加").map(([c,lat,lon])=>{const[x,y]=xy(lat,lon);
+  return `<button class="mdot aurora" data-c="美國" style="left:${x}%;top:${y}%" aria-label="阿拉斯加"></button>`}).join("");
  document.getElementById("pins").innerHTML=
-  `<div class="stats"><span class="stat">🌏 ${totalC} 個國家／地區</span><span class="stat">✈️ ${TRIPS.length} 趟旅行</span><span class="stat">📅 2008–2027</span></div>`+
-  REGIONS.map(([r,cs])=>`<div class="region"><b>${r}</b>`+cs.filter(c=>count(c)).map(c=>
-   `<button class="fchip" data-c="${c}">${FLAG[c]||"🌏"} ${c}<small>${count(c)}</small></button>`).join("")+"</div>").join("");
- document.querySelectorAll(".fchip").forEach(b=>b.onclick=()=>{state.country=b.dataset.c;render();
+  `<div class="stats"><span class="stat">🌏 ${totalC} 個國家／地區</span><span class="stat">✈️ ${TRIPS.length} 趟旅行</span><span class="stat">📅 2008–2027</span></div>
+   <div class="worldmap" id="worldmap">${continents}${dots}${aurDots}<div class="mlabel" id="mlabel"></div></div>
+   <div class="maplegend"><span>⚪ 去過的國家（點一下看行程）</span><span>🟢✨ 看過極光：冰島・加拿大黃刀鎮・阿拉斯加・芬蘭</span></div>`;
+ const label=document.getElementById("mlabel");
+ const seq=[...MAP_POINTS.map(([c,lat,lon])=>[c,lat,lon]),["阿拉斯加 ✨極光",65,-147],["加拿大・黃刀鎮 ✨極光",62,-114],["芬蘭・羅瓦涅米 ✨極光",66,25],["冰島 ✨極光",65,-18]];
+ let i=0;
+ const show=()=>{const[c,lat,lon]=seq[i%seq.length];const[x,y]=xy(lat,lon);
+  label.textContent=(FLAG[c.split(" ")[0].split("・")[0]]||"🌏")+" "+c;
+  label.style.left=Math.min(88,Math.max(12,x))+"%";label.style.top=y+"%";
+  document.querySelectorAll(".mdot").forEach(d=>d.classList.toggle("on",
+   Math.abs(parseFloat(d.style.left)-x)<0.6&&Math.abs(parseFloat(d.style.top)-y)<0.6));
+  i++;};
+ show();clearInterval(mapTimer);mapTimer=setInterval(show,1400);
+ document.querySelectorAll(".mdot").forEach(d=>d.onclick=()=>{state.country=d.dataset.c;render();
   document.querySelector(".filters").scrollIntoView({behavior:"smooth"});});
 }
 function render(){
